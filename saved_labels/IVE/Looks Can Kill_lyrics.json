@@ -1,0 +1,955 @@
+[
+    {
+        "lyricId": "22b8bca2-7031-490c-b469-02dd186d22e3",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 137,
+            "endChunk": 158
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 126,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6bccfe37-e2d3-4287-a162-71066ff360bc",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 184,
+            "endChunk": 242
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Da da da, da da, da da da da da, da da da\nDa da da da da, da da da da\nLooks can kill, we're so lethal",
+        "startChunk": 173,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "07d24b06-7471-41c7-8ff6-06fbaa23eb98",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 366,
+            "endChunk": 462
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Lethal, lethal, lethal, lethal\nLe-le-le-le-le",
+        "startChunk": 355,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3b97043d-38dc-4b83-87c0-830b8b008e48",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 469,
+            "endChunk": 513
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "안녕? I came to your world\nYou think we came to chill?",
+        "romanization": "annyeong? I came to your world\nYou think we came to chill?",
+        "english": "Hello? I came to your world\nYou think we came to chill?",
+        "startChunk": 458,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cdaa4110-34ed-40d8-bb46-07aab334ad64",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 562,
+            "endChunk": 647
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Hero movies got nothing on us\nIconic it's surreal",
+        "startChunk": 551,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0c77a96d-d27a-4d25-ba43-06f7f4893ab2",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 645,
+            "endChunk": 666
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo",
+            "Rei"
+        ],
+        "korean": "걱정 마| One shot, one kill\n빗나갈 확률은 없으니",
+        "romanization": "geokjeong ma One shot, one kill\nbinnagal hwakryureun eopseuni",
+        "english": "Don't worry| One shot, one kill\nSince there's no chance of missing",
+        "startChunk": 634,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2bb4e67b-cbee-4165-901b-5e02ced9990e",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 737,
+            "endChunk": 760
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo",
+            "Rei"
+        ],
+        "korean": "걱정 마 |I'm not acting\n비밀처럼 my secret skill",
+        "romanization": "geokjeong ma I'm not acting\nbimilcheoreom my secret skill",
+        "english": "Don't worry| I'm not acting\nLike a secret, my secret skill",
+        "startChunk": 726,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c05265a4-4dea-4b8f-acbe-be6a8a013243",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 851,
+            "endChunk": 892
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Middle of the night, shut off all the lights\n상상 속을, know you runnin' wild",
+        "romanization": "Middle of the night, shut off all the lights\nsangsang sogeul, know you runnin' wild",
+        "english": "Middle of the night, shut off all the lights\nIn my imagination, know you runnin’ wild",
+        "startChunk": 840,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6988210c-f41a-4764-8237-93010221a8d3",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1034,
+            "endChunk": 1076
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "나비처럼 float, 벌처럼 goodbye, yeah, yeah",
+        "romanization": "nabicheoreom float, beolcheoreom goodbye, yeah, yeah",
+        "english": "Float like a butterfly, goodbye like a bee, yeah, yeah",
+        "startChunk": 1023,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c4896bec-2849-4ccf-8d90-95bc11d2bf43",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1505,
+            "endChunk": 1527
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 1494,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d5cedf20-a8fd-42e8-943f-a124ae981d30",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1552,
+            "endChunk": 1610
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Da da da, da da, da da da da da, that's lethal\n춤추듯, I kill them with the rhythm",
+        "romanization": "Da da da, da da, da da da da da, that's lethal\nchumchudeut, I kill them with the rhythm",
+        "english": "Da da da, da da, da da da da da, that's lethal\nLike dancing, I kill them with the rhythm",
+        "startChunk": 1541,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6acfa3ac-46d0-4a84-89a5-a66d2875a8da",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1688,
+            "endChunk": 1739
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 1677,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e2236fe5-fdf4-451b-8326-50ab27ae6990",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1736,
+            "endChunk": 1793
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Da da da, da da, da da da da da, that's lethal\nOh the way I kill thеm, I should confess",
+        "startChunk": 1725,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c445568d-7e3b-46a8-b2c9-8c3e02df9dbe",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1890,
+            "endChunk": 1921
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 1879,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d5f52808-7d17-41c9-852e-3a39b266f342",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1920,
+            "endChunk": 1981
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Flawless, my energy\nTopic, it's all 'bout me\nDrop it, 따라 하지",
+        "romanization": "Flawless, my еnergy\nTopic, it's all 'bout me\nDrop it, ttara haji",
+        "english": "Flawless, my еnergy\nTopic, it's all 'bout me\nDrop it, follow me",
+        "startChunk": 1909,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "af0c316e-de39-424d-9988-140b3fdbde94",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2059,
+            "endChunk": 2086
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "괜히 우리겠어, 겠어",
+        "romanization": "gwaenhi urigesseo, gesseo",
+        "english": "It wouldn't be us, would it?",
+        "startChunk": 2048,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "be35896c-d228-4d85-8ca5-39da48ce902d",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2104,
+            "endChunk": 2119
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Toxic, my energy\nIconic, it's all 'bout me\n더 크게 소리쳐",
+        "romanization": "Toxic, my energy\nIconic, it's all 'bout me\ndeo keuge sorichyeo",
+        "english": "Toxic, my energy\nIconic, it's all 'bout me\nShout it out even louder",
+        "startChunk": 2093,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "95b15dda-167b-492f-9001-775b4bdd7ad8",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2260,
+            "endChunk": 2275
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 2249,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "15aea95c-3d98-4fe0-9cf7-e5b59ec151a1",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2287,
+            "endChunk": 2467
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "Super hero, super heroine\nSuper 레이짱, super duper me\nPretty, kitschy, catchy, looks can kill\n솜방망이 속 my claws",
+        "romanization": "Super hero, super heroine\nSuper reijjang, super duper me\nPretty, kitschy, catchy, looks can kill\nsombammangi sok my claws",
+        "english": "Super hero, super heroine\nSuper Rei-chan, super duper me\nPretty, kitschy, catchy, looks can kill\nMy claws hidden within soft gloves",
+        "startChunk": 2276,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0ff3e017-a3c1-4d01-affc-2342905b19af",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2463,
+            "endChunk": 2487
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Drop, drop, drop, drop",
+        "startChunk": 2452,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3cae7e40-0714-4cbd-ad57-eea7e39380f5",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2487,
+            "endChunk": 2653
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "Bad, bad, make 'em tap, tap\nMessing with your head\n반전의 the end\nYou never expect",
+        "romanization": "Bad, bad, make 'em tap, tap\nMessing with your head\nbanjeone the end\nYou never expect",
+        "english": "Bad, bad, make 'em tap, tap\nMessing with your head\nThe end of the twist\nYou never expect",
+        "startChunk": 2476,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "890b7376-aaa8-46f5-907f-9e4347d7a816",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2680,
+            "endChunk": 2720
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Middle of the night, shut off all the lights\n상상 속을, know you runnin' wild",
+        "romanization": "Middle of the night, shut off all the lights\nsangsang sogeul, know you runnin' wild",
+        "english": "Middle of the night, shut off all the lights\nIn my imagination, know you runnin’ wild",
+        "startChunk": 2669,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "015dbeea-a911-4169-9ec0-6cf53f5cf9ca",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2716,
+            "endChunk": 2730
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Night",
+        "startChunk": 2705,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "009975ac-9d4e-4284-b7b3-7858c14e34d5",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2757,
+            "endChunk": 2776
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "The lights",
+        "startChunk": 2746,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c54fd76f-fc99-4f28-a6b9-ecc01b02138f",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2847,
+            "endChunk": 2882
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "So wild",
+        "startChunk": 2836,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1ebf951d-22ad-4cf1-9976-cff38ff406f2",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2865,
+            "endChunk": 2905
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "눈을 감아봐, 너를 데려가\nYou're looking at the perfect illusion",
+        "romanization": "nuneul gamabwa, neoreul deryeoga\nYou're looking at the perfect illusion",
+        "english": "Close your eyes, take you away\nYou're looking at the perfect illusion",
+        "startChunk": 2854,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "49a1cead-7863-4f70-b444-cb99e3945b56",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3027,
+            "endChunk": 3049
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 3016,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "92ae163f-208d-47a2-8b0f-5805f5acce1a",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 3075,
+            "endChunk": 3134
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Da da da, da da, da da da da da, that's lethal\n춤추듯, I kill them with the rhythm",
+        "romanization": "Da da da, da da, da da da da da, that's lethal\nchumchudeut, I kill them with the rhythm",
+        "english": "Da da da, da da, da da da da da, that's lethal\nLike dancing, I kill them with the rhythm",
+        "startChunk": 3064,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "43e49f99-462d-426d-844f-7b6ce0561f89",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3211,
+            "endChunk": 3233
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 3200,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "755e0af5-f7c5-4a3f-9a90-1c92702f8c36",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3259,
+            "endChunk": 3317
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Da da da, da da, da da da da da, that's lethal\nOh the way I kill thеm, I should confess",
+        "startChunk": 3248,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d712880b-6320-4e23-aab0-a6ef2a41c368",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3413,
+            "endChunk": 3443
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 3402,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7bd9ca7a-3389-4262-8f08-2720e9c4f59e",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3443,
+            "endChunk": 3503
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Flawless, my energy\nTopic, it's all 'bout me\nDrop it, 따라 하지",
+        "romanization": "Flawless, my еnergy\nTopic, it's all 'bout me\nDrop it, ttara haji",
+        "english": "Flawless, my еnergy\nTopic, it's all 'bout me\nDrop it, follow me",
+        "startChunk": 3432,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "318dd4db-6994-457e-b758-217895131ded",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 3580,
+            "endChunk": 3627
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "괜히 우리겠어, 겠어",
+        "romanization": "gwaenhi urigesseo, gesseo",
+        "english": "It wouldn't be us, would it?",
+        "startChunk": 3569,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8ecf1f13-26aa-4923-8631-16ab148cf0a0",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3627,
+            "endChunk": 3688
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Toxic, my energy\nIconic, it's all 'bout me\n더 크게 소리쳐",
+        "romanization": "Toxic, my energy\nIconic, it's all 'bout me\ndeo keuge sorichyeo",
+        "english": "Toxic, my energy\nIconic, it's all 'bout me\nShout it out even louder",
+        "startChunk": 3616,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dce804da-e818-4cc7-b794-9a502d505681",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 3783,
+            "endChunk": 3798
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 3772,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e0951f4f-8c01-4b5b-98de-ee024e42b125",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3812,
+            "endChunk": 3850
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "희미하게 dark mystery\n다른 story, the monster in me",
+        "romanization": "huimihage dark mystery\ndareun story, the monster in me",
+        "english": "A faint, dark mystery\nA different story, the monster in me",
+        "startChunk": 3801,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8faa31f0-1bd3-46b9-ba63-1db78aeb81d2",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3984,
+            "endChunk": 4029
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Underneath it all\nYeah, I'm still the same me",
+        "startChunk": 3973,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7682a58d-85f1-446f-92b4-10aabf939a30",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4123,
+            "endChunk": 4318
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "But I'm dressed like a night⁣mare",
+        "startChunk": 4112,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "269ca168-3ce6-45d4-9a8d-a91e03e01b9e",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4226,
+            "endChunk": 4276
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Drop, drop, drop, drop\ndrop, drop, drop, drop",
+        "startChunk": 4215,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "df5a38f1-01e7-4fc0-8444-dae770e0877b",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4274,
+            "endChunk": 4364
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Le-le-le-le-le-le-lethal",
+        "startChunk": 4263,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "f8304083-43d6-4c0a-abb9-734ed314ed4a",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 4362,
+            "endChunk": 4425
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Da da da, da da, da da da da da, that's lethal\n춤추듯, I kill them with the rhythm",
+        "romanization": "Da da da, da da, da da da da da, that's lethal\nchumchudeut, I kill them with the rhythm",
+        "english": "Da da da, da da, da da da da da, that's lethal\nLike dancing, I kill them with the rhythm",
+        "startChunk": 4351,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ddfa18d7-072c-43ac-b756-954c802027fa",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4433,
+            "endChunk": 4474
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "That's lethal",
+        "startChunk": 4422,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6e70be6a-64ad-4b09-923f-96ca59ffe301",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 4503,
+            "endChunk": 4525
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Looks can kill, we're so lethal",
+        "startChunk": 4492,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d7c79509-5a44-4dce-8a18-7cb1ef5ef38e",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4538,
+            "endChunk": 4568
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Yeah you know",
+        "startChunk": 4527,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c9fca5c4-c29a-4deb-bcab-75d91cefce4d",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4548,
+            "endChunk": 4610
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Da da da, da da, da da da da da, that's lethal\nOh the way I kill thеm, I should confess",
+        "startChunk": 4537,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "407e974c-db3d-47f7-b060-0c0e6e16dfea",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4617,
+            "endChunk": 4659
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "So lethal",
+        "startChunk": 4606,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dbf7bb5a-5f6a-4073-a1ee-84ab034598b8",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 4706,
+            "endChunk": 4721
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 4695,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "10737d63-f6cd-45d7-bbe8-56ac41218bef",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4805,
+            "endChunk": 4830
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We're so lethal",
+        "startChunk": 4794,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "70d35d56-db58-4971-a176-80b6fabf8d77",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 4891,
+            "endChunk": 4906
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm drop dead",
+        "startChunk": 4880,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "80f131a9-5cd2-4765-861c-0b9916ad1c01",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 5012,
+            "endChunk": 5075
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "How'd she get so lethal?\nLethal",
+        "startChunk": 5001,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

@@ -73,6 +73,12 @@ class MacronRomajiTests(unittest.TestCase):
         self.assertEqual(kanjiLineToReading("私", "romaji"), "watashi")
         self.assertEqual(kanjiLineToReading("私たち", "romaji"), "watashi tachi")
 
+    def test_sabishii_is_sung_samishii(self):
+        # TWICE "Funny Valentine": 寂しくしないで is sung samishiku; UniDic says sabishiku.
+        self.assertEqual(kanjiLineToReading("寂しくしないで", "romaji"), "samishiku shi nai de")
+        self.assertEqual(kanjiLineToReading("寂しい", "hiragana"), "さみしい")
+        self.assertEqual(kanjiLineToReading("寂しさ", "hiragana").replace(" ", ""), "さみしさ")
+
     def test_ashita_reading_override(self):
         # Real bug report: 明日への衝動 romanized as "asu e no shōdō" - UniDic's default reading
         # for 明日 is the more formal/literary あす, not the near-universal casual あした lyrics
@@ -127,3 +133,68 @@ class MacronRomajiTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContextReadingTests(unittest.TestCase):
+    def test_nanika_not_nanka(self):
+        self.assertEqual(kanjiLineToReading("何か足りない", "hiragana"), "なに か たり ない")
+
+    def test_nan_before_a_counter_or_a_t_d_n_sound(self):
+        for text, want in (("何人", "なん にん"), ("何度", "なん ど"), ("何回", "なん かい"), ("何歳", "なん さい"),
+                           ("何時", "なん じ"), ("何だ", "なん だ"), ("何で", "なん で"), ("何て", "なん て"),
+                           ("何の", "なん の"), ("何と", "なん と"), ("何だか", "なん だ か"), ("何でも", "なん で も"),
+                           ("何なら", "なん なら"), ("何です", "なん です")):
+            self.assertEqual(kanjiLineToReading(text, "hiragana"), want, text)
+
+    def test_nani_before_other_particles_verbs_and_on_its_own(self):
+        for text, want in (("何を", "なに お"), ("何が", "なに が"), ("何も", "なに も"), ("何か", "なに か"),
+                           ("何から", "なに から"), ("何に", "なに に"), ("何より", "なに より"),
+                           ("何してる", "なに し てる"), ("何", "なに")):
+            self.assertEqual(kanjiLineToReading(text, "hiragana"), want, text)
+
+    def test_nani_at_the_end_of_a_phrase_or_line(self):
+        self.assertEqual(kanjiLineToReading("君が何 だ", "hiragana"), "きみ が なに だ")      # a space after 何 ends the phrase
+        self.assertEqual(kanjiLineToReading("何？", "hiragana"), "なに？")
+
+    def test_nani_compounds_that_are_not_counters(self):
+        self.assertEqual(kanjiLineToReading("何者", "romaji"), "nanimono")
+        self.assertTrue(kanjiLineToReading("何色", "hiragana").startswith("なに"))      # 色 is not a counter
+
+    def test_shita_after_no(self):
+        self.assertEqual(kanjiLineToReading("太陽の下で", "hiragana"), "たいよう の した で")
+
+    def test_other_shita_readings_unchanged(self):
+        self.assertEqual(kanjiLineToReading("下手", "hiragana"), "へた")
+
+
+class KimiNotKunTests(unittest.TestCase):
+    def test_kimi_after_any_word_is_kimi_not_kun(self):
+        # UniDic tags 君 as the suffix -くん whenever a noun precedes it, with no space or line break to give it away
+        self.assertEqual(kanjiLineToReading("今君", "hiragana"), "いま きみ")
+        self.assertEqual(kanjiLineToReading("僕君", "hiragana"), "ぼく きみ")
+        self.assertEqual(kanjiLineToReading("愛してる君", "hiragana"), "あいし てる きみ")
+        self.assertEqual(kanjiLineToReading("君", "hiragana"), "きみ")
+        self.assertEqual(kanjiLineToReading("今君と", "romaji"), "ima kimi to")
+
+    def test_kun_never_appears_for_the_character_on_its_own(self):
+        for text in ("今君", "ジミン君", "僕君が", "あの君は"):
+            self.assertNotIn("くん", kanjiLineToReading(text, "hiragana"), text)
+            self.assertNotIn("kun", kanjiLineToReading(text, "romaji"), text)
+
+    def test_compounds_with_the_character_are_unaffected(self):
+        self.assertNotEqual(kanjiLineToReading("君臨", "hiragana"), "きみ りん")
+
+
+    """TWICE "Doughnut": after "Feeling" + a line break MeCab tagged 君 as the name suffix -くん, so 君を showed as くん."""
+
+    def test_pronoun_after_a_line_break_is_kimi(self):
+        self.assertEqual(kanjiLineToReading("Feeling\n君を好きになって", "hiragana"), "Feeling きみ お すき に なって")
+
+    def test_pronoun_after_a_space_is_kimi(self):
+        self.assertTrue(kanjiLineToReading("Feeling 君を", "hiragana").endswith("きみ お"))
+
+    def test_karaoke_syllables_for_the_real_card(self):
+        from core.karaoke_timing import timeLine
+        r = timeLine("クルクル巡る Feeling\n君を好きになって", "Japanese", 100, 400, [], None, unit="syllable")
+        kimi = next(p for p in r["pieces"] if p["isWord"] and p["text"] == "君を")
+        self.assertEqual([s["label"] for s in kimi["syllables"]], ["き", "み", "お"])

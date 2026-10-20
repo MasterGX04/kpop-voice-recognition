@@ -1,0 +1,439 @@
+[
+    {
+        "lyricId": "b23e6395-8ec7-4b4e-8503-08aad600b485",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 370,
+            "endChunk": 410
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "어린 맘속 헤매던 cosmos\n터진 눈물 잃어버린 color",
+        "romanization": "eorin mamsok hemaedeon cosmos\nteojin nunmul ireobeorin color",
+        "english": "My childish heart once lost in the cosmos\nTears that burst, I’ve lost colors",
+        "startChunk": 359,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b03238ec-ceef-4eba-94c8-309332a473a3",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 554,
+            "endChunk": 595
+        },
+        "language": "Korean",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "But I’m with you, every day and night\n모든 별을 안고서 keep dreamin’",
+        "romanization": "But I’m with you, every day and night\nmodeun byeoreul angoseo keep dreamin'",
+        "english": "But I’m with you, every day and night\nHolding all the stars, keep dreamin’",
+        "startChunk": 543,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1680dce0-b57d-4797-b351-7cf76d6106bd",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 739,
+            "endChunk": 882
+        },
+        "language": "Korean",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "날 깨뜨려서 만들래\n단 하나뿐인 bouquet\nGlassy serenade 서툴러도 뭐 어때?",
+        "romanization": "nal kkaetteuryeoseo mandeullae\ndan hanappunin boquet\nGlassy serenade seotulreodo mweo eottae",
+        "english": "Break myself apart to make\nA one-and-only bouquet\nGlassy serenade even if I’m clumsy, so what?",
+        "startChunk": 728,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0b5e5a53-d0ac-4b58-b80b-9bc12f5afc23",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 936,
+            "endChunk": 1012
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "은하수 아래서 take my hands\n시들지 않을 꿈에\n널 데려가고 있잖아",
+        "romanization": "eunhasu araeseo take my hands\nshideulji aneul kkume\nneol deryeogago itjana",
+        "english": "Beneath the Milky Way, take my hands\nInto a dream that never fades\nI’m leading you there",
+        "startChunk": 925,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e3530aad-4cb9-413d-a8a5-08cbea8079b1",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 1132,
+            "endChunk": 1272
+        },
+        "language": "Korean",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "봄 지나 겨울 와도\n다시 피어날 my heart",
+        "romanization": "bom jina gyeoul wado\ndashi pieonal my heart",
+        "english": "Through every spring and winter\nBlooming once more, my heart",
+        "startChunk": 1121,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6c04f28e-b2ac-4a69-b437-ba1e24b565e0",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 1304,
+            "endChunk": 1389
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "커진 심장 소릴 들어봐\n영원히 기억될 이 순간\n가사가 된 꽃잎들을 봐\n이미 넌 불러본 멜로디",
+        "romanization": "keojin shimjang soril deureobwa\nyeongweonhi gieokdwel i sungan\nkasaga dwen kkochipdeureul bwa\nimi neon bulleobon mellodi",
+        "english": "Hear the sound of the heart growing louder\nThis moment will be remembered forever\nLook at the petals, turned into lyrics\nA melody you’ve already sung",
+        "startChunk": 1293,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c2efb09f-5a4b-4444-a90d-89e494d44f54",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 1673,
+            "endChunk": 1747
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "L O V E, right?\nL O V E, right?\nBe my, be my light!\nBe my, be my light!",
+        "startChunk": 1662,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "85a4f8b0-8cf2-4a1b-916e-d63016947731",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 1835,
+            "endChunk": 1862
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Now then\nWe’re blooming, yeah we’re blooming, baby\nWe’re blooming, can you hug me?",
+        "startChunk": 1824,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "05db3ed3-cc38-4935-8e38-c01ef7a71feb",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 2042,
+            "endChunk": 2237
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Hold up hold up, I can’t breathe\nI’m ready ready to make it",
+        "startChunk": 2031,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6af76406-a657-4517-ba74-964b71b46847",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 2145,
+            "endChunk": 2237
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "하나의 숨결에 담기엔\n널 향한 말들이 넘쳐",
+        "romanization": "hanaye sumgyeore damgien\nneol hyanghan mandeuri neomchyeo",
+        "english": "One breath could never hold it all\nThese words I have for you just overflow",
+        "startChunk": 2134,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1c4b2722-747d-4b99-86cb-3084eeac91da",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 2227,
+            "endChunk": 2416
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "너는 뭐랄까? 나를 웃게 하는 춤\n매일 round n’ round 서로 가득 채울 품\n언제 어디까지나 깨고 싶지 않은 꿈\nGonna zoom zoom zoom on just you you you",
+        "romanization": "neoneun mweoralkka? nareul utge haneun chum\nmaeil round n' round seoro gadeuk caheul pum\neonje eodikkajina kkaego shipji aneun kkum\nGonna zoom zoom zoom on just you you you",
+        "english": "How do I say it? You’re the dance that makes me smile\nEvery day round n’ round, arms that fill each other A dream I never want to wake from anytime anywhere\nGonna zoom zoom zoom on just you you you",
+        "startChunk": 2216,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4cfb721a-1795-4cda-9de4-c3b0e8d67e5a",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 2421,
+            "endChunk": 2566
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "지구를 벗어나도\n다시 피어날 my heart",
+        "romanization": "jigureul beoseonado\ndashi pieonal my heart",
+        "english": "Even if we leave this earth\nMy heart will bloom again",
+        "startChunk": 2410,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47a37a32-e394-4966-87a5-b8c19cd1c69b",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 2596,
+            "endChunk": 2682
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "커진 심장 소릴 들어봐\n영원히 기억될 이 순간\n가사가 된 꽃잎들을 봐\n이미 넌 불러본 멜로디",
+        "romanization": "keojin shimjang soril deureobwa\nyeongweonhi gieokdwel i sungan\nkasaga dwen kkochipdeureul bwa\nimi neon bulleobon mellodi",
+        "english": "Hear the sound of the heart growing louder\nThis moment will be remembered forever\nLook at the petals, turned into lyrics\nA melody you’ve already sung",
+        "startChunk": 2585,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1084d3d8-449c-4963-b461-2b8f2feb79e9",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 2966,
+            "endChunk": 3041
+        },
+        "language": "English",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "L O V E, right?\nL O V E, right?\nBe my, be my light!\nBe my, be my light!",
+        "startChunk": 2955,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47bc7cf7-3ade-4f38-9f39-85ae2c2ac6a9",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 3127,
+            "endChunk": 3156
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Now then\nWe’re blooming, yeah we’re blooming, baby\nWe’re blooming, can you hug me?",
+        "startChunk": 3116,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0e494eea-989c-4776-a00a-a04f1e999d06",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 3356,
+            "endChunk": 3512
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "Then I realize\n모든 꽃말은 너야",
+        "romanization": "Then I realize\nmodeun kkotmareun neoya",
+        "english": "Then I realize\nYou are the meaning of every flower",
+        "startChunk": 3345,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "720debbd-3159-4494-987f-785728391176",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 3531,
+            "endChunk": 3663
+        },
+        "language": "English",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "It’s time to get you so I run",
+        "startChunk": 3520,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "31995642-29d4-443d-a9f1-5cf6af71f495",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 3635,
+            "endChunk": 3664
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Run",
+        "startChunk": 3624,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2f0bc327-a8b5-42dd-a074-c61c24d96906",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 3658,
+            "endChunk": 3707
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Run",
+        "startChunk": 3647,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "40db1876-dddd-4afb-8088-fcd20986624b",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 3704,
+            "endChunk": 3790
+        },
+        "language": "Korean",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "커진 심장 소릴 들어봐\n영원히 기억될 이 순간\n가사가 된 꽃잎들을 봐\n이미 넌 불러본 멜로디",
+        "romanization": "keojin shimjang soril deureobwa\nyeongweonhi gieokdwel i sungan\nkasaga dwen kkochipdeureul bwa\nimi neon bulleobon mellodi",
+        "english": "Hear the sound of the heart growing louder\nThis moment will be remembered forever\nLook at the petals, turned into lyrics\nA melody you’ve already sung",
+        "startChunk": 3693,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "089cc854-5b96-41f6-9248-402bfff575e2",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 4073,
+            "endChunk": 4146
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "L O V E, right?\nL O V E, right?\nBe my, be my light!\nBe my, be my light!",
+        "startChunk": 4062,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "171652e2-c469-49d8-ae29-5398c1caed6c",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 4235,
+            "endChunk": 4264
+        },
+        "language": "English",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Now then\nWe’re blooming, yeah we’re blooming, baby\nWe’re blooming, can you hug me?",
+        "startChunk": 4224,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d3fc54e6-28cd-4951-b675-9e7931d80fe7",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 4453,
+            "endChunk": 4540
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We’re blooming, yeah we’re blooming, baby\nWe’re blooming, can you hug me?",
+        "startChunk": 4442,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

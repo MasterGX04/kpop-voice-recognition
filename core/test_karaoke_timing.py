@@ -64,6 +64,23 @@ class SegmentTests(unittest.TestCase):
         self.assertEqual("".join(p["text"] for p in segmentLine("안녕 하세요", "Korean")), "안녕 하세요")
 
 
+class CommaPhraseTests(unittest.TestCase):
+    # Crystal Snow, Jungkook: "It's always you, It's always you, crystal snow" is three rows cut at the commas.
+    ROWS = [["Jungkook", 6646, 6681, False, False], ["Jungkook", 6687, 6716, False, False],
+            ["Jungkook", 6718, 6749, False, False]]
+    TEXT = "It’s always you, It’s always you, crystal snow"
+
+    def test_commas_are_marked_on_the_word_before_them(self):
+        for language in ("English", "Japanese"):
+            words = [p for p in segmentLine(self.TEXT, language) if p["isWord"]]
+            self.assertEqual([p["commaAfter"] for p in words], [False, False, True, False, False, True, False, False], language)
+
+    def test_rows_are_cut_at_the_commas(self):
+        for language in ("English", "Japanese"):
+            rows = timeLine(self.TEXT, language, 6646, 6749, self.ROWS, ["Jungkook"])["rows"]
+            self.assertEqual([len(words) for _, _, words in rows], [3, 3, 2], language)
+
+
 class StretchTests(unittest.TestCase):
     def test_ad_lib_rows_and_other_members_are_ignored(self):
         self.assertEqual(buildStretches(STAY_GOLD_ROWS, ["J-Hope"], 2635, 2996),
@@ -676,6 +693,116 @@ class HeldVowelTests(unittest.TestCase):
     def test_a_long_vowel_written_in_kana_is_a_held_beat_too(self):
         units = self._units("かんじょう")
         self.assertEqual([(l, h) for l, h, he in units], [("か", False), ("ん", True), ("じょ", False), ("ー", True)])
+
+
+class ContractionTests(unittest.TestCase):
+    """An English contraction is one word and one sung syllable: don't, I'll, we'll (it was split at the apostrophe)."""
+
+    def test_japanese_lines_keep_contractions_whole(self):
+        r = timeLine("How we gonna change it?" + chr(10) + "We don't know yet" + chr(10) + "でも I'll say we'll go", "Japanese", 0, 300, [], None, unit="syllable")
+        for word in ("don't", "I'll", "we'll"):
+            self.assertIn(word, r["words"])
+        self.assertNotIn("t", r["words"])
+        self.assertNotIn("ll", r["words"])
+        self.assertEqual([p["weight"] for p in _words(r) if p["text"] in ("don't", "I'll", "we'll")], [1, 1, 1])
+
+    def test_pieces_still_reassemble_to_the_text(self):
+        text = "We don't know"
+        self.assertEqual("".join(p["text"] for p in segmentLine(text, "Japanese")), text)
+
+    def test_curly_apostrophe_and_korean_lines(self):
+        self.assertIn("I’ll", timeLine("We I’ll go", "Japanese", 0, 100, [], None, unit="syllable")["words"])
+        self.assertIn("don't", timeLine("사랑 don't know", "Korean", 0, 100, [], None, unit="syllable")["words"])
+
+    def test_syllable_counts(self):
+        from core.karaoke_timing import englishSyllables
+        for w in ("don't", "I'll", "we'll", "it's", "can't", "I'm", "they'll"):
+            self.assertEqual(englishSyllables(w), 1, w)
+
+
+class CompressedWordTests(unittest.TestCase):
+    def _units(self, text, kana, words):
+        import os, tempfile
+        from core import compressed_words
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("# c\n" + "\n".join(words) + "\n")
+            orig = compressed_words._PATH
+            compressed_words._PATH = path
+            try:
+                from core.karaoke_timing import splitUnits
+                return splitUnits({"text": text, "weight": len(kana), "kana": kana}, "Japanese")
+            finally:
+                compressed_words._PATH = orig
+
+    def test_a_listed_ending_folds_its_last_vowel(self):
+        units = self._units("知らない", "シラナイ", ["ない"])
+        self.assertEqual([u["held"] for u in units], [False, False, False, True])
+
+    def test_every_squeezable_i_in_a_listed_word_folds_and_a_contained_entry_matches(self):
+        held = lambda text, kana, words: [u["held"] for u in self._units(text, kana, words)]
+        self.assertEqual(held("曖昧", "アイマイ", ["曖昧"]), [False, True, False, True])       # ai-mai
+        self.assertEqual(held("愛の", "アイノ", ["愛"]), [False, True, False])                 # 愛 inside 愛の
+        self.assertEqual(held("せい", "セイ", ["せい"]), [False, True])                        # already folded by isHeldVowel
+
+    def test_an_unlisted_word_is_unchanged(self):
+        self.assertEqual([u["held"] for u in self._units("知らない", "シラナイ", ["たい"])], [False] * 4)
+
+    def test_only_an_i_after_a_sung_syllable_is_folded(self):
+        self.assertEqual([u["held"] for u in self._units("好き", "スキ", ["好き"])], [False, False])
+        self.assertEqual([u["held"] for u in self._units("いい", "イイ", ["いい"])], [False, True])   # first い has nothing before it
+
+    def test_remove_matching_drops_the_listed_endings_of_a_word(self):
+        import os, tempfile
+        from core import compressed_words as cw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.txt")
+            cw.addWord("ない", path)
+            self.assertEqual(cw.removeMatching("知らない", path), ["ない"])
+            self.assertFalse(cw.isCompressed("知らない", path))
+
+    def test_timeline_flags_squeezable_words_on_or_off(self):
+        from core.karaoke_timing import timeLine
+        r = timeLine("知らない 好き", "Japanese", 0, 100, [], None, unit="syllable")
+        flags = {w["text"]: w["squeeze"] for w in r["pieces"] if w.get("isWord")}
+        self.assertEqual(flags["知らない"], "on")        # ない is in the shipped list
+        self.assertIsNone(flags["好き"])                  # last beat is not a bare vowel
+
+    def test_add_and_remove_words(self):
+        import os, tempfile
+        from core import compressed_words as cw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.txt")
+            self.assertTrue(cw.addWord("愛", path))
+            self.assertFalse(cw.addWord("愛", path))
+            self.assertTrue(cw.isCompressed("愛", path))
+            self.assertTrue(cw.removeWord("愛", path))
+            self.assertFalse(cw.isCompressed("愛", path))
+
+
+class EnglishSplitTests(unittest.TestCase):
+    def words(self, text):
+        return [p["text"] for p in segmentLine(text, "English") if p["isWord"]]
+
+    def test_pause_inside_english_word_splits_it(self):
+        pieces = segmentLine("a night" + M + "mare", "English")
+        self.assertEqual([p["text"] for p in pieces if p["isWord"]], ["a", "night", "mare"])
+        self.assertEqual("".join(p["text"] for p in pieces), "a nightmare")
+        self.assertTrue(next(p for p in pieces if p["text"] == "night")["pauseAfter"])
+
+    def test_hyphenated_word_is_one_word_by_default(self):
+        self.assertEqual(self.words("le-le-le-lethal, baby"), ["le-le-le-lethal,", "baby"])
+
+    def test_hyphen_flag_splits_each_part(self):
+        from core.lyric_text import HYPHEN_SPLIT_MARK as H
+        pieces = segmentLine(H + "le-le-le-lethal, baby", "English")
+        self.assertEqual([p["text"] for p in pieces if p["isWord"]], ["le", "le", "le", "lethal", "baby"])
+        self.assertEqual("".join(p["text"] for p in pieces), "le-le-le-lethal, baby")
+
+    def test_hyphen_flag_never_reaches_stripped_text(self):
+        from core.lyric_text import HYPHEN_SPLIT_MARK as H
+        self.assertEqual(stripAll(H + "le-le"), "le-le")
 
 
 if __name__ == "__main__":

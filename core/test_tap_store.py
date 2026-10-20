@@ -3,6 +3,7 @@ Tests for core/tap_store.py. Uses a temp directory as the project root, never th
 Run with: venv/Scripts/python.exe -m unittest core.test_tap_store -v
 """
 
+import json
 import os
 import tempfile
 import unittest
@@ -37,10 +38,34 @@ class TapStoreTests(unittest.TestCase):
         self.assertEqual(take["lag"], 4.5)
         self.assertTrue(take["takenAt"])
 
-    def test_changed_words_make_the_take_stale_and_apply_nothing(self):
-        saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631}, root=self.root)
+    def test_edited_words_carry_surviving_taps_to_their_new_indices(self):
+        saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631, 2: 675.2, 3: 690}, raw={2: 680.0}, root=self.root)
         take = getTake("TWICE", "Doughnut", "L1", ["手", "を", "振", "って", "背を"], self.root)
+        self.assertEqual(take["status"], "ok")
+        self.assertEqual(take["anchors"], {0: 631.0, 4: 690.0})
+        self.assertEqual((take["remapped"], take["dropped"], take["raw"]), (True, 1, {}))
+
+    def test_a_removed_word_shifts_later_taps_back(self):
+        saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631, 3: 690}, root=self.root)
+        take = getTake("TWICE", "Doughnut", "L1", ["手", "振って", "背を"], self.root)
+        self.assertEqual(take["anchors"], {0: 631.0, 2: 690.0})
+
+    def test_unchanged_words_are_not_flagged_as_remapped(self):
+        saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631}, root=self.root)
+        take = getTake("TWICE", "Doughnut", "L1", WORDS, self.root)
+        self.assertEqual((take["remapped"], take["dropped"]), (False, 0))
+
+    def test_no_surviving_tapped_word_or_an_old_take_without_word_texts_is_stale(self):
+        saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631}, root=self.root)
+        take = getTake("TWICE", "Doughnut", "L1", ["x", "y"], self.root)
         self.assertEqual((take["status"], take["anchors"]), ("stale", {}))
+        path = tapsPath("TWICE", "Doughnut", self.root)
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        del data["L1"]["wordTexts"]
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        self.assertEqual(getTake("TWICE", "Doughnut", "L1", ["手", "振"], self.root)["status"], "stale")
 
     def test_other_lyrics_in_the_file_are_untouched_and_an_empty_take_clears_only_its_own(self):
         saveTake("TWICE", "Doughnut", "L1", WORDS, {0: 631}, root=self.root)

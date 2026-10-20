@@ -1,0 +1,667 @@
+[
+    {
+        "lyricId": "d8914205-32b6-439b-a195-2fbcdca885dc",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 177,
+            "endChunk": 195
+        },
+        "language": "English",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh better",
+        "startChunk": 166,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d1d0d6f1-8e8e-4f96-a8ad-ef6621f0c57e",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 370,
+            "endChunk": 386
+        },
+        "language": "English",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh better",
+        "startChunk": 359,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "23766415-144f-4282-8721-d9c1cc4a0286",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 507,
+            "endChunk": 659
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "お互いの夢　\n追い掛けて過ごす日々",
+        "romanization": "o tagai no yume  \noikake te sugosu hibi",
+        "english": "Spending day after day \nrunning after each other’s dreams",
+        "startChunk": 496,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f28c005d-95c9-4f67-92ba-a36a0425d2d2",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 698,
+            "endChunk": 859
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "電話越しの君はいつも優しくて",
+        "romanization": "denwa goshi no kimi wa itsu mo yasashikute",
+        "english": "You are so affectionate over the phone",
+        "startChunk": 687,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d37c671f-51d3-4ae7-a8b5-b77d04cfb6c2",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 879,
+            "endChunk": 923
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "だけど側にいられたらなんて",
+        "romanization": "da kedo gawa ni iraretara nante",
+        "english": "But I keep wishing you were by my side",
+        "startChunk": 868,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "81ca1df0-f050-4028-8405-e5b64f1c379e",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 999,
+            "endChunk": 1033
+        },
+        "language": "English",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I want you now, I need you now",
+        "startChunk": 988,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "948306d5-b5f6-41a9-889e-2952a5381a9e",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 1070,
+            "endChunk": 1189
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "強がってみても\n隠せないから Oh baby",
+        "romanization": "tsuyo gatte mite mo\nkakuse nai kara Oh baby",
+        "english": "Even if I pretend to be fine, \nI can’t hide it, oh baby",
+        "startChunk": 1059,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3b15aa77-d384-4c47-81ae-9ae182f73256",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 1252,
+            "endChunk": 1276
+        },
+        "language": "English",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I know the way",
+        "startChunk": 1241,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bfa795bf-3991-4442-a3d8-bebf0726b29c",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 1275,
+            "endChunk": 1285
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "本当の心　二人でシェアして\nどんな事だって",
+        "romanization": "honto no kokoro futari de shiea shi te\ndonna koto datte",
+        "english": "Let’s share the things in our hearts\nNo matter what it is",
+        "startChunk": 1264,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3afc258a-03c9-4a25-913e-dac34e25cfb3",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 1425,
+            "endChunk": 1445
+        },
+        "language": "English",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh better, oh better",
+        "startChunk": 1414,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5dd4be27-314d-43c4-a095-bd06d865e9d3",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 1467,
+            "endChunk": 1476
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "君の声\n不安も涙も溶かしてくの",
+        "romanization": "kimi no koe\nfuan mo namida mo tokashiteku no",
+        "english": "Hearing your voice…\n…makes my fears and tears disappear",
+        "startChunk": 1456,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "686dc62c-77ac-4f05-8656-87d60eed78c4",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 1624,
+            "endChunk": 1683
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "‘Cause you make it better 君だから Better\nそう No one, no one　他にはいないの",
+        "romanization": "'Cause you make it better kimi da kara Better\nsō No one, no one hoka ni wai nai no",
+        "english": "‘Cause you make it better, because it’s you, it’s better\nYes, no one, no one is there for me besides you",
+        "startChunk": 1613,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "62fd259f-ca06-4fd6-b0f3-c297b6c0c983",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 1852,
+            "endChunk": 1877
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "Better 待ち焦がれてる\nもう Can’t lie, won’t lie 抑えない No more",
+        "romanization": "Better machikogare teru\nmō Can’t lie, won’t lie osae nai No more",
+        "english": "Better, this is what I long for\nCan’t lie, won’t lie, I can’t hold it back, no more",
+        "startChunk": 1841,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bcb2e886-e775-46c9-8d8a-c256c818ec13",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 2061,
+            "endChunk": 2093
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "Ooh la la la ooh la la la la oh\nOoh la la la 踊る My heart",
+        "romanization": "Ooh la la la ooh la la la la oh\nOoh la la la odoru My heart",
+        "english": "Ooh la la la ooh la la la la oh\nOoh la la la, my heart dances",
+        "startChunk": 2050,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6de081fb-ff71-4cd9-8020-e2b632dab7b5",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 2236,
+            "endChunk": 2309
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "No one, no one, no one, no one\nいつだって Better 君がいるから",
+        "romanization": "No one, no one, no one, no one\nitsu datte Better kimi ga iru kara",
+        "english": "No one, no one, no one, no one\nAlways better, because you’re here",
+        "startChunk": 2225,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c3657df6-53b2-433c-8313-a81b40deaebb",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 2427,
+            "endChunk": 2450
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "ねぇ I miss you 連絡ミス\n続くと凹んで超 Big issue",
+        "romanization": "nē I miss you renraku misu\ntsuzuku to hekon de chō Big issue",
+        "english": "Hey, I miss you, when we keep miscommunicating\nIt’s a very big issue",
+        "startChunk": 2416,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dbacd38e-26f2-47dc-843f-00c6f0a1b2ba",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 2525,
+            "endChunk": 2571
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "突然電話の着信 It’s you\n君の声聞くと It’s all better",
+        "romanization": "totsuzen denwa no chakushin It’ s you\nkimi no koe kiku to It’s all better",
+        "english": "Suddenly a call arrives, it’s you\nWhen I hear your voice, it’s so better",
+        "startChunk": 2514,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1552639b-b696-4693-9d9e-09753540df71",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 2612,
+            "endChunk": 2663
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "So good 文句なしで My knight\nビタミンみたい So bright\nWith you 何事も プラスになるよ",
+        "romanization": "So good monku nashi de My knight\nbitamin mitai So bright\nWith you nanigoto mo purasu ni naru yo",
+        "english": "So good, no objection, my knight\nLike a vitamin, so bright\nWith you, everything will be a plus",
+        "startChunk": 2601,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c886990e-ec2a-447a-b731-5825aefe93f1",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 2812,
+            "endChunk": 2821
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "本当の私教えてくれた\nどんな時だって",
+        "romanization": "hontō no watashi oshie te kure ta\ndonna toki datte",
+        "english": "You told me who I really was\nNo matter when it is",
+        "startChunk": 2801,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1fe13051-db2c-40a7-934f-6c34b9d99805",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 2962,
+            "endChunk": 2980
+        },
+        "language": "English",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh better, oh better",
+        "startChunk": 2951,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4c23080b-9f4d-4e0b-8260-e149c8020fd3",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 3004,
+            "endChunk": 3044
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "風船みたいに\n君への想いが膨らんでく",
+        "romanization": "fūsen mitai ni\nkimi e no omoi ga fukuran deku",
+        "english": "Like a balloon\nMy feelings toward you swell up",
+        "startChunk": 2993,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "27171fba-fbeb-4413-9db4-ca92bf85050d",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 3159,
+            "endChunk": 3217
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "‘Cause you make it better 君となら Better\n向かい風力に変えて",
+        "romanization": "‘Cause you make it better kimi to nara Better\nmukaikaze ryoku ni kaete",
+        "english": "‘Cause you make it better, if it’s with you, it’s better\nTurning this headwind into a strength",
+        "startChunk": 3148,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8a746f4f-d8d5-4c46-aba1-09fd30a73632",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 3390,
+            "endChunk": 3409
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "Better まだまだ行ける\nゴールで会おう祈るよ Good luck",
+        "romanization": "Better madamada ikeru\ngōru de aō inoru yo Good luck",
+        "english": "Bettеr, I can still go on\nLet’s meet at the goal, I’ll wish you good luck",
+        "startChunk": 3379,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bdc3f14c-91ab-4195-9f25-ad1a94f9d9b4",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 3599,
+            "endChunk": 3630
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "Ooh la la la ooh la la la la oh\nOoh la la la 揺れる My heart",
+        "romanization": "Ooh la la la ooh la la la la oh\nOoh la la la yureru My heart",
+        "english": "Ooh la la la ooh la la la la oh\nOoh la la la, my heart sways",
+        "startChunk": 3588,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5eafbfa8-b0b7-45a9-abde-dbe6b8d0a19f",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 3772,
+            "endChunk": 3844
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "No one, no one, no one, no one\nいつだって Better 君がいるから",
+        "romanization": "No one, no one, no one, no one\nitsu datte Better kimi ga iru kara",
+        "english": "No one, no one, no one, no one\nAlways better, because you’re here",
+        "startChunk": 3761,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "34d95cea-1fee-44b1-a452-94b8b82873ed",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 3964,
+            "endChunk": 4032
+        },
+        "language": "English",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Your love for me",
+        "startChunk": 3953,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "066d006e-9783-43c4-9c0a-0dad42ea0542",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 4048,
+            "endChunk": 4099
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "止まらない時のように",
+        "romanization": "tomara nai toki no yō ni",
+        "english": "Doesn’t stop, like the time itself",
+        "startChunk": 4037,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e3d22692-f5b5-43a2-ab6b-8871072efadc",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 4156,
+            "endChunk": 4221
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "未来へ向かおう",
+        "romanization": "mirai e mukaō",
+        "english": "Let us go towards the future, oh oh",
+        "startChunk": 4145,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "20764009-f891-4ad8-a4d5-a01adf8af1bd",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 4347,
+            "endChunk": 4370
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "嬉しい事悲しい事\n写真みたいに覚えておこう",
+        "romanization": "ureshī koto kanashī koto\nshashin mitai ni oboe te okō",
+        "english": "Happy things, sad things\nLet’s remember them like photographs",
+        "startChunk": 4336,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2179d51c-84c6-4d71-915f-ab152279edd3",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 4444,
+            "endChunk": 4489
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "君に会えた時全部を\n鮮やかに伝えられるよう",
+        "romanization": "kimi ni ae ta toki zenbu o\nazayaka ni tsutae rareru yō",
+        "english": "I can vividly tell you\nevery detail about the time we met",
+        "startChunk": 4433,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1b475485-3979-4bc9-8357-a17aef83784e",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 4534,
+            "endChunk": 4584
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "毎日頑張れなくていいよ\n甘えたい時は Say so\nI will be your shining light",
+        "romanization": "mainichi ganbare naku te īyo\namae tai toki wa Say so\nI will be your shining light",
+        "english": "We’ll do our best each day\nWhen you want to depend on me, say so\nI will be your shining light",
+        "startChunk": 4523,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fff70cab-973b-4932-a08a-06dec06c7a22",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 4695,
+            "endChunk": 4754
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "‘Cause you make it better 君だから Better\nそう No one, no one　他にはいないの",
+        "romanization": "'Cause you make it better kimi da kara Better\nsō No one, no one hoka ni wai nai no",
+        "english": "‘Cause you make it better, because it’s you, it’s better\nYes, no one, no one is there for me besides you",
+        "startChunk": 4684,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "40d0ba40-87ec-4506-af69-e9cacef015a1",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 4924,
+            "endChunk": 4949
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "Better 待ち焦がれてる\nもう Can’t lie, won’t lie 抑えない No more",
+        "romanization": "Better machikogare teru\nmō Can’t lie, won’t lie osae nai No more",
+        "english": "Better, this is what I long for\nCan’t lie, won’t lie, I can’t hold it back, no more",
+        "startChunk": 4913,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d15098d0-dc9f-4c27-a699-c51b56e67a62",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 5133,
+            "endChunk": 5164
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "Ooh la la la ooh la la la la oh\nOoh la la la 踊る My heart",
+        "romanization": "Ooh la la la ooh la la la la oh\nOoh la la la odoru My heart",
+        "english": "Ooh la la la ooh la la la la oh\nOoh la la la, my heart dances",
+        "startChunk": 5122,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1f576bea-ee80-4ec1-9a58-616831b969e7",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 5309,
+            "endChunk": 5381
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "No one, no one, no one, no one\nいつだって Better 君がいるから",
+        "romanization": "No one, no one, no one, no one\nitsu datte Better kimi ga iru kara",
+        "english": "No one, no one, no one, no one\nAlways better, because you’re here",
+        "startChunk": 5298,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

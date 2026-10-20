@@ -71,4 +71,17 @@ const syl = { unit: "syllable", pieces: [{ isWord: false, text: " " },
 assert.deepStrictEqual(unitStarts(syl), [10, 12, 15]);
 const wordMode = { unit: "word", pieces: [{ isWord: true, startChunk: 5, parts: [{ startChunk: 5 }, { startChunk: 9 }] }, { isWord: true, startChunk: 20 }] };
 assert.deepStrictEqual(unitStarts(wordMode), [5, 9, 20]);
+// Wipe progress: linear between start and end, clamped, instant for a zero-length syllable, null without an end time.
+const { wipeProgress } = require("./karaoke.js");
+assert.strictEqual(wipeProgress(10, 20, 5), 0);
+assert.strictEqual(wipeProgress(10, 20, 10), 0);
+assert.strictEqual(wipeProgress(10, 20, 12.5), 0.25);
+assert.strictEqual(wipeProgress(10, 20, 15), 0.5);
+assert.strictEqual(wipeProgress(10, 20, 20), 1);
+assert.strictEqual(wipeProgress(10, 20, 99), 1);
+assert.strictEqual(wipeProgress(10, 10, 10), 1);
+assert.strictEqual(wipeProgress(10, 10, 9), 0);
+assert.strictEqual(wipeProgress(10, undefined, 15), null);
+assert.strictEqual(wipeProgress(10, 20, null), null);
+assert.strictEqual(wipeProgress(undefined, 20, 15), null);
 console.log("karaoke.test.js ok");

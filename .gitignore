@@ -48,7 +48,14 @@ data/*
 !data/cedict/
 !data/jmdict/
 !data/ko_wiktionary/
+!data/grammar/
+!data/jlpt/
 tmp/
+
+# --- Secrets and API caches (never commit) ---
+.env
+.env.*
+gemini_cache/
 tmpdir/
 pitch_test/
 debug_harmonies/

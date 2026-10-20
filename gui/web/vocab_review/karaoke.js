@@ -64,6 +64,16 @@
     return chunk !== null && typeof startChunk === "number" && chunk >= startChunk;
   }
 
+  // --- Wipe: how much of a syllable has been sung, 0..1, from the clock. The fill sweeps from `startChunk` to `endChunk`
+  // (a held syllable fills slowly, a short one in a blink). null = unknown clock or no end time -> the caller pops instead.
+  // A zero-length syllable is instant. Before the start 0, after the end 1 (stays lit to the end of the clip).
+  function wipeProgress(startChunk, endChunk, chunk) {
+    if (chunk === null || chunk === undefined || typeof startChunk !== "number" || typeof endChunk !== "number") return null;
+    if (chunk <= startChunk) return chunk >= startChunk && endChunk <= startChunk ? 1 : 0;
+    if (endChunk <= startChunk || chunk >= endChunk) return 1;
+    return (chunk - startChunk) / (endChunk - startChunk);
+  }
+
   // --- Tap-along take (Part 5): one tap per word, in order. A tap records the clock chunk for the next word, skip
   // leaves it estimated, undo steps back one entry. No DOM, so it is unit-tested under node.
   function newTake(count) {
@@ -106,7 +116,7 @@
     return out;
   }
 
-  const api = { cleanLine, weightOf, segmentLine, chunkAt, isLit, newTake, unitStarts };
+  const api = { cleanLine, weightOf, segmentLine, chunkAt, isLit, wipeProgress, newTake, unitStarts };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.Karaoke = api;
 })(typeof window !== "undefined" ? window : globalThis);

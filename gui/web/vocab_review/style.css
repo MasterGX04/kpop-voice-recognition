@@ -121,6 +121,7 @@ body {
   line-height: 1.7;
   color: var(--fg);
   margin: 2px 0;
+  font-size: var(--line-size, 2em);   /* the "Text size" slider sets --line-size; the kana row scales with it */
 }
 
 .occurrence-line .tok {
@@ -130,12 +131,222 @@ body {
 
 /* Karaoke: a word is dim until it is sung, then lit for the rest of the clip. */
 .occurrence-line .tok { transition: color 0.08s; }
-.occurrence-line.playing .tok:not(.lit) { opacity: 0.5; }
-.occurrence-line .tok.lit { color: var(--singer-color, #2e86de); font-weight: 600; text-shadow: 0 0 1px rgba(0, 0, 0, 0.55); }
+.occurrence-line.playing .tok:not(.lit):not(.wiping):not(.inner) { opacity: 0.5; }
+.occurrence-line .tok.lit { color: var(--singer-color, #2e86de); }
 
+/* S5: a kana word lights syllable by syllable; a kanji word carries its kana above it (shown only while a clip plays,
+   and only when the "kana while playing" switch is on - the row keeps its space either way). */
+.occurrence-line .tok.split { display: inline; }
+.occurrence-line.playing .syl:not(.lit):not(.wiping) { opacity: 0.5; }
+.occurrence-line .syl { transition: color 0.08s; }
+.occurrence-line .syl.lit { color: var(--singer-color, #2e86de); }
+.occurrence-line .tok.has-kana { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; }
+.occurrence-line .kana { user-select: none; font-size: 0.6em; line-height: 1.2; white-space: nowrap; visibility: hidden; color: var(--muted); }
+.occurrence-line.kana-on.playing .kana { visibility: visible; }
+.occurrence-line .kana .syl.lit { color: var(--singer-color, #2e86de); }
+/* S5d wipe: while a syllable is being sung its text is a hard-stop gradient - singer colour up to --p (set per frame from the
+   clock), the unsung look after it. Same weight as the unsung and lit text: bold made the wiping word look darker than its grey neighbours and
+   shifted the line when it started. */
+.occurrence-line .wiping { color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--singer-color, #2e86de) var(--p, 0%), color-mix(in srgb, var(--fg) 50%, transparent) var(--p, 0%)); }
+/* The unsung grey must be the SAME grey before, during and after the wipe starts: no colour transition on the switch
+   (the 0.08s fade from the full-opacity text colour to transparent showed as a dark flash at the start of a word), and
+   the kana row, whose dim grey is --muted at 50%, wipes against that, not against the main text's. */
+.occurrence-line .tok.wiping, .occurrence-line .syl.wiping { transition: none; }
+.occurrence-line .kana .wiping { background-image: linear-gradient(90deg, var(--singer-color, #2e86de) var(--p, 0%), color-mix(in srgb, var(--muted) 50%, transparent) var(--p, 0%)); }
+.occurrence-line.est .syl.lit { text-decoration: underline dotted; }
 .occurrence-line .tok:hover {
   background: var(--border);
 }
+
+.grammar-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--card-bg);
+}
+
+.grammar-panel summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.grammar-chunk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.grammar-chunk:first-child { border-top: none; }
+
+.grammar-chunk-surface {
+  font-size: 1.15em;
+  font-weight: 600;
+  min-width: 5em;
+}
+
+.grammar-label {
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.grammar-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 12em;
+}
+
+.grammar-part .g-surface { font-weight: 600; margin-right: 6px; }
+.grammar-part .g-kind { color: var(--muted); font-size: 0.8em; margin-left: 8px; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; cursor: help; }
+.grammar-part.function .g-surface { color: var(--singer-color, #2e86de); }
+.grammar-part .g-lemma { color: var(--muted); font-size: 0.85em; margin-right: 6px; }
+.grammar-part .g-alt { color: var(--muted); font-size: 0.8em; font-style: italic; margin-left: 8px; }
+.grammar-part .g-none { color: var(--muted); font-style: italic; }
+
+.quiz-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.quiz-panel summary .tried { color: #1e8e3e; font-weight: 600; }
+
+/* "Have I translated this line?" badge next to the song name on the card. Coloured by best score; the grey
+   "not translated yet" version stays quiet so it nudges without nagging. */
+.occurrence-source-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.tried-badge {
+  font: inherit;
+  font-size: 0.8em;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tried-badge.untried { border-style: dashed; }
+.tried-badge.high { color: #1e8e3e; border-color: #1e8e3e; }
+.tried-badge.mid  { color: #b06f00; border-color: #b06f00; }
+.tried-badge.low  { color: #c5221f; border-color: #c5221f; }
+
+.quiz-history:empty { display: none; }
+.quiz-history { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border); }
+.quiz-trend { font-weight: 600; margin-bottom: 4px; }
+.quiz-attempt { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; font-size: 0.9em; }
+.quiz-attempt .when { color: var(--muted); min-width: 4.5em; }
+.quiz-attempt .answer { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.quiz-chip { font-weight: 700; min-width: 2.4em; text-align: right; }
+.quiz-chip.high { color: #1e8e3e; }
+.quiz-chip.mid  { color: #b06f00; }
+.quiz-chip.low  { color: #c5221f; }
+
+.quiz-progress-dialog { width: min(720px, 92vw); max-height: 80vh; }
+.quiz-progress-title { margin: 0 0 8px; }
+.quiz-progress-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+.quiz-progress-stats b { font-size: 1.3em; display: block; }
+.quiz-progress-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.quiz-progress-table th, .quiz-progress-table td { text-align: left; padding: 4px 6px; border-top: 1px solid var(--border); vertical-align: top; }
+.quiz-progress-table th { color: var(--muted); font-weight: 500; }
+.quiz-progress-table .song { color: var(--muted); font-size: 0.85em; }
+
+.quiz-result:empty { display: none; }
+.quiz-result { margin-top: 8px; }
+
+.quiz-score {
+  display: inline-block;
+  font-size: 1.8em;
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+}
+.quiz-score.high { color: #1e8e3e; border-color: #1e8e3e; }
+.quiz-score.mid  { color: #b06f00; border-color: #b06f00; }
+.quiz-score.low  { color: #c5221f; border-color: #c5221f; }
+.quiz-score .quiz-outof { font-size: 0.5em; font-weight: 400; color: var(--muted); }
+
+.quiz-feedback { margin: 8px 0; line-height: 1.5; }
+.quiz-list { margin: 4px 0; padding-left: 1.3em; }
+.quiz-list.right li::marker { content: "\2713  "; color: #1e8e3e; }
+.quiz-list.wrong li::marker { content: "\2717  "; color: #c5221f; }
+.quiz-reference { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+.explain-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.explain-body { margin-top: 6px; }
+.explain-body:empty { display: none; }
+
+.explain-translation {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+
+.explain-piece {
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.45;
+}
+
+.explain-piece .e-surface { font-weight: 600; margin-right: 6px; }
+.explain-piece .e-form { color: var(--muted); font-size: 0.85em; }
+.explain-piece .e-how { display: block; }
+.explain-piece .e-nuance { display: block; color: var(--muted); font-style: italic; }
+
+.explain-phrases { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
+.explain-phrases .e-phrase { padding: 2px 0; }
+.explain-phrases .e-label { color: var(--muted); font-size: 0.8em; margin: 0 4px 0 10px; }
+
+.kanji-strip {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--card-bg);
+}
+
+.kanji-strip-head {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kanji-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 2px 0;
+}
+
+.kanji-char { font-size: 1.5em; font-weight: 600; min-width: 1.4em; }
+.kanji-level { color: var(--accent); font-size: 0.8em; min-width: 6.5em; }
+.kanji-kun, .kanji-on { font-size: 0.95em; }
 
 .cognate-bridge {
   display: flex;
@@ -180,6 +391,219 @@ body {
   border-radius: 8px;
   padding: 24px 16px;
   margin: 18px 0 12px;
+}
+
+/* Reading card in multiple-choice mode: the answer stays hidden until a choice is made. The question type
+   (data-pending) decides what else would give it away: a "word" question hides the lyric line and the Chinese cognate
+   (both show the kanji), a "falseFriend" question hides the cognate bridge (it shows the Mandarin sense). */
+#standardView[data-pending] #answerBody,
+#standardView[data-pending] #kanjiStrip {
+  display: none;
+}
+
+#standardView[data-pending="word"] #occurrenceRow,
+#standardView[data-pending="word"] #cognateBridge,
+#standardView[data-pending="word"] #grammarPanel,
+#standardView[data-pending="word"] #quizPanel,
+#standardView[data-pending="falseFriend"] #cognateBridge {
+  display: none;
+}
+
+.drill-panel {
+  text-align: center;
+}
+
+.drill-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.drill-answer {
+  margin: 10px 0;
+  text-align: left;
+}
+
+.drill-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.drill-piece {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-align: center;
+  background: var(--card-bg);
+}
+
+.drill-piece-text {
+  font-size: 22px;
+}
+
+.drill-piece-label {
+  font-size: 12px;
+  color: var(--muted, #888);
+}
+
+.drill-notes {
+  font-size: 13px;
+  color: var(--muted, #888);
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.drill-gloss {
+  color: var(--muted, #888);
+  margin: -4px 0 8px;
+}
+
+.drill-steps {
+  list-style: none;
+  display: inline-block;
+  text-align: left;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.drill-steps li::before {
+  content: "+ ";
+  color: var(--muted, #888);
+}
+
+.drill-typed {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.drill-typed input {
+  flex: 1;
+  font-size: 24px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.drill-grade {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.drill-grade.good { border-color: #2e9d4f; background: rgba(46, 157, 79, 0.1); }
+.drill-grade.mid { border-color: #d89a1c; background: rgba(216, 154, 28, 0.1); }
+.drill-grade.bad { border-color: #cc3b3b; background: rgba(204, 59, 59, 0.1); }
+
+.drill-grade-score {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.drill-grade-answer {
+  font-size: 22px;
+  margin-top: 4px;
+}
+
+.drill-explain {
+  margin: 10px 0;
+  text-align: left;
+}
+
+.drill-explain-step {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 4px 14px;
+  padding: 2px 0;
+}
+
+.drill-explain-head {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0 2px;
+}
+
+.drill-stats-body {
+  text-align: left;
+  font-size: 14px;
+}
+
+.drill-stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.question-audio {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.question-label {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted, #888);
+  margin: 4px 0;
+}
+
+.choice-list {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 20px;
+  padding: 10px 14px;
+}
+
+.choice-btn .choice-key {
+  display: inline-block;
+  min-width: 1.6em;
+  color: var(--muted, #888);
+  font-size: 14px;
+}
+
+.choice-btn .choice-note {
+  display: block;
+  margin-left: 1.6em;
+  font-size: 13px;
+  color: var(--muted, #888);
+}
+
+.choice-btn:disabled {
+  opacity: 1;
+  color: var(--fg);
+  cursor: default;
+}
+
+.choice-btn.correct {
+  border-color: #2e9d57;
+  background: rgba(46, 157, 87, 0.18);
+}
+
+.choice-btn.wrong {
+  border-color: #d04a4a;
+  background: rgba(208, 74, 74, 0.18);
+}
+
+.rate-btn.suggested {
+  outline: 2px solid #2e9d57;
+  outline-offset: 1px;
 }
 
 .cloze-answer {
@@ -391,3 +815,11 @@ textarea {
 }
 .song-chip:hover { background: rgba(127, 127, 127, 0.15); }
 .song-chip.current { background: rgba(80, 130, 255, 0.3); border-color: rgba(80, 130, 255, 0.8); }
+.tap-squeeze { display: block; font-size: 0.55em; line-height: 1; cursor: pointer; color: var(--muted); opacity: 0.55; user-select: none; }
+.tap-squeeze:hover { opacity: 1; }
+.tap-squeeze.on { color: var(--accent, #2e86de); opacity: 1; font-weight: bold; }
+
+/* Tap-only window (opened from the Tk lyric box): just the tap dialog. */
+body.tap-only > :not(dialog):not(script):not(#error-banner) { display: none !important; }
+
+#knownBtn.is-known { color: #1e8e3e; border-color: #1e8e3e; font-weight: 600; }

@@ -152,6 +152,15 @@ class LyricsEditor:
 
         entries.sort(key=lambda x: int(x.get("startChunk", 0)))
         self._saveLyricsJsonList(entries)
+        self._refreshKaraoke(entries)
+
+    def _refreshKaraoke(self, entries):
+        """Re-time the song's karaoke highlight from the lyrics just saved, so a new or edited lyric is parsed at once
+        instead of at the next song load. Never raises: the highlight is optional."""
+        try:
+            self.app.attachKaraokeTiming(entries)
+        except Exception as exc:
+            print(f"Karaoke re-timing skipped: {exc}")
 
     def deleteLyricEntry(self, lyricId: str):
         """
@@ -182,6 +191,7 @@ class LyricsEditor:
         ]
         entries.sort(key=lambda x: int(x.get("startChunk", 0)))
         self._saveLyricsJsonList(entries)
+        self._refreshKaraoke(entries)
 
     def _entryFromLyricBox(self, lyricId, lb):
         memberNames = lb.memberNames if isinstance(lb.memberNames, list) else [lb.memberNames]
@@ -197,6 +207,7 @@ class LyricsEditor:
             "isAdLib": lb.isAdLib,
             "adLibDuration": int(lb.adLibDuration) if lb.isAdLib else 0,
             "anchorMode": getattr(lb, "anchorMode", "startChunk"),
+            **({"splitHyphens": True} if getattr(lb, "splitHyphens", False) else {}),
         }
 
     def resyncLinkedLyrics(self, member, oldStartChunk, oldEndChunk, newStartChunk, newEndChunk):
@@ -264,6 +275,7 @@ class LyricsEditor:
         prefillKorean = ""
         prefillRoman = ""
         prefillEnglish = ""
+        prefillSplitHyphens = False
         prefillIsAdLib = False
         prefillStartChunk = startChunk
         prefillLinkedLabel = linkedLabel
@@ -285,6 +297,7 @@ class LyricsEditor:
                 prefillKorean = getattr(lyric, "koreanLyric", "")
                 prefillRoman = getattr(lyric, "romanization", "")
                 prefillEnglish = getattr(lyric, "englishTrans", "")
+                prefillSplitHyphens = bool(getattr(lyric, "splitHyphens", False))
                 prefillStartChunk = getattr(lyric, "startChunk", startChunk)
                 prefillLinkedLabel = getattr(lyric, "linkedLabel", None)
 
@@ -437,6 +450,13 @@ class LyricsEditor:
                     koreanToolsFrame.pack(fill="x", padx=10, pady=(0, 5))
             else:
                 koreanToolsFrame.pack_forget()
+
+            isEnglish = langVar.get() == "English"
+            engLabel.config(text="English Lyric (as sung):" if isEnglish else "English Translation:")
+            if isEnglish:
+                engToolsRow.pack(fill="x", padx=10, pady=(2, 0))
+            else:
+                engToolsRow.pack_forget()
 
             if langVar.get() == "English":
                 koreanFrame.pack_forget()
@@ -748,9 +768,26 @@ class LyricsEditor:
         # English Translation Field
         engFrame = tk.Frame(scrollFrame)
         engFrame.pack(fill="x", pady=5)
-        tk.Label(engFrame, text="English Translation:").pack(anchor="w")
+        engLabel = tk.Label(engFrame, text="English Translation:")
+        engLabel.pack(anchor="w")
         engEntry = tk.Text(engFrame, height=4, wrap="word", undo=True, autoseparators=True, maxundo=-1)
         engEntry.pack(fill="x", padx=10)
+
+        # An English song's sung text lives in this box, so it gets the same pause marker as the Korean/Japanese box:
+        # Ctrl+Space inside a word splits its syllables (night▾mare = "night" quick, then "mare" held).
+        def insertEnglishPause(event=None):
+            if langVar.get() != "English":
+                return None                     # a translation never carries timing markers
+            engEntry.insert("insert", EDITOR_PAUSE_GLYPH)
+            engEntry.focus_set()
+            return "break"
+
+        engEntry.bind("<Control-space>", insertEnglishPause)
+        splitHyphensVar = tk.BooleanVar(value=prefillSplitHyphens)
+        engToolsRow = tk.Frame(engFrame)
+        tk.Button(engToolsRow, text=f"Insert pause {EDITOR_PAUSE_GLYPH}  (Ctrl+Space)", command=insertEnglishPause).pack(side="top", anchor="w")
+        tk.Checkbutton(engToolsRow, text="Hyphenated words are separate words (le-le-lethal = 3 taps)",
+                       variable=splitHyphensVar).pack(side="top", anchor="w", pady=(2, 0))
 
         # Starting Chunk Field
         chunkFrame = tk.Frame(scrollFrame)
@@ -769,7 +806,7 @@ class LyricsEditor:
         # Prefill text fields
         koreanEntry.insert("1.0", toEditorText(prefillKorean))
         romanEntry.insert("1.0", prefillRoman)
-        engEntry.insert("1.0", prefillEnglish)
+        engEntry.insert("1.0", toEditorText(prefillEnglish))
 
         # Don't let Ctrl+Z on the very first keystroke wipe out the prefilled/loaded
         # text - the undo stack should only track edits the user makes from here on.
@@ -832,7 +869,8 @@ class LyricsEditor:
             romanEntry.insert("1.0", selectedLyric.romanization)
 
             engEntry.delete("1.0", "end")
-            engEntry.insert("1.0", selectedLyric.englishTrans)
+            engEntry.insert("1.0", toEditorText(selectedLyric.englishTrans))
+            splitHyphensVar.set(bool(getattr(selectedLyric, "splitHyphens", False)))
             
             adLibDurationEntry.configure(state="normal")
             adLibDurationEntry.delete(0, "end")
@@ -857,7 +895,7 @@ class LyricsEditor:
             hasNativeText = langVar.get() in ("Korean", "Japanese")
             koreanLyric = fromEditorText(koreanEntry.get("1.0", "end")).strip() if hasNativeText else ""
             romanization = romanEntry.get("1.0", "end").strip() if hasNativeText else ""
-            englishTrans = engEntry.get("1.0", "end").strip()
+            englishTrans = fromEditorText(engEntry.get("1.0", "end")).strip()
 
             isAdLib = (adLibVar.get() == "AdLib")
             adLibDuration = 50
@@ -880,6 +918,7 @@ class LyricsEditor:
                 adLibDuration=adLibDuration,
                 anchorMode="startChunk",
                 linkedLabel=prefillLinkedLabel,
+                splitHyphens=splitHyphensVar.get(),
             )
             app.enableRootKeybinds()
             onClose()
@@ -1178,6 +1217,7 @@ class LyricsEditor:
 
                 tk.Button(btns, text="Edit Lyric", command=onEdit).pack(side="left")
                 tk.Button(btns, text="Delete Lyric", command=onDelete).pack(side="left", padx=8)
+                tk.Button(btns, text="Tap / Edit Timing", command=lambda lid=lyricId: app.openTapAlongForLyric(lid)).pack(side="left")
 
             if endIdx < len(items):
                 win.after(1, lambda: buildItemsChunk(items, endIdx, myGen, chunkSize))
@@ -1217,6 +1257,7 @@ class LyricsEditor:
         adLibDuration=50,
         anchorMode="startChunk",
         linkedLabel=None,
+        splitHyphens=False,
     ):
         app = self.app
         newStartChunk = int(newStartChunk)
@@ -1234,7 +1275,7 @@ class LyricsEditor:
             app.canvas, app, selectedMembers, circleImages,
             koreanLyric, romanization, englishTrans,
             newStartChunk, language, lyricId, isAdLib=isAdLib, adLibDuration=adLibDuration,
-            linkedLabel=linkedLabel
+            linkedLabel=linkedLabel, splitHyphens=splitHyphens
         )
         lyricBox.anchorMode = anchorMode
 
@@ -1256,6 +1297,8 @@ class LyricsEditor:
             "adLibDuration": int(adLibDuration) if isAdLib else 0,
             "anchorMode": anchorMode,
         }
+        if splitHyphens:
+            entry["splitHyphens"] = True
         self.upsertLyricEntry(entry)
 
     def addLyricBox(self, event=None, startChunk=None, memberName=None, linkedLabel=None):

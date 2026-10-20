@@ -21,7 +21,8 @@ _index = None
 # the JMdict entry whose reading list actually matches, just keyed on POS here since Korean has no
 # separate reading to match on.
 _TAG_TO_WIKI_POS = {
-    "NNG": "noun", "NNP": "noun", "NNB": "noun", "NR": "noun",
+    "NNG": "noun", "NNP": "noun", "NNB": "noun",
+    "NR": "num",   # Wiktionary calls numerals "num"; mapping them to "noun" picked the wrong 하나 (a small amount)
     "NP": "pron",
     "VV": "verb",
     "VA": "adj",

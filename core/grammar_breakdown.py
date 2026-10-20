@@ -4,6 +4,9 @@ conjugation chain, each piece independently glossed (e.g. 食べたくない -> 
 たく[want to] + ない[not]). Design reference: .claude/GRAMMAR_BREAKDOWN_PLAN.md.
 """
 
+import json
+import os
+
 from core.japanese_utils import getTagger, normalizeVariantKanji, tokenReading
 from core.kanji_reference import (
     lookupJapaneseMeaning, _containsKanji, _FUNCTION_POS1, _SKIP_POS1, _GRAMMATICALIZED_POS2,
@@ -45,6 +48,14 @@ _PARTICLE_GLOSSES = {
     "じゃん": "isn't it (colloquial)",
     "な": "prohibitive / exclamatory",
     "さ": "casual emphasis",
+    "なんて": "things like / such a thing as (dismissive or surprised)",
+    "ながら": "while doing (two actions at once) / even though",
+    "さえ": "even / just (the very thing)",
+    "けれど": "but / although",
+    "けど": "but / although (casual)",
+    "ばかり": "only / nothing but / just (did)",
+    "など": "etc. / such as",
+    "くらい": "about / to the extent of",
 }
 
 _AUXILIARY_GLOSSES = {
@@ -155,6 +166,100 @@ _COMPOUND_GLOSSES = {
 }
 
 
+# Conjugation form of an inflecting token, straight from UniDic's cForm - covers every verb/adjective/
+# auxiliary automatically, so nothing here is per-word. Only the base form (text before "-") picks
+# the label; the sub-form after it adds a note when the spelling changed to make room for た/て.
+_FORM_LABELS = {
+    "未然形": "未然形 (a-stem: ない, せる, れる, う attach here)",
+    "連用形": "連用形 (stem: ます, たい, て/た, or joins the next word)",
+    "終止形": "終止形 (dictionary / sentence-final form)",
+    "連体形": "連体形 (attributive: modifies a noun)",
+    "仮定形": "仮定形 (conditional stem: ば attaches here)",
+    "命令形": "命令形 (command form)",
+    "意志推量形": "意志推量形 (volitional: let's / I will)",
+    "語幹": "語幹 (bare stem)",
+}
+_SOUND_CHANGE_NOTES = {
+    "イ音便": "sound change before て/た (い)",
+    "促音便": "sound change before て/た (small っ)",
+    "撥音便": "sound change before て/た (ん)",
+    "ウ音便": "sound change before て/た (う)",
+}
+_INFLECTING_POS1 = {"動詞", "形容詞", "助動詞", "形状詞"}
+
+# A 無い directly after a conjugated verb/auxiliary/adjective is the negative auxiliary ("not"), not
+# the standalone "there is no ~" adjective - the lemma is the same, only adjacency tells them apart
+# (same adjacency idea as _isTeParticle below). Without this, 食べなかった glosses なかっ as
+# "nonexistent; not being (there)" instead of "negative".
+_NEGATIVE_AUX_GLOSS = "not / negative (ない)"
+_NEGATABLE_FORMS = ("未然形", "連用形")
+
+
+def _formLabel(word):
+    f = word.feature
+    cForm = getattr(f, "cForm", None)
+    if f.pos1 not in _INFLECTING_POS1 or not cForm or cForm == "*":
+        return None
+    base, _, sub = cForm.partition("-")
+    label = _FORM_LABELS.get(base, base)
+    note = _SOUND_CHANGE_NOTES.get(sub)
+    return f"{label}; {note}" if note else label
+
+
+def _isNegatableForm(word) -> bool:
+    f = word.feature
+    cForm = getattr(f, "cForm", None) or ""
+    return f.pos1 in {"動詞", "助動詞", "形容詞"} and cForm.startswith(_NEGATABLE_FORMS)
+
+
+# Multi-token grammar expressions live in data/grammar/patterns.json (one entry per expression:
+# {"match": [lemma, ...], "gloss": ..., "label": ..., "startsChunk": bool}) so adding one is a data
+# edit, not a code edit. `python -m core.grammar_miner` ranks the unexplained word sequences in the
+# real song library by frequency so you only have to write glosses for the ones that actually occur.
+_PATTERNS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "data", "grammar", "patterns.json")
+_patternCache = None
+
+
+def _loadPatterns() -> list:
+    global _patternCache
+    if _patternCache is None:
+        try:
+            with open(_PATTERNS_PATH, "r", encoding="utf-8") as f:
+                patterns = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            patterns = []
+        _patternCache = sorted(patterns, key=lambda p: len(p["match"]), reverse=True)  # longest wins
+    return _patternCache
+
+
+def _elementMatches(word, element) -> bool:
+    # An element is a lemma, or a list of alternative lemmas - unidic-lite gives the same ない either
+    # 無い or ない depending on context, so a pattern lists both rather than guessing.
+    lemma = _lemmaOf(word)
+    return lemma in element if isinstance(element, list) else lemma == element
+
+
+def _patternKey(pattern) -> str:
+    return "+".join(m[0] if isinstance(m, list) else m for m in pattern["match"])
+
+
+def _matchPattern(words, i):
+    for pattern in _loadPatterns():
+        n = len(pattern["match"])
+        if i + n > len(words):
+            continue
+        window = words[i:i + n]
+        if not all(_elementMatches(w, m) for w, m in zip(window, pattern["match"])):
+            continue
+        # Optional exact spellings, for when lemma alone is too loose (ないで vs なくて share lemmas).
+        surfaces = pattern.get("surface")
+        if surfaces and [w.surface for w in window] != surfaces:
+            continue
+        return pattern, n
+    return None, 0
+
+
 def _lemmaOf(word) -> str:
     lemma = word.feature.lemma
     # unidic-lite bakes a "-<POS category>" disambiguator into some lemmas (see
@@ -198,10 +303,14 @@ def _contentEntry(word, lemma) -> dict:
     return {"surface": surface, "lemma": lemma, "pos1": word.feature.pos1, "role": "content", "gloss": gloss}
 
 
-def _classifyToken(word, precededByTe: bool) -> dict:
+def _classifyToken(word, precededByTe: bool, precededByNegatable: bool = False) -> dict:
     pos1 = word.feature.pos1
     lemma = _lemmaOf(word)
     grammaticalized = _pos2Of(word) in _GRAMMATICALIZED_POS2
+
+    if grammaticalized and lemma in ("無い", "ない") and precededByNegatable:
+        return {"surface": word.surface, "lemma": lemma, "pos1": pos1, "role": "function",
+                "gloss": _NEGATIVE_AUX_GLOSS}
 
     if grammaticalized and precededByTe and lemma in _TE_AUXILIARY_GLOSSES:
         return {"surface": word.surface, "lemma": lemma, "pos1": pos1, "role": "function",
@@ -253,6 +362,25 @@ def breakdownLine(text: str) -> list:
     entries = []
     i = 0
     while i < len(words):
+        pattern, n = _matchPattern(words, i)
+        if pattern is not None:
+            matched = words[i:i + n]
+            entry = {
+                "surface": "".join(w.surface for w in matched),
+                "lemma": _patternKey(pattern),
+                "pos1": "pattern",
+                "role": "pattern",
+                "gloss": pattern["gloss"],
+                "form": None,
+            }
+            if pattern.get("label"):
+                entry["label"] = pattern["label"]
+            if pattern.get("startsChunk"):
+                entry["startsChunk"] = True
+            entries.append(entry)
+            i += n
+            continue
+
         if i + 1 < len(words):
             w1, w2 = words[i], words[i + 1]
             key = (_lemmaOf(w1), _lemmaOf(w2))
@@ -269,7 +397,10 @@ def breakdownLine(text: str) -> list:
                 continue
 
         precededByTe = i > 0 and _isTeParticle(words[i - 1])
-        entries.append(_classifyToken(words[i], precededByTe))
+        precededByNegatable = i > 0 and _isNegatableForm(words[i - 1])
+        entry = _classifyToken(words[i], precededByTe, precededByNegatable)
+        entry["form"] = _formLabel(words[i])
+        entries.append(entry)
         i += 1
 
     return entries
@@ -319,9 +450,11 @@ _PREDICATE_HEAD_POS1 = {"動詞", "形容詞", "形状詞"}
 
 
 def _labelForChunk(chunk) -> str:
+    if chunk["head"].get("label"):   # a pattern that opens its own chunk (e.g. なくていい)
+        return chunk["head"]["label"]
     for entry in reversed(chunk["tail"]):
         label = (
-            _PATTERN_ROLE_LABELS.get(entry["lemma"]) if entry["role"] == "pattern"
+            entry.get("label") or _PATTERN_ROLE_LABELS.get(entry["lemma"]) if entry["role"] == "pattern"
             else _PARTICLE_ROLE_LABELS.get(entry["lemma"])
         )
         if label:
@@ -350,7 +483,7 @@ def groupIntoChunks(entries: list) -> list:
     current = None
 
     for entry in entries:
-        if entry["role"] == "content" or current is None:
+        if entry["role"] == "content" or entry.get("startsChunk") or current is None:
             if current is not None:
                 chunks.append(current)
             current = {"head": entry, "tail": []}

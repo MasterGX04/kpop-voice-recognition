@@ -1,0 +1,40 @@
+[
+    {
+        "lyricId": "0d029928-60c6-4475-8757-27fd191a69b8",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 4,
+            "endChunk": 134
+        },
+        "language": "Korean",
+        "memberName": [
+            "V"
+        ],
+        "korean": "널 위해서라면 난\n슬퍼도 기쁜 척 할 수가 있었어\n널 위해서라면 난\n아파도 강한 척 할 수가 있었어",
+        "romanization": "neol wihaeseoramyeon nan\nseulpeodo gippeun cheok hal suga isseosseo\nneol wihaeseoramyeon nan\napado ganghan cheok hal suga isseosseo",
+        "english": "If it’s for you\nI can act like I’m happy even when I’m sad\nIf it’s for you\nI can act strong even when it hurts",
+        "startChunk": 0,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c85d448b-6f31-428b-a640-16e9ef33e39a",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 315,
+            "endChunk": 391
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "사랑이 사랑만으로 완벽하길\n내 모든 약점들은 다 숨겨지길\n이뤄지지 않는 꿈속에서\n피울 수 없는 꽃을 키웠어",
+        "romanization": "sarangi sarangmaneuro wanbyeokhagil\nnae modeun yakjeomdeureun da sumgyeojigil\nirweojiji anneun kkumsogeseo\npiul su eomneun kkocheul kiweosseo",
+        "english": "Hoping love will be perfected with only love\nHoping that all my weaknesses will be hidden\nIn this dream that won’t ever come true\nI grew a flower that couldn’t be blossomed",
+        "startChunk": 304,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

@@ -71,7 +71,7 @@ def resolveLyricSpans(labels: list, lyrics: list) -> dict:
     the computed end only - the lyric still participates in anchoring/bounding its neighbors
     normally, so overriding one line's end doesn't affect where its neighbors think it starts.
     """
-    resolvable = []  # (rowIndex, member, lyricId, endChunkOverride)
+    resolvable = []  # (rowIndex, member, lyricId, endChunkOverride, lyric)
     for lyric in lyrics:
         linked = lyric.get("linkedLabel")
         if not linked or linked.get("startChunk") is None:
@@ -80,13 +80,22 @@ def resolveLyricSpans(labels: list, lyrics: list) -> dict:
             labels, linked.get("member"), linked.get("startChunk"), linked.get("endChunk")
         )
         if rowIndex is not None:
-            resolvable.append((rowIndex, member, lyric.get("lyricId"), lyric.get("endChunkOverride")))
+            resolvable.append((rowIndex, member, lyric.get("lyricId"), lyric.get("endChunkOverride"), lyric))
 
     resolvable.sort(key=lambda entry: entry[0])
 
     spans = {}
-    for i, (rowIndex, member, lyricId, override) in enumerate(resolvable):
-        nextRowIndex = resolvable[i + 1][0] if i + 1 < len(resolvable) else None
+    for i, (rowIndex, member, lyricId, override, lyric) in enumerate(resolvable):
+        # An ad-lib card sits inside someone else's line by design, so it is never the "next card" of a normal card: a
+        # singer's line keeps going through another singer's ad-lib (Looks Can Kill: Yujin's "So lethal" ad-lib card
+        # starts on the row where Gaeul's line carries on, and used to cut Gaeul's span after her first row).
+        followers = resolvable[i + 1:] if lyric.get("isAdLib") else [r for r in resolvable[i + 1:] if not r[4].get("isAdLib")]
+        nextRowIndex = followers[0][0] if followers else None
+        # The next linked card that carries on this singer is a hard end. Another singer's card (`nextRowIndex`) is
+        # only a soft one: it starting over the end of this line does not cut the rows that follow back to back
+        # (Crystal Snow: Jimin's card links a row in the middle of Jungkook's last phrase, and Jungkook's final row
+        # used to fall off the card).
+        hardRowIndex = next((r[0] for r in resolvable[i + 1:] if r[0] > rowIndex and _carriesOn(member, r[4])), None)
         # Defensive: sorted + no-duplicate-span invariants (confirmed empirically) mean this
         # shouldn't happen, but never let a same-or-earlier "next" bound produce a corrupt merge.
         if nextRowIndex is not None and nextRowIndex <= rowIndex:
@@ -94,26 +103,34 @@ def resolveLyricSpans(labels: list, lyrics: list) -> dict:
 
         start = labels[rowIndex][1]
         end = labels[rowIndex][2]
+        contiguousEnd = end          # how far the singer's rows run on with only line-break gaps between them
 
         j = rowIndex + 1
-        limit = len(labels) if nextRowIndex is None else nextRowIndex
+        limit = len(labels) if hardRowIndex is None else hardRowIndex
         # Also bound by TIME: a row tied with the next card's row (e.g. a backing row at the same
         # start, sorted just before it) is the next card's audio even though its index is lower.
         nextStartChunk = None if nextRowIndex is None else labels[nextRowIndex][1]
         while j < limit:
             row = labels[j]
             if nextStartChunk is not None and row[1] >= nextStartChunk:
-                j += 1
-                continue
+                overlapped = nextStartChunk < end and nextStartChunk < row[1] and row[1] - end <= _OVERLAP_RUN_ON_CHUNKS
+                if not (overlapped and (hardRowIndex is None or j < hardRowIndex)
+                        and not _isAdLibRow(row) and row[0] == member):
+                    j += 1
+                    continue
             if not _isAdLibRow(row) and row[0] == member:
                 end = max(end, row[2])
+                if row[1] - contiguousEnd <= _MAX_MERGE_GAP_CHUNKS:
+                    contiguousEnd = max(contiguousEnd, row[2])
             j += 1
 
         if override is not None:
             end = override
         elif nextRowIndex is None:
-            # Cap only the merged-forward extension; never cut the lyric's own anchor row.
-            end = min(end, max(labels[rowIndex][2], start + MAX_UNBOUNDED_CLIP_CHUNKS))
+            # Cap only the merged-forward extension; never cut the lyric's own anchor row. Rows that run on with
+            # only line-break gaps are one continuous part (Heavy Serenade Sullyoon: four lines, 14 s, the song's
+            # last card at the time and cut at 10 s), so they are never cut: the span runs as long as the singer's rows do.
+            end = min(end, max(labels[rowIndex][2], start + MAX_UNBOUNDED_CLIP_CHUNKS, contiguousEnd))
         spans[lyricId] = (start, end)
 
     return spans
@@ -171,6 +188,9 @@ MAX_CLIP_CHUNKS = 250              # 10 s at 40 ms/chunk - cap on an ad-lib's st
 # three real last-lyric cases (BTS Film out, BTS Let Go, WJSN Save Me), so it stays at 10 s; use
 # endChunkOverride on a lyric that genuinely runs longer.
 MAX_UNBOUNDED_CLIP_CHUNKS = 250    # 10 s
+# ...unless the singer's rows keep going with gaps of at most _MAX_MERGE_GAP_CHUNKS (one card sung as several rows):
+# then the span follows them for as long as they run. A hard 10 s cut truncated a legit 4-line last card.
+_OVERLAP_RUN_ON_CHUNKS = 5          # rows this close are one phrase even when another singer's card starts over them
 _MAX_MERGE_GAP_CHUNKS = 25          # don't merge a same-member row further than ~1 s past the run
 
 
@@ -302,18 +322,31 @@ def inferLyricSpans(labels: list, lyrics: list, fillUnresolved: bool = False) ->
     adLibs = _adLibSpans(labels, lyrics)
 
 
+    # Where the NEXT card starts singing (any singer, anchored or not): the true end of a card. Inside it a gap between
+    # the singer's rows is just a line break of the same card (TWICE "Do Not Touch": Sana's 3-line card is five rows with
+    # 34-35 chunk gaps, Mina's four rows with a 41 chunk gap - both were cut after the first row).
+    cardStarts = sorted(l["startChunk"] + lead for l in lyrics if l.get("startChunk") is not None and not l.get("isAdLib"))
+
     for i, (sungStart, idx, member, rowIndex) in enumerate(anchors):
         nextAnchor = next((a for a in anchors[i + 1:] if a[0] > sungStart), None)
         nextStart = nextAnchor[0] if nextAnchor else None
+        nextCard = min((t for t in (nextStart, next((t for t in cardStarts if t > sungStart), None)) if t is not None),
+                       default=None)
 
         end = max(sungStart, labels[rowIndex][2])
+        contiguousEnd = end          # how far the singer's rows run on with only line-break gaps between them
         for row in labels[rowIndex + 1:]:
             if nextStart is not None and row[1] >= nextStart:
                 break
             if row[1] - end > _MAX_MERGE_GAP_CHUNKS and not _gapIsInterrupted(adLibs, end, row[1]):
-                break  # a real break in the singing, not a mid-line breath
+                # A long gap between a singer's rows is a line break of the SAME card as long as the row still starts
+                # before the next card does; with no next card (the song's last lyric) it is a real break.
+                if nextCard is None or row[1] >= nextCard:
+                    break
             if not _isAdLibRow(row) and row[0] == member:
                 end = max(end, row[2])
+                if row[1] - contiguousEnd <= _MAX_MERGE_GAP_CHUNKS:
+                    contiguousEnd = max(contiguousEnd, row[2])
 
         # Clip at the next card's start only when this card's singer is carrying on in it (a card that
         # begins mid-row, e.g. Stay Gold J-Hope 20 -> 21, or SWIM Suga -> Suga+Jungkook). Another
@@ -321,7 +354,7 @@ def inferLyricSpans(labels: list, lyrics: list, fillUnresolved: bool = False) ->
         if nextAnchor is not None and _carriesOn(member, lyrics[nextAnchor[1]]):
             end = min(end, nextStart)
         if nextStart is None:
-            end = min(end, max(labels[rowIndex][2], sungStart + MAX_UNBOUNDED_CLIP_CHUNKS))
+            end = min(end, max(labels[rowIndex][2], sungStart + MAX_UNBOUNDED_CLIP_CHUNKS, contiguousEnd))
         spans[idx] = (sungStart, end)
 
     if fillUnresolved:

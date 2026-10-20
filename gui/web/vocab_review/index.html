@@ -17,8 +17,11 @@
     <div class="control-group">
       <span class="control-label">Track:</span>
       <label><input type="radio" name="track" value="reading" checked> Reading</label>
-      <label><input type="radio" name="track" value="meaning"> Meaning</label>
       <label><input type="radio" name="track" value="cloze"> Cloze</label>
+      <label title="Conjugation practice on your own verbs and adjectives"><input type="radio" name="track" value="grammar"> Grammar</label>
+    </div>
+    <div class="control-group">
+      <label id="choiceToggleLabel" title="Pick the answer from options instead of revealing it (Reading and Cloze tracks, Japanese)"><input type="checkbox" id="clozeChoiceToggle" checked> Multiple choice</label>
     </div>
   </div>
 
@@ -82,30 +85,109 @@
 
   <div id="standardView">
     <div id="prompt" class="prompt"></div>
+    <div id="readingFallbackNote" class="control-label" hidden>
+      Not enough believable wrong answers for this word to make a good question - the answer is shown below.
+    </div>
+    <div id="questionLabel" class="question-label" hidden></div>
+    <div id="questionAudio" class="question-audio" hidden>
+      <button id="questionPlayBtn" title="Hear the song line this word comes from">&#9654; Play clip</button>
+      <button id="questionSlowBtn" title="The same line at 0.7x speed, pitch kept">&#9654; Slow</button>
+      <label class="control-label"><input type="checkbox" id="questionAutoplay" checked> auto-play</label>
+    </div>
+    <div id="readingChoiceList" class="choice-list" hidden></div>
     <div id="warning" class="warning"></div>
     <div id="answerBody" class="answer-body"></div>
     <div id="occurrenceRow" class="occurrence-row" hidden>
       <div class="occurrence-controls">
         <button id="playAudioBtn">&#9654; Play line</button>
+        <label class="control-label" title="Show the hiragana above each kanji word while a clip plays. Off by default, so you can test yourself."><input type="checkbox" id="kanaToggle"> kana while playing</label>
+        <label class="control-label" title="Size of the lyric line (the kana above kanji scales with it)">text size <input type="range" id="lineSizeSlider" min="1" max="4" step="0.1" value="2"></label>
         <button id="playLastWordBtn" title="Play from the last word (estimated position)">&#9654; Last word</button>
         <button id="tapAlongBtn" title="Tap a key as each word is sung to time this line exactly">&#129345; Tap along</button>
         <button id="editPausesBtn" title="Add or remove pauses in this lyric - saved straight to the song's lyrics file">&#9998; Edit pauses</button>
       </div>
       <div class="occurrence-body">
-        <div id="occurrenceSource" class="control-label"></div>
+        <div class="occurrence-source-row">
+          <div id="occurrenceSource" class="control-label"></div>
+          <button type="button" id="triedBadge" class="tried-badge" hidden></button>
+        </div>
         <div id="occurrenceLine" class="occurrence-line"></div>
         <div id="karaokeDebug" class="control-label" hidden></div>
         <div class="control-label">Click a word to play from near there (position is estimated).</div>
       </div>
     </div>
 
+    <details id="grammarPanel" class="grammar-panel" hidden>
+      <summary>Grammar breakdown of this line</summary>
+      <div id="grammarBody" class="grammar-body"></div>
+      <div class="explain-bar">
+        <button id="explainBtn" title="Ask Gemini to explain this line. Saved after the first time, so asking again is free.">&#10024; Explain with Gemini</button>
+        <span id="explainStatus" class="control-label"></span>
+      </div>
+      <div id="explainBody" class="explain-body"></div>
+    </details>
+
+    <details id="quizPanel" class="grammar-panel quiz-panel" hidden>
+      <summary>Translation quiz - <span id="quizSummaryText">translate this line yourself</span></summary>
+      <textarea id="quizInput" class="quiz-input" rows="3" placeholder="Type your English translation of the whole line (English words already in the line can stay as they are). Ctrl+Enter to grade."></textarea>
+      <div class="explain-bar">
+        <button id="quizGradeBtn">Grade my translation</button>
+        <button id="quizProgressBtn" title="Every line you have translated, with scores over time">&#128200; My progress</button>
+        <span id="quizStatus" class="control-label"></span>
+      </div>
+      <div id="quizResult" class="quiz-result"></div>
+      <div id="quizHistory" class="quiz-history"></div>
+    </details>
+
+    <div id="kanjiStrip" class="kanji-strip" hidden></div>
+
     <div id="cognateBridge" class="cognate-bridge" hidden></div>
 
     <div id="hanjaPicker" class="hanja-picker"></div>
   </div>
 
+  <div id="drillPanel" class="drill-panel" hidden>
+    <div class="drill-bar">
+      <span id="drillScore" class="control-label">Session: 0 / 0</span>
+      <label class="control-label">Difficulty
+        <select id="drillLevel">
+          <option value="">Mix</option>
+          <option value="1">1 ending</option>
+          <option value="2">2 endings</option>
+          <option value="3">3 endings</option>
+        </select>
+      </label>
+    </div>
+    <div id="drillEmpty" class="warning" hidden>No verbs or adjectives in your vocabulary can be conjugated yet.</div>
+    <div id="drillLabel" class="question-label"></div>
+    <div id="drillPrompt" class="prompt"></div>
+    <div id="drillGloss" class="drill-gloss"></div>
+    <ol id="drillSteps" class="drill-steps" hidden></ol>
+    <div id="drillChoices" class="choice-list" hidden></div>
+    <div id="drillTyped" class="drill-typed" hidden>
+      <input id="drillInput" type="text" lang="ja" autocomplete="off" spellcheck="false" placeholder="Type the form (kana or kanji), then Enter">
+      <button id="drillCheck">Check</button>
+    </div>
+    <div id="drillGrade" class="drill-grade" hidden></div>
+    <div id="drillAnswer" class="drill-answer" hidden></div>
+    <div id="drillExplainWrap" class="drill-explain" hidden>
+      <button id="drillExplain">Explain this form (Gemini)</button>
+      <div id="drillExplainBody"></div>
+    </div>
+    <div class="actions"><button id="drillNext" hidden>Next question (Enter)</button></div>
+    <details id="drillStats" class="grammar-panel">
+      <summary>My accuracy by grammar point</summary>
+      <div id="drillStatsBody" class="drill-stats-body"></div>
+    </details>
+    <p class="control-label">Forms are built by rule and checked against the tagger, so some are unusual in real speech - this practises how a form is made, not whether people say it.</p>
+  </div>
+
   <div id="clozePanel" class="cloze-panel" hidden>
     <div id="clozeLine" class="cloze-line"></div>
+    <div id="clozeFallbackNote" class="control-label" hidden>
+      No multiple choice for this word yet (irregular form or too few options) - press Reveal and rate yourself.
+    </div>
+    <div id="choiceList" class="choice-list" hidden></div>
     <div id="clozeUnavailable" class="warning" hidden>
       &#9888; Can't quiz this word yet - no usable example line found.
     </div>
@@ -137,6 +219,14 @@
     </div>
     <div class="dialog-actions">
       <button type="button" id="songDialogClose">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="quizProgressDialog" class="quiz-progress-dialog">
+    <h3 class="quiz-progress-title">Translation progress</h3>
+    <div id="quizProgressBody"></div>
+    <div class="dialog-actions">
+      <button type="button" id="quizProgressClose">Close</button>
     </div>
   </dialog>
 
@@ -196,10 +286,20 @@
     <div id="tapError" class="dialog-error" hidden></div>
     <div class="dialog-actions">
       <button type="button" id="tapClear" hidden>Clear saved take</button>
+      <button type="button" id="tapCancel" hidden title="Throw this take away and go back to the start (Esc does the same while recording)">Cancel take</button>
       <button type="button" id="tapStart">Start take</button>
       <button type="button" id="tapReplay" hidden>&#9654; Replay take</button>
       <button type="button" id="tapSave" hidden>Keep &amp; save take</button>
       <button type="button" id="tapClose">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="tapUnsavedDialog">
+    <p id="tapUnsavedText"></p>
+    <div class="dialog-actions">
+      <button type="button" id="tapUnsavedDiscard">Discard take</button>
+      <button type="button" id="tapUnsavedKeep">Keep editing</button>
+      <button type="button" id="tapUnsavedSave">Save &amp; close</button>
     </div>
   </dialog>
 
@@ -230,6 +330,8 @@
   </dialog>
 
   <script src="karaoke.js"></script>
+  <script src="quiz_format.js"></script>
+  <script src="choice_quiz.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -236,6 +236,15 @@ def setSuspended(conn, table: str, idCol: str, vocabIds, suspended: bool, tracks
         conn.execute(f"UPDATE {table} SET {sets} WHERE {idCol} = ?", (*([flag] * len(tracks)), vocabId))
 
 
+def knownSql(alias: str = "s") -> str:
+    """SQL boolean: the card still carries the "I already know this" seed on any track (stability and difficulty
+    exactly as srs_fsrs.seedKnownCard writes them - there is no separate flag). Real reviews change both values, so a
+    card stops counting as known once it has been genuinely reviewed."""
+    return "(" + " OR ".join(
+        f"({alias}.{t}_stability = {srs_fsrs.KNOWN_STABILITY_DAYS} AND {alias}.{t}_difficulty = {srs_fsrs.KNOWN_DIFFICULTY})"
+        for t in TRACKS) + ")"
+
+
 def markKnown(conn, table: str, idCol: str, vocabIds, nowTs: Optional[int] = None,
               stabilityDays: float = srs_fsrs.KNOWN_STABILITY_DAYS, tracks=TRACKS):
     """

@@ -30,5 +30,8 @@ kiwipiepy==0.23.2
 kiwipiepy-model==0.23.0
 pyyaml>=6.0.2      # hanja's own pin (==6.0.1) has no 3.13 wheel; see requirements-hanja.txt
 
+# --- Gemini grammar explanations (core/gemini_client.py; key goes in a git-ignored .env) ---
+google-genai
+
 # --- Flashcard scheduling (.claude/FLASHCARD_FSRS_PLAN.md) ---
 fsrs

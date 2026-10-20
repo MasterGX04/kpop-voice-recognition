@@ -306,6 +306,17 @@ def _analyzeToken(word) -> dict:
     if "-" in lemma:
         lemma = lemma.split("-", 1)[0]
 
+    # UniDic merges homophone verbs into one lemma (抑え -> 押さえる, 惹か -> 引く), replacing the kanji the
+    # lyric actually wrote. The lyric is the source of truth: when the lemma dropped one of the surface's
+    # kanji, use the token's orthBase (the same word in the surface's own spelling: 抑える, 惹く).
+    orthBase = getattr(word.feature, "orthBase", None)
+    if (
+        orthBase and orthBase != lemma and _containsKanji(surface)
+        and not all(ch in lemma for ch in surface if _isKanji(ch))
+        and all(ch in orthBase for ch in surface if _isKanji(ch))
+    ):
+        lemma = orthBase
+
     # unidic-lite sometimes stores an inconsistent, katakana-only lemma for certain proper nouns
     # (e.g. 東京's lemma comes back as "トウキョウ", not "東京" - a dictionary data gap, not
     # something fixable in code, and confirmed not universal: 日本's lemma is correctly "日本").
@@ -514,6 +525,27 @@ def lookupChineseCognate(word: str) -> dict:
         "traditional": traditional,
         "pinyinFallback": _fallbackPinyin(traditional),
     }
+
+
+def lookupKanjiChinese(ch: str) -> dict:
+    """
+    What ONE kanji is as a Chinese word on its own - for a native (kun'yomi) Japanese word, which has no Chinese
+    cognate as a whole, but whose kanji a Chinese speaker already knows (眠 mian2 "to sleep", 新 xin1 "new", 鮮
+    xian1 "fresh"). Returns {"kanji", "traditional", "pinyin", "gloss": [...up to 3 senses], "attested": bool}.
+    Same CC-CEDICT rules as _charPinyin/lookupChineseCognate: the Traditional form of the character, a surname-only
+    first entry skipped, the reading with the most senses first (up to two readings shown), and the senses of the
+    best-attested reading. Not in CC-CEDICT as a headword: attested False, pinyin from KANJIDIC2 when it has one.
+    """
+    traditional = toTraditional(ch)
+    entries = _loadCedictIndex().get(traditional)
+    pinyin = _charPinyin(traditional)
+    if not entries:
+        return {"kanji": ch, "traditional": traditional, "pinyin": pinyin if pinyin != traditional else "", "gloss": [],
+                "attested": False}
+    nonSurname = [e for e in entries if not e["pinyin"][:1].isupper()]
+    best = max(nonSurname or entries[:1], key=lambda e: len(e["gloss"]))
+    glosses = [g for g in best["gloss"] if not g.startswith(("variant of", "old variant", "see ", "CL:", "Taiwan pr."))] or best["gloss"]
+    return {"kanji": ch, "traditional": traditional, "pinyin": pinyin, "gloss": glosses[:3], "attested": True}
 
 
 def getMandarinPinyin(lemma: str, chineseCognate: dict) -> dict:

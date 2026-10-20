@@ -19,8 +19,9 @@ A one-row card, or a card with no rows, simply gets one stretch - a continuous r
 
 import re
 
+from core import compressed_words
 from core.label_runs import _asMemberList, _isAdLibRow, _memberMatches
-from core.lyric_text import PAUSE_MARK, READING_ANNOTATION
+from core.lyric_text import HYPHEN_SPLIT_MARK, PAUSE_MARK, READING_ANNOTATION
 from core.util_functions import CHUNK_DURATION_MS, WORD_LEAD_MS
 
 # Label rows are the author's exact timing of when a singer starts and stops, so EVERY gap between two rows is
@@ -33,6 +34,9 @@ MIN_PAUSE_CHUNKS = 0
 # Cut-point priors for the stretch assignment. Added to the (text share - time share)^2 mismatch, which
 # is ~0.01-0.05 for a plausible split, so these are tie-breakers that favour natural phrase breaks.
 _CUT_AT_LINE_BREAK = 0.0
+# A comma after a word (",", "，", "、") is the author's own phrase break, even on a single line ("It's always you,
+# It's always you, crystal snow" is three rows, cut at the commas): a bonus like a marker, but only a tie-breaker.
+_CUT_AT_COMMA = -0.08
 _CUT_AFTER_PARTICLE = 0.02
 _CUT_MID_PHRASE = 0.05
 # A row is a stretch where the member is singing, so it should hold words: an empty row only when there are more
@@ -53,7 +57,9 @@ _SMALL_KANA = set("ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ")
 _KANA = re.compile(r"[぀-ヿ]")
 _JP_SCRIPT = re.compile(r"[぀-ヿ一-鿿]")
 _HANGUL = re.compile(r"[가-힣]")
-_LATIN_WORD = re.compile(r"[A-Za-z]+")
+_APOSTROPHES = ("'", "’", "‘", "`")
+_LATIN_WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*")      # a contraction (don't, I'll, we'll) is ONE word
+_NUMBER = re.compile(r"\d+")                                  # digits are sung as English words ("Day 1" = day one)
 _TRAILING_KANJI = re.compile(r"[一-鿿々〆ヶ]+$")
 _ATTACHES_TO_PREVIOUS = {"助詞", "助動詞", "接尾辞"}   # particle / auxiliary / suffix join the word before
 
@@ -66,11 +72,33 @@ def kanaMorae(reading: str) -> int:
 
 def englishSyllables(word: str) -> int:
     """Rough syllable count for a Latin-script word sung inside a JA/KO lyric (Baby=2, Slowly=2)."""
-    w = word.lower()
+    w = re.sub(r"['’]", "", word.lower())
     count = len(re.findall(r"[aeiouy]+", w))
     if count > 1 and w.endswith("e") and not w.endswith(("le", "ee", "ye")):
         count -= 1
     return max(1, count)
+
+
+def numberSyllables(digits: str) -> int:
+    """Syllables of a run of digits read as English words (1 = one = 1, 24 = twenty-four = 3)."""
+    from core.number_words import numberToWords
+    return sum(englishSyllables(w) for w in re.split(r"[ -]", numberToWords(digits)))
+
+
+def _joinContractions(pieces: list) -> list:
+    """don | ' | t -> don't: MeCab splits an English contraction at the apostrophe, but it is one word and one sung
+    syllable (don't, I'll, we'll, it's). Joins Latin word + apostrophe + Latin word with nothing between them."""
+    out = []
+    for piece in pieces:
+        if (piece["isWord"] and len(out) >= 2 and out[-1]["text"] in _APOSTROPHES and not out[-1]["isWord"]
+                and out[-2]["isWord"] and re.fullmatch(r"[A-Za-z']+", out[-2]["text"]) and re.fullmatch(r"[A-Za-z]+", piece["text"])):
+            apostrophe = out.pop()
+            head = out[-1]
+            head["text"] = head["text"] + apostrophe["text"] + piece["text"]
+            head["weight"] = englishSyllables(head["text"])
+            continue
+        out.append(piece)
+    return out
 
 
 def splitMorae(kana: str) -> list:
@@ -116,11 +144,13 @@ def splitUnits(piece: dict, language: str) -> list:
             return whole
         katakana = bool(re.search(r"[゠-ヿ]", piece["text"])) and not re.search(r"[ぁ-ゟ一-鿿]", piece["text"])
         hira = [_toHiragana(b) for b in beats]
+        squeezed = set(compressed_words.squeezableBeats(hira)) if compressed_words.isCompressed(piece["text"]) else ()
         return [{"label": b if katakana else hira[i], "weight": 1, "hold": b in _HOLD_BEATS,
-                 "held": i > 0 and isHeldVowel(hira[i - 1], hira[i])} for i, b in enumerate(beats)]
+                 "held": i > 0 and (isHeldVowel(hira[i - 1], hira[i]) or i in squeezed)} for i, b in enumerate(beats)]
     if language == "Korean":
-        units = [{"label": m.group(), "weight": 1 if _HANGUL.match(m.group()) else englishSyllables(m.group())}
-                 for m in re.finditer(r"[가-힣]|[A-Za-z]+", piece["text"])]
+        units = [{"label": m.group(), "weight": (1 if _HANGUL.match(m.group()) else
+                                                 numberSyllables(m.group()) if m.group().isdigit() else englishSyllables(m.group()))}
+                 for m in re.finditer(r"[가-힣]|\d+|[A-Za-z]+(?:['’][A-Za-z]+)*", piece["text"])]
         if units and sum(u["weight"] for u in units) == piece["weight"]:
             return units
     return whole
@@ -135,7 +165,9 @@ def _segmentJapanese(text: str) -> list:
     from core.japanese_utils import getTagger, tokenReading, rawTokenReading   # heavy import (fugashi); only JA needs it
 
     pieces, pos, prevWord = [], 0, None
-    for word in getTagger()(text):
+    tokens = list(getTagger()(text))
+    for n, word in enumerate(tokens):
+        nextWord = tokens[n + 1] if n + 1 < len(tokens) else None
         surface = word.surface
         at = text.find(surface, pos)
         if at < 0:
@@ -146,14 +178,16 @@ def _segmentJapanese(text: str) -> list:
 
         reading = ""
         if _JP_SCRIPT.search(surface):
-            reading = tokenReading(word, prevWord)
+            reading = tokenReading(word, prevWord, nextWord)
             weight = kanaMorae(reading)
-            raw = rawTokenReading(word, prevWord)       # the same beats with a real ー kept (shown/tapped as ー)
+            raw = rawTokenReading(word, prevWord, nextWord)       # the same beats with a real ー kept (shown/tapped as ー)
             if kanaMorae(raw) == weight:
                 reading = raw
             prevWord = word
         elif _LATIN_WORD.fullmatch(surface):
             weight = englishSyllables(surface)
+        elif _NUMBER.fullmatch(surface):
+            weight = numberSyllables(surface)
         else:
             weight = 0
 
@@ -170,15 +204,42 @@ def _segmentJapanese(text: str) -> list:
             pieces[-1]["kana"] = reading
     if pos < len(text):
         pieces.append(_newPiece(text[pos:]))
-    return pieces
+    return _joinContractions(pieces)
 
 
-def _segmentSpaced(text: str, countBeats) -> list:
-    """Korean (and fallback): each whitespace-separated chunk is one word."""
+_HYPHENATED = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)*(?:-+[A-Za-z0-9]+(?:['’][A-Za-z]+)*)+")
+
+
+def _hyphenParts(chunk: str, countBeats) -> list:
+    """le-le-le-lethal -> [("le", True), ("-", False), ("le", True), ...] (pieces that reassemble to the chunk), or
+    None when the chunk holds no hyphenated Latin word. Only the hyphenated run splits; "(le-le)," keeps its punctuation."""
+    m = _HYPHENATED.search(chunk)
+    if m is None:
+        return None
+    parts = []
+    if m.start():
+        parts.append((chunk[:m.start()], False))
+    for bit in re.split(r"(-+)", m.group()):
+        if bit:
+            parts.append((bit, not bit.startswith("-") and countBeats(bit) > 0))
+    if m.end() < len(chunk):
+        parts.append((chunk[m.end():], False))
+    return parts
+
+
+def _segmentSpaced(text: str, countBeats, splitHyphens: bool = False) -> list:
+    """Korean (and fallback): each whitespace-separated chunk is one word. With `splitHyphens` a hyphenated Latin word
+    (le-le-le-lethal) is one word per part, the hyphens weight-0 gaps."""
     pieces, pos = [], 0
     for m in re.finditer(r"\S+", text):
         if m.start() > pos:
             pieces.append(_newPiece(text[pos:m.start()]))
+        parts = _hyphenParts(m.group(), countBeats) if splitHyphens else None
+        if parts:
+            for bit, isWord in parts:
+                pieces.append(_newPiece(bit, countBeats(bit), True) if isWord else _newPiece(bit))
+            pos = m.end()
+            continue
         weight = countBeats(m.group())
         pieces.append(_newPiece(m.group(), weight, weight > 0))
         pos = m.end()
@@ -188,13 +249,14 @@ def _segmentSpaced(text: str, countBeats) -> list:
 
 
 def _koreanBeats(chunk: str) -> int:
-    return len(_HANGUL.findall(chunk)) + sum(englishSyllables(w) for w in _LATIN_WORD.findall(chunk))
+    return (len(_HANGUL.findall(chunk)) + sum(englishSyllables(w) for w in _LATIN_WORD.findall(chunk))
+            + sum(numberSyllables(d) for d in _NUMBER.findall(chunk)))
 
 
-def _segmentChunk(text: str, language: str) -> list:
+def _segmentChunk(text: str, language: str, splitHyphens: bool = False) -> list:
     if language == "Japanese":
-        return _segmentJapanese(text)
-    return _segmentSpaced(text, _koreanBeats)
+        return _segmentJapanese(text)      # MeCab already cuts at "-": each part is its own word
+    return _segmentSpaced(text, _koreanBeats, splitHyphens)
 
 
 def _splitReadings(text: str) -> list:
@@ -242,6 +304,8 @@ def segmentLine(text: str, language: str) -> list:
     A kanji word followed by a reading annotation (`恋<open>こ<mark>い<close>`) is one word timed from the
     annotation's kana, not the dictionary: its pieces come back as the kanji word plus zero-text
     `continuation` pieces, one per part (see _readingPieces)."""
+    splitHyphens = HYPHEN_SPLIT_MARK in text
+    text = text.replace(HYPHEN_SPLIT_MARK, "")
     pieces = []
 
     def markPause():
@@ -260,10 +324,26 @@ def segmentLine(text: str, language: str) -> list:
         chunks = segment[1].split(PAUSE_MARK)
         for n, chunk in enumerate(chunks):
             if chunk:
-                pieces.extend(_segmentChunk(chunk, language))
+                pieces.extend(_segmentChunk(chunk, language, splitHyphens))
             if n < len(chunks) - 1:
                 markPause()
+    _markCommas(pieces)
     return pieces
+
+
+_COMMAS = ",，、"
+
+
+def _markCommas(pieces: list):
+    """Set `commaAfter` on every word followed by a comma before the next word: attached to the word (spaced text:
+    "you,"), or its own weight-0 piece (Japanese tokenisation: "you" + ",")."""
+    last = None
+    for piece in pieces:
+        if piece["isWord"]:
+            last = piece
+            last["commaAfter"] = piece["text"].rstrip().endswith(tuple(_COMMAS))
+        elif last is not None and any(ch in _COMMAS for ch in piece["text"]):
+            last["commaAfter"] = True
 
 
 def _rowWindows(rows: list, members, spanStart: int, spanEnd: int) -> list:
@@ -297,6 +377,8 @@ def _cutPenalty(wordPieces: list, lineBreakAfter: list, cut: int) -> float:
         return _CUT_AT_MARKER
     if lineBreakAfter[cut - 1]:
         return _CUT_AT_LINE_BREAK
+    if wordPieces[cut - 1].get("commaAfter"):
+        return _CUT_AT_COMMA
     return _CUT_AFTER_PARTICLE if wordPieces[cut - 1]["particleEnd"] else _CUT_MID_PHRASE
 
 
@@ -584,6 +666,10 @@ def timeLine(text: str, language: str, spanStart: int, spanEnd: int, rows: list,
         if syllables:
             w["syllables"] = [{k2: slot[k2] for k2 in ("label", "startChunk", "endChunk", "source", "hold", "held")}
                               for slot in mine]
+            # The tap dialog's squeeze button: None = not applicable, else whether the word is on the list.
+            w["squeeze"] = None
+            if compressed_words.squeezableBeats([_toHiragana(slot["label"]) for slot in mine]):
+                w["squeeze"] = "on" if compressed_words.isCompressed(w["text"]) else "off"
         w["fraction"] = round(min(1.0, max(0.0, (w["startChunk"] - spanStart) / spanLength)), 4)
         # Where "play from this word" should actually start: a lead-in before the word (its onset inside
         # a stretch is an estimate), but NEVER before its own stretch's start. The first word of a stretch

@@ -161,6 +161,8 @@ def _rowToCard(conn, r) -> dict:
         "suspended": bool(conn.execute(
             "SELECT meaning_suspended AND reading_suspended AND cloze_suspended "
             "FROM srs_card_ko WHERE vocab_ko_id = ?", (r[0],)).fetchone()[0]),
+        "known": bool(conn.execute(
+            f"SELECT {vocab_store.knownSql('s')} FROM srs_card_ko s WHERE s.vocab_ko_id = ?", (r[0],)).fetchone()[0]),
     }
 
 
@@ -177,7 +179,7 @@ def getDueCards(track: str, limit: int = 20) -> list:
         rows = conn.execute(
             f"""SELECT v.id, v.lemma, v.surface, v.meaning_json
                 FROM srs_card_ko s JOIN vocab_ko v ON v.id = s.vocab_ko_id
-                WHERE s.{dueCol} <= ? ORDER BY s.{dueCol} ASC LIMIT ?""",
+                WHERE s.{dueCol} <= ? AND s.{track}_suspended = 0 ORDER BY s.{dueCol} ASC LIMIT ?""",
             (now(), limit),
         ).fetchall()
         return [_rowToCard(conn, r) for r in rows]

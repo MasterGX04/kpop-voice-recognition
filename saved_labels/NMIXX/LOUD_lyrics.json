@@ -1,0 +1,421 @@
+[
+    {
+        "lyricId": "86e69f6c-adda-4cf5-bf6e-3c88a6473c81",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 336,
+            "endChunk": 461
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I'm so afraid, it's written all over my face\nThey might see it plainly in the lingering gaze, oh",
+        "startChunk": 325,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "132351ae-94bb-43d2-aeb1-7deaa1246e68",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 688,
+            "endChunk": 822
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I’m Tantalus, can’t help but reach out and touch\nI’ve never wanted something like this quite so much",
+        "startChunk": 677,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f23d60de-9f33-4db7-a45e-e2953b3b0e2e",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 1033,
+            "endChunk": 1215
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Why do we have to hide it? Can't act like I don't like it\nYou know I'm a bad liar, our love should be\nThe brightest thing in the room, ooh\nWe're the centerpiece in this room, oh",
+        "startChunk": 1022,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "06f0b7cf-a634-4081-bbb2-aba2434cc31a",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 1375,
+            "endChunk": 1551
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin",
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You told| me to shh\nBut you |make me wanna love you loud\nNeed a m|icrophone and speaker just so I can scream it out",
+        "startChunk": 1364,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "79a9dce7-081f-42cd-af5f-177422d8b8e2",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 1548,
+            "endChunk": 1637
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "조용하란 mouth, 터질듯한 나의 심장 sound\nI wanna love you loud",
+        "romanization": "joyongharan mouth, teojildeuthan naye shimjang sound\nI wanna love you loud",
+        "english": "Keep your mouth shut, the sound of my heart is ready \nto burst\nI wanna love you loud",
+        "startChunk": 1537,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "378e9473-d449-40d4-8719-c6eeff9dea53",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 1680,
+            "endChunk": 1723
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I wanna love you loud",
+        "startChunk": 1669,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fa3dda69-fed1-4ba3-8da4-a45f945c794d",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 1720,
+            "endChunk": 1893
+        },
+        "language": "English",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You told me to shh\nBut you make me wanna love you loud\nNeed a microphone and speaker just so I can scream it out",
+        "startChunk": 1709,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4c73bb28-75d9-4699-816d-427a4ace4a91",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 1890,
+            "endChunk": 1978
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Don't tell me to shh, 'cause you know I gotta let it out\nI wanna love you loud",
+        "startChunk": 1879,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ad1d78d5-ef62-4dca-87b7-f47bbdc02c92",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2024,
+            "endChunk": 2066
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I wanna love you loud",
+        "startChunk": 2013,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "200467e8-5a5d-438f-94ef-0affdf98f212",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 2061,
+            "endChunk": 2124
+        },
+        "language": "English",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nI've been everywhere in the world\nYou're the one I like",
+        "startChunk": 2050,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "88800e88-87c8-43ea-b0a0-0879439277b1",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 2234,
+            "endChunk": 2296
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nWanna show you off\nDo a twirl, show them all you're mine",
+        "startChunk": 2223,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f38a2268-6157-448e-9b09-a326ea7da66c",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 2405,
+            "endChunk": 2592
+        },
+        "language": "English",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Why do we have to hide it? Can't act like I don't like it\nYou know I'm a bad liar, our love should be\nThe brightest thing in the room, ooh\nWe're the centerpiece in this room, oh",
+        "startChunk": 2394,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "64d0c0ef-50d2-4153-92cb-c63586c80031",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2745,
+            "endChunk": 2924
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You told me to shh\nBut you make me wanna love you loud\nNeed a microphone and speaker just so I can scream it out",
+        "startChunk": 2734,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47f2ed71-7941-4ab9-ac4c-7b3ffb9aa84c",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 2920,
+            "endChunk": 3007
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "조용하란 mouth, 터질듯한 나의 심장 sound\nI wanna love you loud",
+        "romanization": "joyongharan mouth, teojildeuthan naye shimjang sound\nI wanna love you loud",
+        "english": "Keep your mouth shut, the sound of my heart is ready \nto burst\nI wanna love you loud",
+        "startChunk": 2909,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1c877018-eb5b-4f86-af94-18897e69e3dd",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 3053,
+            "endChunk": 3094
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I wanna love you loud",
+        "startChunk": 3042,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c92479d2-d15f-467f-bd00-c053640b9465",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 3091,
+            "endChunk": 3264
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You told me to shh\nBut you make me wanna love you loud\nNeed a microphone and speaker just so I can scream it out",
+        "startChunk": 3080,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "544bf5f9-9136-4a8c-b810-bce0892f8dcb",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 3262,
+            "endChunk": 3351
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Don't tell me to shh, 'cause you know I gotta let it out\nI wanna love you loud",
+        "startChunk": 3251,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7c4d523e-58aa-477e-b57f-87900862b37e",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 3395,
+            "endChunk": 3439
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I wanna love you loud",
+        "startChunk": 3384,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "82038e3e-e62c-4533-bcea-5eb3d29294c4",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 3434,
+            "endChunk": 3528
+        },
+        "language": "English",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nI've been everywhere in the world\nYou're the one I like",
+        "startChunk": 3423,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "98d3644f-9ef1-4258-a345-c24e408d3ac4",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 3604,
+            "endChunk": 3667
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nWanna show you off\nDo a twirl, show them all you're mine",
+        "startChunk": 3593,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "87a307fa-e3a5-47a6-9ceb-44c06e9ddd3d",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 3777,
+            "endChunk": 3871
+        },
+        "language": "English",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nI've been everywhere in the world\nYou're the one I like",
+        "startChunk": 3766,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3d378c87-7b15-43c3-9d04-21b4929e72cb",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 3949,
+            "endChunk": 4010
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gorgeous, gorgeous girls\nGorgeous boys, they can wait in line\nWanna show you off\nDo a twirl, show them all you're mine",
+        "startChunk": 3938,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

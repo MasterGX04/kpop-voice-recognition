@@ -176,5 +176,25 @@ class CognateBridgeTests(unittest.TestCase):
         self.assertEqual(linkedFlags, {"火": True, "和": False})
 
 
+class KanjiChineseTests(unittest.TestCase):
+    def test_each_kanji_of_a_native_word_is_a_chinese_word_on_its_own(self):
+        from core.kanji_reference import lookupKanjiChinese
+        for ch, pinyin, sense in (("眠", "mian2", "to sleep"), ("新", "xin1", "new"), ("鮮", "xian1", "fresh")):
+            got = lookupKanjiChinese(ch)
+            self.assertTrue(got["attested"])
+            self.assertTrue(got["pinyin"].startswith(pinyin), got)
+            self.assertIn(sense, got["gloss"])
+
+    def test_the_traditional_form_is_used(self):
+        from core.kanji_reference import lookupKanjiChinese
+        self.assertEqual(lookupKanjiChinese("楽")["traditional"], "樂")
+
+    def test_kanji_list_skips_kana_and_repeats(self):
+        from core.vocab_link import _kanjiChinese
+        self.assertEqual([k["kanji"] for k in _kanjiChinese("眠る")], ["眠"])
+        self.assertEqual([k["kanji"] for k in _kanjiChinese("新新しい")], ["新"])
+        self.assertEqual(_kanjiChinese("ありがとう"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

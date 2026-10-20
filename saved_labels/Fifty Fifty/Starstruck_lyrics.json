@@ -1,0 +1,21 @@
+[
+    {
+        "lyricId": "51178b50-03a5-4a55-867a-0fd56a84596c",
+        "linkedLabel": {
+            "member": "Athena",
+            "startChunk": 172,
+            "endChunk": 236
+        },
+        "language": "Korean",
+        "memberName": [
+            "Athena"
+        ],
+        "korean": "잠깐 사이 눈앞에서 튀는 star\n깨져버린 pixel같이 시야는 갈라져",
+        "romanization": "jamkkan sai nunapeseo twineun star\nkkaejyeobeorin pixelgachi shiyaneun gallajyeo",
+        "english": "A star that briefly bounces before my eyes\nMy vision splits apart like broken pixels",
+        "startChunk": 161,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

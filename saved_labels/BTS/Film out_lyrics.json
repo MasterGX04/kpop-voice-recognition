@@ -48,7 +48,7 @@
         "memberName": [
             "Jungkook"
         ],
-        "korean": "たんたんと降り積もった記憶の中で\n君だけを拾い集めて繫げて",
+        "korean": "眈眈と降り積もった記憶の中で\n君だけを拾い集めて繫げて",
         "romanization": "tantan to furitsumotta kioku no naka de\nkimi dake o hiroiatsume te tsunage te",
         "english": "From all the memories stored in my heart\nI gather up the ones of you and link them together",
         "startChunk": 590,
@@ -120,10 +120,10 @@
         "anchorMode": "startChunk"
     },
     {
-        "lyricId": "93def9c4-acda-423d-9ba2-feabb878326e",
+        "lyricId": "b8904253-eca4-4206-a4b2-95b8ba8519ef",
         "linkedLabel": {
             "member": "RM",
-            "startChunk": 1764,
+            "startChunk": 1776,
             "endChunk": 1802
         },
         "language": "Japanese",
@@ -133,7 +133,7 @@
         "korean": "光も水も吸わないくらいに腐敗して\n根も葉も無い誓いで 胸の傷を 塞いで",
         "romanization": "hikari mo mizu mo suwanai kurai ni fuhai shi te\nne mo ha monai chikai de mune no kizu o fusai de",
         "english": "Decay too far gone absorbing no light or water\nSealing my wounded heart with a rootless, leafless vow",
-        "startChunk": 1753,
+        "startChunk": 1765,
         "isAdLib": false,
         "adLibDuration": 0,
         "anchorMode": "startChunk"
@@ -149,8 +149,8 @@
         "memberName": [
             "RM"
         ],
-        "korean": "竝ぶ二つのグラス 役割果たす\n事もなくそのままで\n君の觸れたままで",
-        "romanization": "narabu futa tsu no gurasu yakuwari hatasu\nkoto mo naku sono mama de\nkimi no furetta mama de",
+        "korean": "竝ぶ二つのグラス 役割果たす\n事もなくAah そのままで\n君の触れたままで",
+        "romanization": "narabu futa tsu no gurasu yakuwari hatasu\nkoto mo naku Aah sono mama de\nkimi no furetta mama de",
         "english": "2 glasses placed side by side, their role\nNever fulfilled, ah, just as they were\nSince you last touched them",
         "startChunk": 2059,
         "isAdLib": false,
@@ -168,7 +168,7 @@
         "memberName": [
             "Jin"
         ],
-        "korean": "たんたんと降り積もった記憶の中で\n君だけを拾い集めて繫げて",
+        "korean": "眈眈と降り積もった記憶の中で\n君だけを拾い集めて繫げて",
         "romanization": "tantan to furitsumotta kioku no naka de\nkimi dake o hiroiatsume te tsunage te",
         "english": "From all the memories stored in my heart\nI gather up the ones of you and link them together",
         "startChunk": 2347,
@@ -225,7 +225,7 @@
         "memberName": [
             "J-Hope"
         ],
-        "korean": "涙の量計れるなら\n隨分遲ればせながら\nやっと今君のとなりまで追い付いて",
+        "korean": "涙の量計れるなら\n随分遅ればせながら\nやっと今 君のとなりまで追い付いて",
         "romanization": "namida no ryō hakareru nara \nzuibun chi re ba se nagara\nyatto ima kun no tonari made oitsui te",
         "english": "If tears can be measured, \nit took this long but\nI’ve barely made it by your side",
         "startChunk": 3147,
@@ -263,7 +263,7 @@
         "memberName": [
             "V"
         ],
-        "korean": "たんたんと降り積もった記憶の中で\n君だけを拾い集めて繫げて",
+        "korean": "眈眈と降り積もった記憶の中で\n君だけを拾い集めて繫げて",
         "romanization": "tantan to furitsumotta kioku no naka de\nkimi dake o hiroiatsume te tsunage te",
         "english": "From all the memories stored in my heart\nI gather up the ones of you and link them together",
         "startChunk": 3517,
@@ -282,7 +282,7 @@
         "memberName": [
             "Jimin"
         ],
-        "korean": "部屋中に映して眺めながら\n何一つ消えない君を抱きしめて眠る",
+        "korean": "部屋中に映して眺めながら Ooh\n何一つ消えない君を抱きしめて眠る",
         "romanization": "heya chū ni utsushi te nagame nagara\nnan hitotsu kie nai kimi o dakishime te nemuru",
         "english": "Gazing at them projected across the room\nI fall asleep with you vivid in my arms",
         "startChunk": 3795,
@@ -320,8 +320,8 @@
         "memberName": [
             "Jimin"
         ],
-        "korean": "嗅いでしまった香りが觸れた熱が\n殘ってるうちは 殘ってるうちは",
-        "romanization": "kai de shimatta kaori ga shoku re ta netsu ga\nnokotteru uchi wa nokotteru uchi wa",
+        "korean": "嗅いでしまった香りが触れた熱が\n殘ってるうちは 殘ってるうちは",
+        "romanization": "kai de shimatta kaori ga fureta netsu ga\nnokotteru uchi wa nokotteru uchi wa",
         "english": "The fragrance I smell, the warmth I feel\nAs long as it lasts, as long as it lasts",
         "startChunk": 4389,
         "isAdLib": false,

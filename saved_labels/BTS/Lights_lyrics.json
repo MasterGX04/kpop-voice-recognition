@@ -1,0 +1,593 @@
+[
+    {
+        "lyricId": "b02b8ac5-5eaa-40fc-ab6f-5051dc412160",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 823,
+            "endChunk": 872
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "電話やLINEを返せない日曜\n何も手につけれないよ",
+        "romanization": "denwa ya LINE o kaese nai nichiyō\nnani mo te ni tsukere nai yo",
+        "english": "Sunday, when I can’t answer any calls or texts\nI’m not in the mood for anything",
+        "startChunk": 812,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "65bab4a0-8694-446a-9f7c-3129af4eefd3",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 1068,
+            "endChunk": 1113
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "たまにだけど嫌になるよ\n今が少し怖くなるんだ",
+        "romanization": "tamani da kedo iya ni naru yo\nima ga sukoshi kowaku narunda",
+        "english": "Though not very often, I feel sick of it\nI feel a little helpless right now",
+        "startChunk": 1057,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8cbcc918-751d-4134-9a66-efda6d2bbbca",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 1293,
+            "endChunk": 1405
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "でも誰かを救える気もするんだ\n君の声は聞こえてる",
+        "romanization": "de mo dare ka o sukueru ki mo surunda\nkimi no koe wa kikoe teru",
+        "english": "But I still feel like I can save someone\nI hear your voice",
+        "startChunk": 1282,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4568c30a-fb3a-4c4c-9e48-98563eb0b87d",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 1536,
+            "endChunk": 1646
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "喧騒の中で時が止まる\n君と音で繋がる woah",
+        "romanization": "kensō no naka de toki ga tomaru\nkimi to oto de tsunagaru woah",
+        "english": "Within the noise, time stops\nWe are connected by sound, woah",
+        "startChunk": 1525,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "478abf1f-d72a-4711-87be-133dd9dc8856",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1807,
+            "endChunk": 1909
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "目を閉じてみれば\n暗闇の中で your light woah",
+        "romanization": "me o toji te mire ba\nkurayami no naka de your light woah",
+        "english": "When I close my eyes\nIn the darkness, your light woah",
+        "startChunk": 1796,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5c489d0c-2747-4f5c-a258-c79ef715d302",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 2052,
+            "endChunk": 2151
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "照らしてくれるから\n恐れず歩める you and I woah",
+        "romanization": "terashi te kureru kara\nosore zu ayumeru you and I woah",
+        "english": "Lights the way for me\nWe can walk forward without fear, you & I woah",
+        "startChunk": 2041,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "40b03230-842d-4249-965b-db392c44075b",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 2295,
+            "endChunk": 2338
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "You’re my light you’re my light\nいつだって\n僕の心に差し込む",
+        "romanization": "You’ re my light you’ re my light\nitsu da tte\nboku no kokoro ni sashikomu",
+        "english": "You’re my light you’re my light\nYou always shine\nInto my heart",
+        "startChunk": 2284,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ff56173c-ab55-4e80-908d-81ccff7ecd68",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2536,
+            "endChunk": 2584
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "You’re my light you’re my light\nどんなに\n離れていても届いてる",
+        "romanization": "You’ re my light you’re my light\ndonna ni\nhanare te i te mo todoi teru",
+        "english": "No matter how far apart we are\nYour light shines on me",
+        "startChunk": 2525,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3de78035-b139-4743-b0ea-28a8157a4268",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 2833,
+            "endChunk": 2956
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "痛みを知った天使達\n傷だらけの翼で飛ぶthrough the night",
+        "romanization": "itami o shitta tenshi tachi\nkizu darake no tsubasa de tobu through the night",
+        "english": "All the angels who know pain\nFlying on damaged wings through the night",
+        "startChunk": 2822,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6b8b0e8b-e61f-4b47-be63-ea6f966e6931",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 2961,
+            "endChunk": 3058
+        },
+        "language": "English",
+        "memberName": [
+            "J-Hope",
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Every t|ime I’m thinking about love\nEvery t|ime I’m thinking about love, eh",
+        "startChunk": 2950,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7e14102a-0df0-458a-b7dd-0f2cf7195775",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3071,
+            "endChunk": 3199
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "明るいだけの曲は聴きたくはない\n孤独と向き合い今を彩りたい",
+        "romanization": "akarui dake no kyoku wa kiki taku wa nai\nkodoku to mukiai ima o irodori tai",
+        "english": "I don’t wanna listen to just happy songs\nI’ll face my loneliness, color my life",
+        "startChunk": 3060,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "969f7ff8-10cd-44f2-8fa7-8d6cab204ebf",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3205,
+            "endChunk": 3259
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "何かを失い何かを得て\n今日も何か求めてる",
+        "romanization": "nani ka o ushinai nani ka o e te\nkyō mo nani ka motome teru",
+        "english": "Losing and gaining,\nBut I’m still searching for something today",
+        "startChunk": 3194,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f00da104-5f9d-4603-af17-4a549fa7f1c9",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3291,
+            "endChunk": 3404
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "そう変わること信じてるんだ\n誰だって完璧じゃない",
+        "romanization": "sō kawaru koto shinji teru n da\ndare da tte kanpeki ja nai",
+        "english": "Yeah I believe that things will change\nNo one is perfect",
+        "startChunk": 3280,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "de2c4b04-9ff4-4c7a-8fec-fcfe9b22e9b2",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3536,
+            "endChunk": 3643
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "この瞬間さえも意味がある\nそして音で繋がる woah",
+        "romanization": "kono shunkan sae mo imi ga aru\nsoshite oto de tsunagaru woah",
+        "english": "Even this moment has its own meaning\nAnd we are connected by sound, woah",
+        "startChunk": 3525,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9432c25d-461c-4a26-8011-ff9bceaac441",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 3809,
+            "endChunk": 3910
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "目を閉じてみれば\n暗闇の中で my light woah",
+        "romanization": "me o toji te mire ba\nkurayami no naka de my light woah",
+        "english": "When I close my eyes\nIn the darkness, my light woah",
+        "startChunk": 3798,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e47887f8-bb25-4742-802f-438ceeda3b93",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4050,
+            "endChunk": 4153
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "照らしてくれるから\n恐れず歩める you and I woah",
+        "romanization": "terashi te kureru kara\nosore zu ayumeru you and I woah",
+        "english": "Lights the way for me\nWe can walk forward without fear, you & I woah",
+        "startChunk": 4039,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9a5b7d2d-d93b-495f-90d3-ae200d5e13b8",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4295,
+            "endChunk": 4340
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "I'm your light I'm your light\nいつだって\n君の心に差し込む",
+        "romanization": "I'm your light I'm your light\nitsu da tte\nkimi no kokoro ni sashikomu",
+        "english": "I'm your light I'm your light\nI always shine\nInto your heart",
+        "startChunk": 4284,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "aaabd280-d53b-4993-aae0-1d79dc653966",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 4536,
+            "endChunk": 4581
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "I’m your light I’m your light\nどんなに\n離れていても届いてる",
+        "romanization": "I’m your light I’m your light\ndonna ni\nhanare te i te mo todoi teru",
+        "english": "No matter how far apart we are\nMy light shines on you",
+        "startChunk": 4525,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8943cbea-9983-4488-ab77-77601e4ee806",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 5037,
+            "endChunk": 5077
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "眠れない夜なんて\nあり得ないと思ってた\nでも嘘じゃないみたいだ",
+        "romanization": "nemure nai yoru nante\nari e nai to omotte ta\nde mo uso ja nai mitai da",
+        "english": "I never thought\nThere’d be a sleepless night\nTurns out they weren’t lies",
+        "startChunk": 5026,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f87dd854-21dc-4956-8518-d8edb9f6a144",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 5221,
+            "endChunk": 5270
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "そしてまたget stronger\n愛って何だろう？",
+        "romanization": "soshite mata get stronger\nai tte nan darō？",
+        "english": "And it made me get stronger\nWhat is love?",
+        "startChunk": 5210,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4505a340-8f60-42a9-9cad-e0de9dd82bd4",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 5325,
+            "endChunk": 5394
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "答えがもしそこにあるなら\n直ぐ知りたい",
+        "romanization": "kotae ga moshi soko ni aru nara\nsugu shiri tai",
+        "english": "If there’s an answer\nI wanna know right now",
+        "startChunk": 5314,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "71bc7fbf-3963-43bf-ae0b-684a5723a38a",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 5476,
+            "endChunk": 5615
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "I’m breaking down そんな中光が見える\nどんな辛い夜さえも朝は来る",
+        "romanization": "I’m breaking down sonna naka hikari ga mieru\ndonna tsurai yoru sae mo asa wa kuru",
+        "english": "I’m breaking down I can see there’s light inside\nDawn will come to the darkest of nights",
+        "startChunk": 5465,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "07fd736b-4152-4eef-820e-1f637002e643",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 5619,
+            "endChunk": 5683
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "乗り越えるんだ未来さえも\nもう止まらないよ",
+        "romanization": "norikoeru n da mirai sae mo\nmō tomara nai yo",
+        "english": "Overcome, even the future,\nWe won’t stop from now on",
+        "startChunk": 5608,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9175e30a-6bcf-4c97-a212-69439b6cb2f6",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 5741,
+            "endChunk": 5880
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "幸せの価値なんて自分\nで決めてしまえばいいんじゃない\nそしてまた今日もgrow up",
+        "romanization": "shiawase no kachi nante jibun\nde kime te shimae ba ī n ja nai\nsoshite mata kyō mo grow up",
+        "english": "Decide for yourself\nWhat it means to be happy\nEvery day, take a step to grow up",
+        "startChunk": 5730,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "069a7d6c-9bc6-4e85-909d-c2a5e850889c",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 5960,
+            "endChunk": 6066
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "でも弱さを見せる時もある\nありのままでいいのさ",
+        "romanization": "de mo yowa sa o miseru toki mo aru\narinomama de ī no sa",
+        "english": "But it’s OK sometimes to show weakness\nIt’s okay to be yourself",
+        "startChunk": 5949,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "de432730-30ed-426a-9977-0a4a289b4f79",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 6203,
+            "endChunk": 6314
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "もう自分に嘘はつかないで\n全て音で繋がる woah",
+        "romanization": "mō jibun ni uso wa tsuka nai de\nsubete oto de tsunagaru woah",
+        "english": "Don’t lie to yourself any more\nEverything connects by sound, woah",
+        "startChunk": 6192,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8b950f89-1d35-443d-8507-7f0f62212b2b",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 6475,
+            "endChunk": 6578
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "目を閉じてみれば\n暗闇の中で your light woah",
+        "romanization": "me o toji te mire ba\nkurayami no naka de your light woah",
+        "english": "When I close my eyes\nIn the darkness, your light woah",
+        "startChunk": 6464,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fd55daed-7526-47e5-aa5e-d4f6f45485ec",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 6715,
+            "endChunk": 6819
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "照らしてくれるから\n恐れず歩める you and I woah",
+        "romanization": "terashi te kureru kara\nosore zu ayumeru you and I woah",
+        "english": "Lights the way for me\nWe can walk forward without fear, you & I woah",
+        "startChunk": 6704,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "76375371-610b-439a-851d-f28e4cca2436",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 6959,
+            "endChunk": 7007
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "You’re my light you’re my light\nいつだって\n僕の心に差し込む",
+        "romanization": "You’ re my light you’ re my light\nitsu da tte\nboku no kokoro ni sashikomu",
+        "english": "You’re my light you’re my light\nYou always shine\nInto my heart",
+        "startChunk": 6948,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2b43e209-2135-451a-8cde-19fe6e6c49d4",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 7202,
+            "endChunk": 7246
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "You’re my light you’re my light\nどんなに\n離れていても届いてる",
+        "romanization": "You’ re my light you’re my light\ndonna ni\nhanare te i te mo todoi teru",
+        "english": "No matter how far apart we are\nYour light shines on me",
+        "startChunk": 7191,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bfe318b0-aa8f-47e7-be59-189d81512891",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 7856,
+            "endChunk": 7936
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin",
+            "V"
+        ],
+        "korean": "離れ|ていても届いてる",
+        "romanization": "hanare te i te mo todoi teru",
+        "english": "How |far apart we are your light shines on me",
+        "startChunk": 7845,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

@@ -33,13 +33,9 @@ Run python -m core.kanji_reference to fix kanji sheet for song lyrics
 
 - Use Gemini Flash 2.0 to breakdown grammar in a nice chat in the study tool for pure convenience
 - Make flashcard app scrollable
-- Add studying for each song's vocab
-- Flashcard audio should cut off when the user closes the window, currently continues playing
-- Slight bug regarding a line getting cut off (Tonight▾　二人の▾時間の重要性
-分かってないのね) gets cut off by "tik tok tik tok"
-- Flashcard window should scroll, timer should popup not at the bottom in case the line is very long.
-- Consider vowels being held out and add a new toggle (toggled on by default). Also tapping for n/tsu should be disabled by default.
-- Question why 寂し is being automatically romanized as "sabishi“ instead of "sumishi". Lyrics in k/j-pop say "sumishi"
-- Add a cancel button for the tap in case you mess up and you want to try again instantly instead of resorting to "close" button
-
-Use ▾ for pauses
+- AFter pressing "Compile All Vocab" taps gets desynced/deleted
+- Make sure that karaoke parsing automatically happens after creating or editing lyric
+- Count backing is completely broken
+- Make sure Japanese parses commas because it glitches badly and skips lines. look at crystal snow by bts lyrics especially with Jungkooks "It's always you, it's always you, crystal snow." This gets parsed poorly
+- 何か Should parse as nanika not nanka
+- 太陽の下でずっと二人は should have 下 parsed as 'shita' not 'moto'.

@@ -75,7 +75,8 @@
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/5/5b/Ive_-_I%27ve_Mine.png",
                 "songs": [
                     "Off The Record",
-                    "Payback"
+                    "Payback",
+                    "Baddie"
                 ]
             },
             "revive": {
@@ -94,6 +95,15 @@
                     "Solo Cover[Rei]",
                     "Super ICY[Leeseo]",
                     "Unreal[Liz]"
+                ]
+            },
+            "looks_can_killl": {
+                "displayName": "Looks Can Killl",
+                "albumArtCachePath": "",
+                "albumArtUrl": "",
+                "songs": [
+                    "Summer Festa",
+                    "Looks Can Kill"
                 ]
             }
         },
@@ -124,7 +134,10 @@
             "Force[Yujin]": "revive",
             "Solo Cover[Rei]": "revive",
             "Super ICY[Leeseo]": "revive",
-            "Unreal[Liz]": "revive"
+            "Unreal[Liz]": "revive",
+            "Baddie": "i_ve_mine",
+            "Summer Festa": "looks_can_killl",
+            "Looks Can Kill": "looks_can_killl"
         },
         "defaultAlbumId": "ive_switch"
     },
@@ -239,7 +252,8 @@
                 "songs": [
                     "Blood Sweat & Tears",
                     "Arirang",
-                    "Stigma[V]"
+                    "Stigma[V]",
+                    "For You"
                 ]
             },
             "skool_luv_affair": {
@@ -305,7 +319,9 @@
                     "Zero O'Clock",
                     "Black Swan",
                     "Dionysus",
-                    "Stay Gold"
+                    "Stay Gold",
+                    "Lights",
+                    "Boy With Luv (Japanese ver.)"
                 ]
             },
             "arirang": {
@@ -353,7 +369,10 @@
             "Please": "arirang",
             "Aliens": "arirang",
             "Hooligan": "arirang",
-            "Film out": "be"
+            "Film out": "be",
+            "For You": "wings",
+            "Lights": "map_of_the_soul",
+            "Boy With Luv (Japanese ver.)": "map_of_the_soul"
         },
         "defaultAlbumId": "love_yourself_tear"
     },
@@ -534,7 +553,16 @@
                 "songs": [
                     "Crescendo",
                     "Heavy Serenade",
-                    "Superior"
+                    "Superior",
+                    "LOUD"
+                ]
+            },
+            "strange_muse": {
+                "displayName": "Strange Muse",
+                "albumArtCachePath": "",
+                "albumArtUrl": "",
+                "songs": [
+                    "Birthday Wish"
                 ]
             }
         },
@@ -543,7 +571,9 @@
             "Love Me Like This": "expergo",
             "Crescendo": "heavy_serenade",
             "Heavy Serenade": "heavy_serenade",
-            "Superior": "heavy_serenade"
+            "Superior": "heavy_serenade",
+            "LOUD": "heavy_serenade",
+            "Birthday Wish": "strange_muse"
         },
         "defaultAlbumId": "blue_valentine"
     },
@@ -612,7 +642,8 @@
                     "Cry For Me",
                     "Queen",
                     "Up No More",
-                    "UP NO MORE"
+                    "UP NO MORE",
+                    "Better"
                 ]
             },
             "the_story_begins": {
@@ -663,7 +694,8 @@
             "Marshmallow": "masterpiece",
             "UP NO MORE": "eyes_wide_open",
             "Do Not Touch": "masterpiece",
-            "Doughnut": "doughnut"
+            "Doughnut": "doughnut",
+            "Better": "eyes_wide_open"
         },
         "defaultAlbumId": "fancy_you"
     },

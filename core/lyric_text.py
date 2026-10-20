@@ -22,6 +22,8 @@ Because it is invisible, the lyric editor shows a visible stand-in, EDITOR_PAUSE
 import re
 
 PAUSE_MARK = chr(0x2063)   # U+2063 INVISIBLE SEPARATOR (kept as chr() so the source never holds an invisible char)
+HYPHEN_SPLIT_MARK = chr(0x2062)    # U+2062 INVISIBLE TIMES: a per-lyric flag (never typed) put in front of the TIMING text
+                                   # only (line_timing.timingText) = "sing each part of a hyphenated word (le-le-lethal) as its own word"
 EDITOR_PAUSE_GLYPH = chr(0x25BE)   # BLACK DOWN-POINTING SMALL TRIANGLE, the visible stand-in
 READING_OPEN = chr(0x2064)         # U+2064 INVISIBLE PLUS
 READING_CLOSE = chr(0x2061)        # U+2061 FUNCTION APPLICATION
@@ -38,7 +40,7 @@ def hasPauseMarks(text: str) -> bool:
 
 def stripForDisplay(text: str) -> str:
     """Drop the pause marker, keep "|" (the Tk lyric box still needs it for the colour split)."""
-    return _dropReadings(text or "").replace(PAUSE_MARK, "")
+    return _dropReadings(text or "").replace(PAUSE_MARK, "").replace(HYPHEN_SPLIT_MARK, "")
 
 
 def _dropReadings(text: str) -> str:
@@ -48,7 +50,7 @@ def _dropReadings(text: str) -> str:
 
 def stripAll(text: str) -> str:
     """Drop both markers: what analysis, the vocab DB and the flashcard should see."""
-    return _dropReadings(text or "").replace(PAUSE_MARK, "").replace("|", "")
+    return _dropReadings(text or "").replace(PAUSE_MARK, "").replace(HYPHEN_SPLIT_MARK, "").replace("|", "")
 
 
 def stripAllWithSelection(text: str, start: int, end: int):
@@ -65,7 +67,7 @@ def stripAllWithSelection(text: str, start: int, end: int):
             newStart = len(kept)
         if i == end:
             newEnd = len(kept)
-        if i not in dropped and ch not in (PAUSE_MARK, "|", READING_OPEN, READING_CLOSE):
+        if i not in dropped and ch not in (PAUSE_MARK, HYPHEN_SPLIT_MARK, "|", READING_OPEN, READING_CLOSE):
             kept.append(ch)
     if start >= len(text):
         newStart = len(kept)

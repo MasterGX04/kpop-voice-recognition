@@ -1,0 +1,591 @@
+[
+    {
+        "lyricId": "fc89863d-2574-4fd0-ab72-70b6b5e69b64",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 24,
+            "endChunk": 59
+        },
+        "language": "English",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Let’s celebrate\nHere lies a broken heart\nRebooting into a new chapter",
+        "startChunk": 13,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3d553b94-0aad-4890-8333-b1d672712c1c",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 189,
+            "endChunk": 260
+        },
+        "language": "Korean",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "서로 다른 차원의 틈에 널 마주해\n어쩌면 너는 parts of me I got left",
+        "romanization": "seoro dareun chaweone teume neol majuhae\neojjeomyeon neoneun parts of me I got left",
+        "english": "Along the cracks of different dimensions, I face you\nPerhaps you’re the parts of me I got left",
+        "startChunk": 178,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "29720024-5cc1-49b3-b3aa-f3f6cbbda10b",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 402,
+            "endChunk": 445
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "흔들리는 촛불에\n익숙했던 너는 blur",
+        "romanization": "heundeullineun chotbure\niksukhaetteon neoneun blur",
+        "english": "By the shivering candlelight,\nThe familiar you becomes a blur",
+        "startChunk": 391,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "41dbc11c-be84-421d-8c9f-f21327753d16",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 506,
+            "endChunk": 600
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "Now I know your name\n돌고 돌아 do this again",
+        "romanization": "Now I know your name\ndolgo dora do this again",
+        "english": "Now I know your name\nRound and round, we do this again",
+        "startChunk": 495,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "081777a7-4b2f-4e7f-b430-eb04ee7b6f97",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 604,
+            "endChunk": 624
+        },
+        "language": "Korean",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "(Whoo) 모든 게 새로워 보여\n(Whoo) 두 눈 앞에 가까워진 그 순간",
+        "romanization": "(Whoo) modeun ge saeroweo boyeo\n(Whoo) du nun ape gakkaweojin geu sungan",
+        "english": "(Whoo) Everything looks different\n(Whoo) The moment comes right before my eyes",
+        "startChunk": 593,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fe33f893-7e32-411e-b509-a3f017c65506",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 830,
+            "endChunk": 902
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You pull me with a strange rush\nI’m already in love",
+        "startChunk": 819,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8533400a-39ed-4edd-af14-27e022a09875",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 1077,
+            "endChunk": 1144
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "눈 감고 make a wish\n하나둘 모인 pieces\n널 닮은 best of me",
+        "romanization": "nun gamgo make a wish\nhanadul moin pieces\nneol dalmeun best of me",
+        "english": "Close your eyes, make a wish\nOne by one, pieces gathered\nYou’re in the best of me",
+        "startChunk": 1066,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "85ed5424-28c8-4674-adef-ed134ab323c4",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 1354,
+            "endChunk": 1405
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "Now I can see\n첫 마주침, 봐 우리의 birthday",
+        "romanization": "Now I can see\ncheot majuchim, bwa uriye birthday",
+        "english": "Now I can see\nOur first encounter, here’s our birthday",
+        "startChunk": 1343,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7f1fddac-32ed-4417-8d88-0b554e79d8d0",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 1476,
+            "endChunk": 1572
+        },
+        "language": "Korean",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "Celebrate it, celebrate it, 초를 불어\nCelebrate it, celebrate it, 초를 불어",
+        "romanization": "Celebrate it, celebrate it, choreul bureo\nCelebrate it, celebrate it, choreul bureo",
+        "english": "Celebrate it, celebrate it, blow out the candle\nCelebrate it, celebrate it, blow out the candle",
+        "startChunk": 1465,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0c1582ce-d897-4812-88f4-5c7d2f80d6f0",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 1668,
+            "endChunk": 1735
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "널 닮은 best of me\nNow I can see\n첫 마주침, 봐 우리의 birthday",
+        "romanization": "neol dalmeun best of me\nNow I can see\ncheot majuchim, bwa uriye birthday",
+        "english": "You’re in the best of me\nNow I can see\nOur first encounter, here’s our birthday",
+        "startChunk": 1657,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b3c010cd-08f9-436f-9d79-854ec6031985",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 1877,
+            "endChunk": 1887
+        },
+        "language": "Korean",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "Me minus you\n널 빼고는 흐릿해진 초점뿐이야",
+        "romanization": "Me minus you\nneol ppaegoneun heurithaejin chojeomppuniya",
+        "english": "Me minus you\nEverything but you is just a blur",
+        "startChunk": 1866,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2de24406-505b-478b-950b-f759f3d284fd",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 1971,
+            "endChunk": 2066
+        },
+        "language": "Korean",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "꿈속 더 커진 물결\n위로 터진 숨결\n새겨진 forever",
+        "romanization": "kkumsok deo keojin mulgyeol\nwiro teojin sumgyeol\nsaegyeojin forever",
+        "english": "In dreams, the waves grow bigger\nMy breath burst through\nEngraved forever",
+        "startChunk": 1960,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "29419062-8ec5-463b-8709-e3df5158c294",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2067,
+            "endChunk": 2077
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love and cough can’t be hidden\nMy edges are sharp\nI know who you are",
+        "startChunk": 2056,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4b4eed14-ecb4-4d7a-a974-5a605dcb0fdd",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2216,
+            "endChunk": 2311
+        },
+        "language": "Korean",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "한눈에 널 알아봐 난",
+        "romanization": "hannune neol arabwa nan",
+        "english": "I knew it was you at first sight",
+        "startChunk": 2205,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c3603919-c82c-4d94-9e15-5b6c41ebb11f",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 2308,
+            "endChunk": 2374
+        },
+        "language": "English",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "You pull me with a strange rush\nI’m already in love",
+        "startChunk": 2297,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "82cbc203-d113-4e04-90cd-1776b0e7e094",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2707,
+            "endChunk": 2775
+        },
+        "language": "Korean",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "눈 감고 make a wish\n하나둘 모인 pieces\n널 닮은 best of me",
+        "romanization": "nun gamgo make a wish\nhanadul moin pieces\nneol dalmeun best of me",
+        "english": "Close your eyes, make a wish\nOne by one, pieces gathered\nYou’re in the best of me",
+        "startChunk": 2696,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "412fa465-5151-402d-8156-abdb2773cebd",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 2984,
+            "endChunk": 3036
+        },
+        "language": "Korean",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "Now I can see\n첫 마주침, 봐 우리의 birthday",
+        "romanization": "Now I can see\ncheot majuchim, bwa uriye birthday",
+        "english": "Now I can see\nOur first encounter, here’s our birthday",
+        "startChunk": 2973,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f19b34b0-353f-477c-800d-5805b05abd00",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 3106,
+            "endChunk": 3203
+        },
+        "language": "Korean",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "Celebrate it, celebrate it, 초를 불어\nCelebrate it, celebrate it, 초를 불어",
+        "romanization": "Celebrate it, celebrate it, choreul bureo\nCelebrate it, celebrate it, choreul bureo",
+        "english": "Celebrate it, celebrate it, blow out the candle\nCelebrate it, celebrate it, blow out the candle",
+        "startChunk": 3095,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "11fd97db-1a66-4f01-8feb-229470d5564d",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 3299,
+            "endChunk": 3368
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "널 닮은 best of me\nNow I can see\n첫 마주침, 봐 우리의 birthday",
+        "romanization": "neol dalmeun best of me\nNow I can see\ncheot majuchim, bwa uriye birthday",
+        "english": "You’re in the best of me\nNow I can see\nOur first encounter, here’s our birthday",
+        "startChunk": 3288,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0cd2e075-d6d5-49dc-8697-7fb3b83e00dd",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 3496,
+            "endChunk": 3565
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "너와 내 세상이\n달라져도 여전히\nYou’ll have the best of me\n잊지 않길",
+        "romanization": "neowa nae sesangi\ndallajyeodo yeojeonhi\nYou’ll have the best of me\nitji ankil",
+        "english": "Even if my world and yours\nThey may change but\nYou’ll have the best of me\nDon’t forget this",
+        "startChunk": 3485,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "92795fca-5cc0-49e1-a355-efa30c75ea6d",
+        "linkedLabel": {
+            "member": "Bae",
+            "startChunk": 3841,
+            "endChunk": 3912
+        },
+        "language": "Korean",
+        "memberName": [
+            "Bae"
+        ],
+        "korean": "널 위한 긴 소원을 빌게",
+        "romanization": "neol wihan gin sowoneul bilge",
+        "english": "I will make an endless wish for you",
+        "startChunk": 3830,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9d9d9804-2009-431f-b743-504f79462059",
+        "linkedLabel": {
+            "member": "Kyujin",
+            "startChunk": 3939,
+            "endChunk": 3994
+        },
+        "language": "English",
+        "memberName": [
+            "Kyujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "To long nights and forgotten places\nI’d lose my way a thousand times\nTo find you",
+        "startChunk": 3928,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b5f2c679-9162-446f-9165-d0e260244c33",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 4082,
+            "endChunk": 4156
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "서로 다른 차원의 끝에 널 마주해\n기억해 너는 parts of me I got left",
+        "romanization": "seoro dareun chaweone kkeute neol majuhae\ngieokhae neoneun parts of me I got left",
+        "english": "At the ends of different dimensions, I face you\nRemember, you’re the parts of me I got left",
+        "startChunk": 4071,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5442ce75-5d3a-44ea-b9fb-fb64b3730031",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 4257,
+            "endChunk": 4343
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Yeah",
+        "startChunk": 4246,
+        "isAdLib": true,
+        "adLibDuration": 130,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e518a0a6-d2b7-4965-9b21-13d3786592c5",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 4281,
+            "endChunk": 4345
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "눈 감고 make a wish\n다 너로 이뤄지길\n완성된 best of me",
+        "romanization": "nun gamgo make a wish\nda neoro irwojigil\nwanseongdwen best of me",
+        "english": "Close my eyes, make a wish\nHoping every wish becomes you\nPerfecting the best of me",
+        "startChunk": 4270,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f11f8e9f-d168-4fbf-8375-0ce1683513d7",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 4356,
+            "endChunk": 4432
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Yeah",
+        "startChunk": 4345,
+        "isAdLib": true,
+        "adLibDuration": 130,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2fabdcac-8c31-4b2e-96c8-226a1e4059c0",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 4461,
+            "endChunk": 4588
+        },
+        "language": "English",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Yeah",
+        "startChunk": 4450,
+        "isAdLib": true,
+        "adLibDuration": 200,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "67dce0df-c6ad-41a8-9a8f-9915319bb6f5",
+        "linkedLabel": {
+            "member": "Sullyoon",
+            "startChunk": 4559,
+            "endChunk": 4609
+        },
+        "language": "Korean",
+        "memberName": [
+            "Sullyoon"
+        ],
+        "korean": "Now I can breathe\n첫 마주침, 봐 우리의 birthday",
+        "romanization": "Now I can breathe\ncheot majuchim, bwa uriye birthday",
+        "english": "Now I can breathe\nOur first encounter, here’s our birthday",
+        "startChunk": 4548,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bfbdb21a-d5d9-4d21-abb4-fe31a43c34b1",
+        "linkedLabel": {
+            "member": "Jiwoo",
+            "startChunk": 4680,
+            "endChunk": 4776
+        },
+        "language": "Korean",
+        "memberName": [
+            "Jiwoo"
+        ],
+        "korean": "Celebrate it, celebrate it, 초를 불어\nCelebrate it, celebrate it, 초를 불어",
+        "romanization": "Celebrate it, celebrate it, choreul bureo\nCelebrate it, celebrate it, choreul bureo",
+        "english": "Celebrate it, celebrate it, blow out the candle\nCelebrate it, celebrate it, blow out the candle",
+        "startChunk": 4669,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "028ea80f-970e-4d0e-bf54-3a7978958b81",
+        "linkedLabel": {
+            "member": "Haewon",
+            "startChunk": 4749,
+            "endChunk": 4782
+        },
+        "language": "English",
+        "memberName": [
+            "Haewon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Celebrate",
+        "startChunk": 4738,
+        "isAdLib": true,
+        "adLibDuration": 70,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e9cf44e7-b840-46a4-8b29-faddf3511127",
+        "linkedLabel": {
+            "member": "Lily",
+            "startChunk": 4870,
+            "endChunk": 4939
+        },
+        "language": "Korean",
+        "memberName": [
+            "Lily"
+        ],
+        "korean": "완성된 best of me\nNow I can breathe\n영원히 널 떠올릴 birthday",
+        "romanization": "wanseongdwen best of me\nNow I can breath\nyeongwonhi neol tteoollil birthday",
+        "english": "Perfecting the best of me\nNow I can breathe\nA birthday to remember you forever",
+        "startChunk": 4859,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

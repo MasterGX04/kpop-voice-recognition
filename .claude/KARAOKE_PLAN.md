@@ -657,3 +657,52 @@ A1 (done) -> A2 (cap fix) -> A4 -> A5 -> K1 -> K2 -> A3/A2b (verify, polish) -> 
   defaults 感情は is か・じょ・わ (3 taps, was 5); tapping ん back on gives か・ん・じょ・わ; both off gives the old 5. Card 2 (重要性)
   was only run after the switches had been flipped by the card-0 run (page state carried over), so its default sequence was NOT
   separately confirmed; unit labels for it come out じゅ ー よ ー せ ー, i.e. じゅ・よ・せ with ー folded. 3 new tests (HeldVowelTests).
+
+### S5 decisions (author, 2026-10-02) - NOT BUILT YET
+- Flashcard main line lights syllable by syllable (uses per-syllable / per-part times from the applied take; no backend change).
+- Kana (hiragana) shows ABOVE kanji words only while a clip is playing, and there is a toggle to show/hide it, so the line can be
+  used for memorisation without the reading ("can't cheat"). Toggle must be persistent-per-session at least; default open question.
+- Milestones: S5a layout (syllable spans, kana over kanji, whole-word fallback, "estimated" look when no take), S5b lighting
+  (reuse Karaoke.isLit; held beats light with their syllable; node test for walk order), S5c controls (word/syllable view, kana
+  toggle, click-to-play from a syllable), S5d optional wipe. Listening pass on the current highlight / "a second behind" report
+  still pending before relying on syllable-level timing.
+- **S5a-c DONE (2026-10-02).** Main flashcard line: a kana word lights syllable by syllable (click a syllable = play from it); a kanji
+  word carries its kana row above it (`.kana`, `visibility: hidden` so the line never jumps) shown only while a clip plays AND the
+  new "kana while playing" checkbox is on - OFF by default, kept for the session (sessionStorage). Data: the auto timing view is
+  used; if it is not a syllable view the page also fetches `unit="syllable"`: with no take the syllables are the estimate (line
+  gets `est`, dotted underline on lit syllables + tooltip), with a word take the word times rule and a word's kana light together
+  with it. Kanji words still light as a whole at the word start (no per-kanji split). Live-checked (real window, temp copies,
+  Doughnut Nayeon): 10/10 - structure, hidden when idle/playing-with-toggle-off, visible only with toggle on + playing, line
+  height identical before/during/after, lit cleared on stop, syllable click sent fraction 0.958, word-take path (not marked
+  estimated, syllables light together). NOT verified: how it looks/feels by eye or ear; syllable-level lighting from a real
+  SYLLABLE take (covered only by the estimate path + earlier dialog tests); S5d wipe not built.
+- **Unsaved-take warning (2026-10-02).** Close, Esc and Retake in the tap dialog now check `tapUnsaved()` (a finished take never kept, or
+  nudges never saved) and open a modal: "Save & close" / "Keep editing" / "Discard take" (Retake: save/discard then start the new
+  take). Live-checked 11/11 in a real window on temp copies. Not covered: switching the syllable/word radio still drops an unsaved
+  take silently.
+- **S5d smooth wipe DONE (2026-10-02).** Math (`Karaoke.wipeProgress`, node-tested): p = clamp((chunk - start) / (end - start), 0, 1);
+  before start 0, at/after end 1 (stays lit), zero-length = instant, no end time = null (pop). Each lit-able span is off -> wipe -> on;
+  while "wipe" the text is a hard-stop CSS gradient (singer colour up to `--p`, unsung look after, `background-clip: text`), and `--p`
+  is the only thing written per frame. Applies to kana syllables, the kana row, the written kanji word (sweeps over the whole
+  word's start-end) and plain words. NOT for estimates: with no take (line `est`) or a word take's grouped kana there is no real end
+  time, so they keep the pop. Live-checked (real window, temp copies, Doughnut Nayeon, 34 words, a syllable take): no wiping in the
+  estimate view; with the take 917 wiping samples, `--p` within 0.008 of the formula at the same clock tick, never ran backwards,
+  nothing left wiping after stop. NOT verified by eye/ear (smoothness at the real display rate, how the unsung half looks in dark
+  mode).
+
+### Line-break gaps inside a card (2026-10-02, TWICE "Do Not Touch")
+- Cause: `inferLyricSpans` stopped merging a singer's rows at any gap > `_MAX_MERGE_GAP_CHUNKS` (25). Sana's 3-line card = 5 rows with
+  34-35 chunk gaps (343-387 | 422-467 | 501-570 | 578-609 | 617-643) was cut to 343-387; Mina's 4 rows (661-700 | 741-889 | 898-932 |
+  937-977, gap 41) to 661-700. Those gaps are line breaks of ONE card; the card ends where the next card starts (Mina 650 -> sung 661,
+  Momo 977 -> 988).
+- Rule: a gap over the limit no longer ends the card while the row still STARTS BEFORE THE NEXT CARD's sung start (any singer,
+  anchored or not). The 25-chunk limit now only guards a card with no next card (the song's last lyric); the earlier ad-lib bridge
+  is the same idea for that unbounded case. Gaps <= 25 behave exactly as before. Do Not Touch -> 343-643 and 661-977.
+- Blast radius (all 1184 spans): 29 change, none shrink, merged gaps are all 26-51 chunks. 20 are empty-text placeholder cards
+  (Merry Go Round, Blue Valentine, Bang Bang, Perfect Crime, Like Animals ...: up to +285 chunks, harmless for vocab), 9 have text:
+  Do Not Touch 0/1, Arirang 3, HEYA 4/15/19, Blue Valentine 21, Funny Valentine 24 - spot-check by ear. Needs Compile Vocab.
+- Tests: `LineBreakGapTests` (real Do Not Touch rows; a row after the next card is still not merged; last lyric keeps the limit).
+- **Contractions (2026-10-02):** MeCab split don't / I'll / we'll at the apostrophe into two taps ("don" "'" "t"). `_joinContractions`
+  merges Latin + apostrophe (' or curly) + Latin into ONE word of 1 syllable (`englishSyllables` ignores apostrophes; Korean
+  lines too; the tap chip is the dashed English pill). Takes saved for a card with such a word are now "stale" (the word list
+  changed) - retake them.

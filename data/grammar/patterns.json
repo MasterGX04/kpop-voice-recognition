@@ -1,0 +1,76 @@
+[
+  {
+    "match": [["無い", "ない"], "て", "良い"],
+    "gloss": "don't need to / it's fine without (なくていい, short for なくてもいい)",
+    "label": "Predicate",
+    "startsChunk": true
+  },
+  {
+    "match": [["無い", "ない"], "て", "も", "良い"],
+    "gloss": "don't have to / it's fine without (なくてもいい)",
+    "label": "Predicate",
+    "startsChunk": true
+  },
+  {
+    "match": [["無い", "ない"], "ば", "成る", ["無い", "ない"]],
+    "gloss": "must / have to (なければならない, literally: if not ~, it won't do)",
+    "label": "Obligation",
+    "startsChunk": true
+  },
+  {
+    "match": [["無い", "ない"], "行く", ["無い", "ない"]],
+    "gloss": "must / have to (casual なきゃいけない, from なければいけない)",
+    "label": "Obligation",
+    "startsChunk": true
+  },
+  {
+    "match": ["て", "も", "良い"],
+    "gloss": "it's okay to / may (てもいい)",
+    "label": "Permission",
+    "startsChunk": true
+  },
+  {
+    "match": ["て", "は", "行く", ["無い", "ない"]],
+    "gloss": "must not / you can't (てはいけない)",
+    "label": "Prohibition",
+    "startsChunk": true
+  },
+  {
+    "match": ["た", "方", "が", "良い"],
+    "gloss": "had better / it'd be better to (たほうがいい)",
+    "label": "Advice",
+    "startsChunk": true
+  },
+  {
+    "match": ["て", "欲しい"],
+    "gloss": "want (someone) to do (てほしい)",
+    "label": "Request",
+    "startsChunk": true
+  },
+  {
+    "match": [["無い", "ない"], "て"],
+    "surface": ["ない", "で"],
+    "gloss": "without doing / please don't (ないで)",
+    "label": "Negative request / without"
+  },
+  {
+    "match": ["てる", "たい"],
+    "gloss": "want to keep doing / be in the state of (contracted ていたい)",
+    "label": "Desire"
+  },
+  {
+    "match": ["て", "居る", "たい"],
+    "gloss": "want to keep doing / be in the state of (ていたい)",
+    "label": "Desire"
+  },
+  {
+    "match": ["てる", "の"],
+    "gloss": "ongoing ~ing + の (soft explanatory ending, \"are you ~ing?\"; or nominalizer, \"the fact that ~ing\")"
+  },
+  {
+    "match": ["た", "事", "が", "有る"],
+    "gloss": "have done before / experience (たことがある)",
+    "label": "Experience",
+    "startsChunk": true
+  }
+]

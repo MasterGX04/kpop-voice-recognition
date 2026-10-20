@@ -124,7 +124,7 @@
         "memberName": [
             "Jihyo"
         ],
-        "korean": "私という名前の Story",
+        "korean": "私と言う名前の Story",
         "romanization": "watashi to yū namae no Story",
         "english": "The story that has my name",
         "startChunk": 844,
@@ -738,7 +738,7 @@
         "memberName": [
             "Tzuyu"
         ],
-        "korean": "今の私を Ah\n突き動かすものに",
+        "korean": "今の私を Ah\n突き動かす物に",
         "romanization": "ima no watashi o Ah\ntsuki ugokasu mono ni",
         "english": "The me right now, ah\nSomething is driving me forwards",
         "startChunk": 3859,
@@ -824,11 +824,11 @@
         "anchorMode": "startChunk"
     },
     {
-        "lyricId": "473200e8-1537-4a7a-9570-86b63b66cdf8",
+        "lyricId": "35d9d755-38bf-45f0-940c-040ca2209b35",
         "linkedLabel": {
             "member": "Dahyun",
-            "startChunk": 4690,
-            "endChunk": 4732
+            "startChunk": 4639,
+            "endChunk": 4679
         },
         "language": "English",
         "memberName": [
@@ -838,7 +838,7 @@
         "korean": "",
         "romanization": "",
         "english": "Say say,| don’t give up\nSay say,| don’t give up",
-        "startChunk": 4679,
+        "startChunk": 4628,
         "isAdLib": false,
         "adLibDuration": 0,
         "anchorMode": "startChunk"

@@ -45,10 +45,37 @@ class ResolveLyricSpansTests(unittest.TestCase):
         lyrics = [_lyric("sana", "Sana", 922, 936), _lyric("dahyun", "Dahyun", 1270, 1330)]
         self.assertEqual(resolveLyricSpans(labels, lyrics)["sana"], (922, 1289))
 
-    def test_unbounded_last_lyric_is_capped(self):
+    def test_unbounded_last_lyric_follows_continuous_rows(self):
         labels = [["A", 100, 110, False, False], ["A", 120, 5000, False, False]]
         start, end = resolveLyricSpans(labels, [_lyric("a", "A", 100, 110)])["a"]
+        self.assertEqual(end, 5000)          # a continuous row is never cut, however long
+
+    def test_unbounded_last_lyric_past_a_real_pause_keeps_the_plain_cap(self):
+        # A row 100 chunks after the anchor is a real break, not a line break: it only gets the 10 s cap.
+        labels = [["A", 100, 110, False, False], ["A", 210, 5000, False, False]]
+        start, end = resolveLyricSpans(labels, [_lyric("a", "A", 100, 110)])["a"]
         self.assertEqual(end - start, MAX_UNBOUNDED_CLIP_CHUNKS)
+
+    def test_unbounded_last_lyric_follows_line_break_rows_past_ten_seconds(self):
+        # Heavy Serenade Sullyoon: four rows with 6-9 chunk gaps, 361 chunks in all, and nothing after her.
+        labels = [["S", 1304, 1389, False, False], ["S", 1396, 1482, False, False],
+                  ["S", 1488, 1572, False, False], ["S", 1581, 1665, False, False]]
+        self.assertEqual(resolveLyricSpans(labels, [_lyric("s", "S", 1304, 1389)])["s"], (1304, 1665))
+
+    def test_other_singers_card_over_the_end_does_not_drop_a_run_on_row(self):
+        # Crystal Snow Jungkook / Jimin: Jimin's card links a row that starts inside Jungkook's last phrase; the row
+        # that follows Jungkook's second one back to back is still his.
+        labels = [["J", 6858, 6892, False, False], ["J", 6896, 6926, False, False], ["Ji", 6915, 7018, False, False],
+                  ["J", 6928, 6959, False, False]]
+        lyrics = [dict(_lyric("j", "J", 6858, 6892), memberName=["J"]), dict(_lyric("ji", "Ji", 6915, 7018), memberName=["Ji"])]
+        spans = resolveLyricSpans(labels, lyrics)
+        self.assertEqual(spans["j"], (6858, 6959))
+        self.assertEqual(spans["ji"][0], 6915)
+
+    def test_row_tied_with_the_next_singers_start_is_not_taken(self):
+        labels = [["A", 627, 772, False, False], ["A", 770, 821, True, False], ["B", 770, 821, False, False]]
+        lyrics = [dict(_lyric("a", "A", 627, 772), memberName=["A"]), dict(_lyric("b", "B", 770, 821), memberName=["B"])]
+        self.assertEqual(resolveLyricSpans(labels, lyrics)["a"], (627, 772))
 
     def test_end_override_beats_cap(self):
         labels = [["A", 100, 110, False, False]]
@@ -202,6 +229,44 @@ def _plain(member, start, isAdLib=False, adLibDuration=0):
     return {"memberName": [member], "startChunk": start, "isAdLib": isAdLib, "adLibDuration": adLibDuration}
 
 
+class AdLibCardInsideAnotherLineTests(unittest.TestCase):
+    """Looks Can Kill (IVE): Gaeul's two-row line has Yujin's ad-lib card "So lethal" starting on the row where Gaeul
+    carries on. The ad-lib card used to be Gaeul's "next card" and cut her span after the first row."""
+
+    def _labels(self):
+        return [
+            ["Gaeul", 4548, 4610, False, False],
+            ["Yujin", 4617, 4659, False, True],      # the ad-lib row
+            ["Gaeul", 4617, 4702, False, False],     # her line carries on under it
+            ["Rei", 4706, 4721, False, False],
+        ]
+
+    def _lyrics(self, adLibIsAdLib=True):
+        cards = [
+            _lyric("gaeul", "Gaeul", 4548, 4610),
+            _lyric("adlib", "Yujin", 4617, 4659),
+            _lyric("rei", "Rei", 4706, 4721),
+        ]
+        for card in cards:      # real cards always name their singer; "carries on" is decided from it
+            card["memberName"] = [card["linkedLabel"]["member"]]
+        cards[1]["isAdLib"] = adLibIsAdLib
+        return cards
+
+    def test_line_runs_through_another_singers_adlib_card(self):
+        spans = resolveLyricSpans(self._labels(), self._lyrics())
+        self.assertEqual(spans["gaeul"], (4548, 4702))
+
+    def test_the_adlib_card_keeps_its_own_span(self):
+        spans = resolveLyricSpans(self._labels(), self._lyrics())
+        self.assertEqual(spans["adlib"][0], 4617)
+        self.assertLessEqual(spans["adlib"][1], 4659)
+
+    def test_a_normal_card_there_still_cuts_the_line(self):
+        # Same rows, but the card at 4617 is a real line (not an ad-lib): that is still the boundary.
+        spans = resolveLyricSpans(self._labels(), self._lyrics(adLibIsAdLib=False))
+        self.assertEqual(spans["gaeul"], (4548, 4610))
+
+
 class InferLyricSpansTests(unittest.TestCase):
     def test_lyric_maps_to_row_starting_eleven_chunks_later(self):
         labels = [["Suga", 111, 200, False, False]]
@@ -253,7 +318,7 @@ class InferLyricSpansTests(unittest.TestCase):
         # chain of close rows); only the merged extension is capped, never the anchor row itself.
         labels = [["A", 111, 130, False, False]] + [["A", 131 + 20 * i, 146 + 20 * i, False, False] for i in range(60)]
         start, end = inferLyricSpans(labels, [_plain("A", 100)])[0]
-        self.assertEqual(end - start, MAX_UNBOUNDED_CLIP_CHUNKS)
+        self.assertEqual(end, labels[-1][2])         # every row follows the previous within the gap limit: all one card
 
     def test_unbounded_anchor_row_longer_than_cap_is_not_cut(self):
         labels = [["A", 111, 5000, False, False]]
@@ -419,16 +484,20 @@ class AdLibInterruptionTests(unittest.TestCase):
         ["Mina", 748, 840, False, False],
     ]
 
-    def _lyrics(self, adLib):
+    def _lyrics(self, adLib, lastLyric=True):
+        # lastLyric: Sana's card is the song's last, so no next card bounds it and the 25 chunk gap limit applies
+        # (with a next card a long gap is just a line break - see LineBreakGapTests).
         lyrics = [
             {"startChunk": 518, "memberName": ["Sana"], "isAdLib": False},
             {"startChunk": 655, "memberName": ["Mina"], "isAdLib": True, "adLibDuration": 50 if adLib else 0},
-            {"startChunk": 737, "memberName": ["Mina"], "isAdLib": False},
         ]
+        if not lastLyric:
+            lyrics.append({"startChunk": 737, "memberName": ["Mina"], "isAdLib": False})
         return lyrics
 
     def test_line_continues_past_an_adlib_that_covers_the_gap(self):
         self.assertEqual(inferLyricSpans(self.LABELS, self._lyrics(True))[0], (529, 754))
+        self.assertEqual(inferLyricSpans(self.LABELS, self._lyrics(True, lastLyric=False))[0], (529, 754))
 
     def test_same_gap_without_an_adlib_is_still_a_break(self):
         self.assertEqual(inferLyricSpans(self.LABELS, self._lyrics(False))[0], (529, 671))
@@ -437,6 +506,37 @@ class AdLibInterruptionTests(unittest.TestCase):
         lyrics = self._lyrics(True)
         lyrics[1]["adLibDuration"] = 30          # 655-685 stops short of the next Sana row at 698
         self.assertEqual(inferLyricSpans(self.LABELS, lyrics)[0], (529, 671))
+
+
+class LineBreakGapTests(unittest.TestCase):
+    # TWICE "Do Not Touch": Sana's 3-line card is five rows with 34-35 chunk gaps between the first rows, Mina's card four rows
+    # with a 41 chunk gap. Those gaps are line breaks inside ONE card, which ends where the next card starts.
+    LABELS = [
+        ["Sana", 343, 387, False, False], ["Sana", 422, 467, False, False], ["Sana", 501, 570, False, False],
+        ["Sana", 578, 609, False, False], ["Sana", 617, 643, False, False], ["Mina", 661, 700, False, False],
+        ["Mina", 741, 889, False, False], ["Mina", 898, 932, False, False], ["Mina", 937, 977, False, False],
+        ["Sana", 977, 994, False, False], ["Momo", 988, 1123, False, False],
+    ]
+    LYRICS = [
+        {"startChunk": 332, "memberName": ["Sana"], "isAdLib": False},
+        {"startChunk": 650, "memberName": ["Mina"], "isAdLib": False},
+        {"startChunk": 977, "memberName": ["Momo"], "isAdLib": False},
+    ]
+
+    def test_long_gaps_inside_a_card_do_not_cut_it(self):
+        spans = inferLyricSpans(self.LABELS, self.LYRICS)
+        self.assertEqual(spans[0], (343, 643))
+        self.assertEqual(spans[1], (661, 977))
+
+    def test_a_row_after_the_next_card_starts_is_still_not_merged(self):
+        labels = self.LABELS + [["Sana", 1100, 1150, False, False]]
+        lyrics = self.LYRICS + [{"startChunk": 1300, "memberName": ["Mina"], "isAdLib": False}]
+        self.assertEqual(inferLyricSpans(labels, lyrics)[0], (343, 643))      # 1100 belongs to a later card of hers
+
+    def test_the_last_lyric_keeps_the_gap_limit(self):
+        labels = [["Sana", 100, 150, False, False], ["Sana", 400, 450, False, False]]
+        lyrics = [{"startChunk": 89, "memberName": ["Sana"], "isAdLib": False}]
+        self.assertEqual(inferLyricSpans(labels, lyrics)[0], (100, 150))
 
 
 if __name__ == "__main__":

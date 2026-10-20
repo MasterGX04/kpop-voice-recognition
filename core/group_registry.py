@@ -294,9 +294,18 @@ class GroupRegistry:
         mediaDir = manifest.get("mediaDir")
 
         if isinstance(mediaDir, str) and mediaDir.strip():
-            return mediaDir.strip()
+            return self._absoluteMediaDir(mediaDir.strip())
 
-        return os.path.join(".", "training_data", groupName)
+        return self._absoluteMediaDir(os.path.join("training_data", groupName))
+
+    @staticmethod
+    def _absoluteMediaDir(path: str) -> str:
+        """A relative media folder (the default ./training_data/{group}, or one saved relative) means "relative to the
+        app", not to whatever directory the process happens to run from. Left relative, the flashcard window found a
+        song's audio only when launched from the project root and reported "No audio file found" otherwise."""
+        if os.path.isabs(path):
+            return path
+        return str(getAppRoot() / path)
     
     def setGroupMediaDir(self, groupName: str, mediaDir: str) -> None:
         """

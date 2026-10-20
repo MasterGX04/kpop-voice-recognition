@@ -9,13 +9,14 @@ Dev: `python -m gui.vocab_review_web_main`. Frozen: the packaged exe re-invoked 
 gui.vocab_review_launcher).
 """
 
+import json
 import os
 import sys
 
 import webview
 
 from gui.vocab_review_api import VocabReviewApi
-from gui.vocab_review_launcher import CHILD_WINDOW_TITLE
+from gui.vocab_review_launcher import CHILD_WINDOW_TITLE, TAP_WINDOW_TITLE
 
 
 def _resourcePath(*parts):
@@ -27,13 +28,23 @@ def _resourcePath(*parts):
 
 def runStandalone(argv=None):
     indexPath = _resourcePath("gui", "web", "vocab_review", "index.html")
-    api = VocabReviewApi()
+    startup = None
+    argv = list(argv or [])
+    if "--tap" in argv:      # one-lyric tap-along window: the request is a JSON file written by the Tk app
+        requestPath = argv[argv.index("--tap") + 1]
+        with open(requestPath, "r", encoding="utf-8") as f:
+            startup = json.load(f)
+        try:
+            os.remove(requestPath)
+        except OSError:
+            pass
+    api = VocabReviewApi(startup)
     window = webview.create_window(
-        CHILD_WINDOW_TITLE,
+        TAP_WINDOW_TITLE if startup else CHILD_WINDOW_TITLE,
         indexPath,
         js_api=api,
-        width=760,
-        height=680,
+        width=900 if startup else 760,
+        height=780 if startup else 680,
         min_size=(560, 420),
         # pywebview defaults to text_select=False, which injects "user-select: none" over the whole page and
         # makes the card unselectable/uncopyable. Buttons stay non-selectable via style.css.

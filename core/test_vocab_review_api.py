@@ -11,8 +11,9 @@ import shutil
 import tempfile
 import time
 import unittest
+from unittest import mock
 
-from core import vocab_store_ja, vocab_store_ko, vocab_link
+from core import vocab_store_ja, vocab_store_ko, vocab_link, gemini_client
 from core.util_functions import chunkToMs
 from gui.vocab_review_api import VocabReviewApi
 
@@ -44,6 +45,11 @@ class VocabReviewApiTests(unittest.TestCase):
     def tearDown(self):
         os.chdir(self._origCwd)
         shutil.rmtree(self._tmpDir, ignore_errors=True)
+
+    def test_startup_request_is_none_for_the_normal_window_and_echoed_for_tap_only(self):
+        self.assertIsNone(self.api.getStartupRequest()["data"])
+        request = {"language": "English", "occurrence": {"group": "G", "song": "S", "lyricId": "L1"}}
+        self.assertEqual(VocabReviewApi(request).getStartupRequest()["data"], request)
 
     def test_list_queue_returns_due_japanese_cards(self):
         vocab_store_ja.upsertVocab(_jaEntry("時間"))
@@ -92,6 +98,13 @@ class VocabReviewApiTests(unittest.TestCase):
         ids = self._seedSongs()
         occ = self.api.getCardDetail(ids["四"], "Japanese", {"group": "BTS", "song": "Stay Gold"})["data"]["occurrence"]
         self.assertEqual(occ["song"], "Doughnut")
+
+    def test_kanji_info_returns_level_and_paired_readings_for_japanese_only(self):
+        res = self.api.getKanjiInfo("Japanese", "強い", "つよい")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["data"]["kanji"][0]["on"], ["キョウ", "ゴウ"])
+        self.assertEqual(res["data"]["kanji"][0]["level"], "N4")
+        self.assertEqual(self.api.getKanjiInfo("Korean", "불")["data"], {"jlptLevel": None, "kanji": []})
 
     def test_list_queue_missing_meaning_only_filters_korean_cards(self):
         vocab_store_ko.upsertVocab(_koEntry("불", meaning={"status": "not_found", "pos": "", "gloss": []}))
@@ -278,6 +291,90 @@ class VocabReviewApiTests(unittest.TestCase):
         self.assertEqual(res["data"]["group"], "BTS")
         self.assertEqual(res["data"]["song"], "Let Go")
 
+    def test_get_cloze_card_detail_choice_mode_adds_choices(self):
+        jaId, _ = vocab_store_ja.upsertVocab(_jaEntry("手紙"))
+        vocab_store_ja.addOccurrence(jaId, "BTS", "Let Go", ["Jungkook"], "君の手紙が届いた", "line1", 10, 20)
+        res = self.api.getClozeCardDetail(jaId, "Japanese", "手紙", None, True)
+        self.assertTrue(res["ok"])
+        card = res["data"]
+        self.assertGreaterEqual(len(card["choices"]), 3)
+        self.assertEqual(card["choices"][card["answerIndex"]]["text"], "手紙")
+        self.assertEqual(card["song"], "Let Go")
+
+    def test_get_cloze_card_detail_choice_mode_falls_back_to_typed_card(self):
+        # 来る is irregular, so no choice card can be proven grammatical - the typed card comes back instead
+        jaId, _ = vocab_store_ja.upsertVocab(_jaEntry("来る"))
+        vocab_store_ja.addOccurrence(jaId, "BTS", "Let Go", ["Jungkook"], "君が来た", "line1", 10, 20)
+        res = self.api.getClozeCardDetail(jaId, "Japanese", "来る", None, True)
+        self.assertTrue(res["ok"])
+        self.assertIsNotNone(res["data"])
+        self.assertNotIn("choices", res["data"])
+
+    def test_get_reading_choices_returns_options_with_one_correct(self):
+        res = self.api.getReadingChoices("Japanese", "生活", "せいかつ")
+        self.assertTrue(res["ok"])
+        quiz = res["data"]
+        self.assertGreaterEqual(len(quiz["choices"]), 3)
+        self.assertEqual(quiz["choices"][quiz["answerIndex"]]["text"], "せいかつ")
+
+    def test_get_reading_choices_is_ok_none_when_no_good_question_exists(self):
+        self.assertIsNone(self.api.getReadingChoices("Japanese", "ふわふわ", "ふわふわ")["data"])   # no kanji
+        self.assertIsNone(self.api.getReadingChoices("Korean", "사랑", "사랑")["data"])           # Japanese only
+
+    def test_get_grammar_question_uses_the_learners_own_verbs(self):
+        vocab_store_ja.upsertVocab(_jaEntry("食べる"))
+        vocab_store_ja.upsertVocab(_jaEntry("時間"))                 # a noun: never conjugated
+        for _ in range(8):
+            res = self.api.getGrammarQuestion()
+            self.assertTrue(res["ok"])
+            q = res["data"]
+            self.assertEqual(q["lemma"], "食べる")
+            self.assertEqual(q["type"], "build")                      # typed: no options in the payload
+            self.assertNotIn("choices", q)
+            self.assertEqual("".join(b["text"] for b in q["breakdown"]), q["surface"])
+            self.assertTrue(q["points"])
+
+    def test_grade_grammar_answer_scores_and_tallies_each_point(self):
+        res = self.api.gradeGrammarAnswer("食べる", ["negative"], "past", "たべなかっだ")     # だ for た: a sound slip
+        self.assertTrue(res["ok"])
+        self.assertEqual((res["data"]["verdict"], res["data"]["score"]), ("typo", 95))
+        res = self.api.gradeGrammarAnswer("食べる", ["negative"], "past", "たべない")         # past lost
+        self.assertEqual(res["data"]["wrongPoints"], ["past"])
+        rows = {r["point"]: r for r in self.api.getGrammarStats()["data"]}
+        self.assertEqual((rows["negative"]["right"], rows["negative"]["wrong"]), (2, 0))
+        self.assertEqual((rows["past"]["right"], rows["past"]["wrong"]), (1, 1))
+        self.assertTrue(self.api.gradeGrammarAnswer("食べる", ["negative"], "past", "")["ok"])   # empty: not tallied
+        rows = {r["point"]: r for r in self.api.getGrammarStats()["data"]}
+        self.assertEqual(rows["past"]["total"], 2)
+
+    def test_get_grammar_question_is_ok_none_without_a_conjugable_word(self):
+        vocab_store_ja.upsertVocab(_jaEntry("時間"))
+        self.assertIsNone(self.api.getGrammarQuestion()["data"])
+
+    def test_grammar_answers_are_tallied_weakest_first(self):
+        self.assertTrue(self.api.recordGrammarAnswer(["causative", "past"], False)["ok"])
+        self.assertTrue(self.api.recordGrammarAnswer(["past"], True)["ok"])
+        rows = {r["point"]: r for r in self.api.getGrammarStats()["data"]}
+        self.assertEqual((rows["causative"]["right"], rows["causative"]["wrong"]), (0, 1))
+        self.assertEqual((rows["past"]["right"], rows["past"]["wrong"]), (1, 1))
+        self.assertEqual(self.api.getGrammarStats()["data"][0]["point"], "causative")   # weakest first
+
+    def test_get_quiz_question_returns_a_typed_question(self):
+        types = set()
+        for _ in range(30):
+            res = self.api.getQuizQuestion("Japanese", "手紙", "てがみ", ["letter"])
+            self.assertTrue(res["ok"])
+            q = res["data"]
+            self.assertIn(q["type"], ("reading", "word", "falseFriend"))
+            self.assertEqual(sum(c["correct"] for c in q["choices"]), 1)
+            self.assertTrue(q["label"])
+            types.add(q["type"])
+        self.assertIn("falseFriend", types)          # 手紙 is on the false-friend list
+
+    def test_get_quiz_question_is_ok_none_when_nothing_can_be_asked(self):
+        self.assertIsNone(self.api.getQuizQuestion("Japanese", "ふわふわ", "ふわふわ", ["fluffy"])["data"])
+        self.assertIsNone(self.api.getQuizQuestion("Korean", "사랑", "사랑", ["love"])["data"])
+
     def test_get_cloze_card_detail_with_no_occurrence_returns_ok_none(self):
         # A real, expected "can't quiz this word right now" case - not an error.
         jaId, _ = vocab_store_ja.upsertVocab(_jaEntry("時間"))
@@ -289,6 +386,130 @@ class VocabReviewApiTests(unittest.TestCase):
         res = self.api.getClozeCardDetail(1, "Klingon", "時間")
         self.assertFalse(res["ok"])
         self.assertIn("Klingon", res["error"])
+
+    def test_get_grammar_breakdown_japanese_returns_entries_and_chunks(self):
+        res = self.api.getGrammarBreakdown("食べたくない", "Japanese")
+        self.assertTrue(res["ok"])
+        data = res["data"]
+        self.assertEqual("".join(e["surface"] for e in data["entries"]), "食べたくない")
+        self.assertEqual("".join(c["surface"] for c in data["chunks"]), "食べたくない")
+        self.assertEqual(data["chunks"][0]["head"]["role"], "content")
+
+    def test_get_grammar_breakdown_korean_groups_entries_into_space_separated_words(self):
+        res = self.api.getGrammarBreakdown("다 전해져 어떤 아픔", "Korean")
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["data"]["entries"])
+        self.assertEqual([c["surface"] for c in res["data"]["chunks"]], ["다", "전해져", "어떤", "아픔"])
+
+    def test_get_grammar_breakdown_english_is_empty_not_an_error(self):
+        res = self.api.getGrammarBreakdown("hello there", "English")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["data"]["entries"], [])
+
+    def test_get_grammar_breakdown_errors_gracefully_on_bad_input(self):
+        res = self.api.getGrammarBreakdown(None, "Japanese")
+        self.assertFalse(res["ok"])
+
+    def test_explain_grammar_passes_the_local_split_to_gemini_and_returns_the_answer(self):
+        answer = {"translation": "x", "chunks": [], "phrases": [], "cached": False}
+        with mock.patch.object(gemini_client, "explainLine", return_value=answer) as explain:
+            res = self.api.explainGrammar("食べたくない", "Japanese")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["data"], answer)
+        text, language, chunks = explain.call_args.args
+        self.assertEqual((text, language), ("食べたくない", "Japanese"))
+        self.assertEqual("".join(c["surface"] for c in chunks), "食べたくない")
+
+    def test_explain_grammar_korean_wraps_flat_entries_as_chunks(self):
+        with mock.patch.object(gemini_client, "explainLine", return_value={"chunks": []}) as explain:
+            res = self.api.explainGrammar("다 전해져", "Korean")
+        self.assertTrue(res["ok"])
+        chunks = explain.call_args.args[2]
+        self.assertEqual([c["surface"] for c in chunks], ["다", "전해져"])   # one chunk per written word
+
+    def test_explain_grammar_gemini_error_is_a_readable_message(self):
+        with mock.patch.object(gemini_client, "explainLine", side_effect=gemini_client.GeminiError("No Gemini API key.")):
+            res = self.api.explainGrammar("食べたくない", "Japanese")
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["error"], "No Gemini API key.")
+
+    def test_explain_grammar_cache_only_never_calls_gemini(self):
+        with mock.patch.object(gemini_client, "explainLine") as explain, \
+                mock.patch.object(gemini_client, "cachedExplanation", return_value=None) as cached:
+            res = self.api.explainGrammar("食べたくない", "Japanese", True)
+        self.assertEqual(res, {"ok": True, "data": None})
+        cached.assert_called_once()
+        explain.assert_not_called()
+
+    def test_can_quiz_translation_for_mixed_lines_but_not_all_english_or_english_mode(self):
+        mixed = "Unpuzzle my lego\n元の形に戻れない Level"
+        self.assertEqual(self.api.canQuizTranslation(mixed, "Japanese"), {"ok": True, "data": True})
+        self.assertEqual(self.api.canQuizTranslation("Unpuzzle my lego", "Japanese"), {"ok": True, "data": False})
+        self.assertEqual(self.api.canQuizTranslation(mixed, "English"), {"ok": True, "data": False})
+
+    def test_grade_translation_saves_every_attempt_and_returns_the_lines_history(self):
+        def graded(score):
+            return {"score": score, "reference_translation": "r", "feedback": "f", "got_right": ["g"], "missed": ["m"]}
+        with mock.patch.object(gemini_client, "gradeTranslation", side_effect=[graded(5.5), graded(8.0)]):
+            first = self.api.gradeTranslation("食べたくない", "Japanese", "attempt one", "TWICE", "Doughnut", [], "L9")
+            second = self.api.gradeTranslation("食べたくない", "Japanese", "attempt two", "TWICE", "Doughnut", [], "L9")
+        self.assertTrue(first["data"]["saved"])
+        self.assertEqual(first["data"]["summary"]["attempts"], 1)
+        self.assertEqual(second["data"]["summary"], {"attempts": 2, "first": 5.5, "last": 8.0, "best": 8.0})
+        self.assertEqual([a["answer"] for a in second["data"]["history"]], ["attempt one", "attempt two"])
+        # ...and it is readable again later, e.g. when the card is shown next time
+        again = self.api.getTranslationHistory("食べたくない", "Japanese", "TWICE", "Doughnut")["data"]
+        self.assertEqual(again["summary"]["best"], 8.0)
+        progress = self.api.getTranslationProgress()["data"]
+        self.assertEqual((progress["linesTried"], progress["attempts"]), (1, 2))
+
+    def test_grade_translation_failed_gemini_call_saves_nothing(self):
+        with mock.patch.object(gemini_client, "gradeTranslation", side_effect=gemini_client.GeminiError("rate limit")):
+            self.api.gradeTranslation("食べる", "Japanese", "eat", "G", "S")
+        self.assertEqual(self.api.getTranslationProgress()["data"]["attempts"], 0)
+
+    def test_grade_translation_still_shows_the_grade_if_saving_fails(self):
+        graded = {"score": 8.0, "reference_translation": "r", "feedback": "f", "got_right": [], "missed": []}
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded), \
+                mock.patch("core.translation_log.recordAttempt", side_effect=RuntimeError("disk full")):
+            res = self.api.gradeTranslation("食べる", "Japanese", "eat", "G", "S")
+        self.assertTrue(res["ok"])
+        self.assertFalse(res["data"]["saved"])             # the learner is told, but the grade is not lost
+        self.assertEqual(res["data"]["score"], 8.0)
+
+    def test_grade_translation_passes_line_answer_and_local_split_to_gemini(self):
+        graded = {"score": 8.0, "reference_translation": "r", "feedback": "f", "got_right": [], "missed": []}
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded) as grade:
+            res = self.api.gradeTranslation("食べたくない", "Japanese", "I don't want to eat")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["data"]["score"], 8.0)
+        text, language, answer, chunks = grade.call_args.args
+        self.assertEqual((text, language, answer), ("食べたくない", "Japanese", "I don't want to eat"))
+        self.assertEqual("".join(c["surface"] for c in chunks), "食べたくない")
+
+    def test_grade_translation_hands_the_song_context_to_gemini(self):
+        graded = {"score": 8.0, "reference_translation": "r", "feedback": "f", "got_right": [], "missed": []}
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded) as grade:
+            self.api.gradeTranslation("食べたくない", "Japanese", "x", "TWICE", "Doughnut", ["Nayeon"])
+        self.assertEqual(grade.call_args.kwargs["context"],
+                         {"group": "TWICE", "song": "Doughnut", "singers": ["Nayeon"]})
+
+    def test_grade_translation_blank_answer_and_english_mode_are_readable_errors(self):
+        with mock.patch.object(gemini_client, "gradeTranslation") as grade:
+            blank = self.api.gradeTranslation("食べる", "Japanese", "  ")
+            english = self.api.gradeTranslation("hello", "English", "hi")
+        grade.assert_not_called()
+        self.assertFalse(blank["ok"])
+        self.assertIn("Type your translation", blank["error"])
+        self.assertFalse(english["ok"])
+
+    def test_grade_translation_gemini_error_is_a_readable_message(self):
+        with mock.patch.object(gemini_client, "gradeTranslation", side_effect=gemini_client.GeminiError("rate limit")):
+            res = self.api.gradeTranslation("食べる", "Japanese", "eat")
+        self.assertEqual(res, {"ok": False, "error": "rate limit"})
+
+    def test_explain_grammar_english_is_none_not_an_error(self):
+        self.assertEqual(self.api.explainGrammar("hello", "English"), {"ok": True, "data": None})
 
     def test_errors_are_caught_and_surfaced_not_raised(self):
         # An unknown language key would otherwise raise a bare KeyError across the JS bridge.
@@ -456,13 +677,17 @@ class VocabReviewApiTests(unittest.TestCase):
         self.assertEqual(saved["data"]["lag"], 3.75)              # TAP_LAG_MS 150 / 40 ms per chunk
         self.assertEqual(saved["data"]["timing"]["pieces"][-1]["startChunk"], 996.2)
 
-    def test_a_take_goes_stale_when_the_lyric_words_change_and_clearing_removes_it(self):
+    def test_an_edited_lyric_keeps_its_take_for_the_words_that_survive_and_a_rewritten_one_goes_stale(self):
         from unittest import mock
         timing = self._tapCard()
         self._save({0: 932, 1: 951, 3: 1010})
         with mock.patch("core.vocab_sync._readLyricEntries", return_value=[{"lyricId": "L1", "korean": "恋をしてから"}]):
+            edited = timing()["data"]
+        self.assertEqual((edited["tapStatus"], edited["tapRemapped"]), ("ok", True))   # split-kanji annotation removed
+        self.assertGreater(edited["tapDropped"], 0)
+        with mock.patch("core.vocab_sync._readLyricEntries", return_value=[{"lyricId": "L1", "korean": "全然違う"}]):
             stale = timing()["data"]
-        self.assertEqual(stale["tapStatus"], "stale")              # the split-kanji annotation was removed
+        self.assertEqual(stale["tapStatus"], "stale")
         self.assertNotEqual(stale["pieces"][-1]["startChunk"], 1000)
         self.assertEqual(self._save({})["data"]["timing"]["tapStatus"], "none")
 

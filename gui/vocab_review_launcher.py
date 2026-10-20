@@ -22,12 +22,15 @@ see .claude/FLASHCARD_WEB_UPGRADE_PLAN.md Milestone 0 for the reproduction.
 
 import ctypes
 import os
+import json
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
 CHILD_WINDOW_TITLE = "Vocab Review"
+TAP_WINDOW_TITLE = "Tap Along"
 _GWL_HWNDPARENT = -8
 _REPARENT_DELAY_SEC = 1.5
 
@@ -35,18 +38,18 @@ _user32 = ctypes.windll.user32
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _findChildHwnd(timeoutSec=5.0):
+def _findChildHwnd(timeoutSec=5.0, title=CHILD_WINDOW_TITLE):
     deadline = time.time() + timeoutSec
     while time.time() < deadline:
-        hwnd = _user32.FindWindowW(None, CHILD_WINDOW_TITLE)
+        hwnd = _user32.FindWindowW(None, title)
         if hwnd:
             return hwnd
         time.sleep(0.1)
     return None
 
 
-def _reparentInBackground(parentHwnd):
-    childHwnd = _findChildHwnd()
+def _reparentInBackground(parentHwnd, title=CHILD_WINDOW_TITLE):
+    childHwnd = _findChildHwnd(title=title)
     if not childHwnd:
         return
     time.sleep(_REPARENT_DELAY_SEC)
@@ -70,3 +73,28 @@ def openVocabReviewWindow(parent):
 
     parentHwnd = parent.winfo_id()
     threading.Thread(target=_reparentInBackground, args=(parentHwnd,), daemon=True).start()
+
+
+def openTapAlongWindow(parent, request, onClosed=None):
+    """Open the tap-along dialog for ONE lyric (any language) in its own window, owned by `parent` like the vocab
+    window. `request` = {"language", "occurrence": {group, song, startChunk, endChunk, lyricLine, singers, lyricId}}.
+    `onClosed()` runs on the Tk thread after the window closes, so the caller can reload the lyric's new timing.
+    Returns the Popen."""
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(request, f, ensure_ascii=False)
+        requestPath = f.name
+    if getattr(sys, "frozen", False):
+        args, cwd = [sys.executable, "--vocab-review", "--tap", requestPath], os.path.dirname(sys.executable)
+    else:
+        args, cwd = [sys.executable, "-m", "gui.vocab_review_web_main", "--tap", requestPath], _PROJECT_ROOT
+    process = subprocess.Popen(args, cwd=cwd)
+
+    threading.Thread(target=_reparentInBackground, args=(parent.winfo_id(), TAP_WINDOW_TITLE), daemon=True).start()
+    if onClosed:
+        def poll():
+            if process.poll() is None:
+                parent.after(500, poll)
+            else:
+                onClosed()
+        parent.after(500, poll)
+    return process

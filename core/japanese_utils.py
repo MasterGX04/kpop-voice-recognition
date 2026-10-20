@@ -3,6 +3,7 @@
 import re
 
 from core.lyric_text import stripAll
+from core.number_words import numberToWords
 
 _tagger = None
 _kakasi = None
@@ -62,18 +63,18 @@ def getTagger():
     return _getTagger()
 
 
-def tokenReading(word, prevWord=None) -> str:
+def tokenReading(word, prevWord=None, nextWord=None) -> str:
     """Public accessor for a fugashi token's katakana reading (pron, falling back to kana/surface).
     Pass the preceding token as `prevWord` when available, so the 心-suffix on'yomi/kun'yomi
     override (see _wordReading) can apply; existing callers that don't pass it are unaffected."""
-    return _tokenKatakanaReading(word, prevWord)
+    return _tokenKatakanaReading(word, prevWord, nextWord)
 
 
-def rawTokenReading(word, prevWord=None) -> str:
+def rawTokenReading(word, prevWord=None, nextWord=None) -> str:
     """Public accessor for a token's katakana reading with any real chouonpu ("ー") left as ー (tokenReading()
     expands it into a vowel kana). Same number of beats either way; karaoke_timing uses this so a held ー is shown
     and tapped as ー, not as the vowel it stands for."""
-    return _rawTokenReading(word, prevWord)
+    return _rawTokenReading(word, prevWord, nextWord)
 
 
 def _getKakasi():
@@ -97,6 +98,13 @@ _READING_OVERRIDES = {
     # its dictionary. Confirmed always its own standalone token (明日香 "Asuka" tokenizes as one
     # fused token with a completely different surface, so it's unaffected by this override).
     "明日": "アシタ",
+    # Standalone 他 is "other" (ほか), but UniDic reads it タ after その ("その他" came out "sono ta").
+    # Compounds (他人 tanin, 他国...) fuse into their own token, so this only hits the bare character.
+    "他": "ホカ",
+    # 君 is the pronoun キミ in lyrics. UniDic tags it as the name suffix -くん whenever it follows a noun (今君 came out
+    # "ima kun", 僕君 "boku kun"), and a real suffix -くん is far rarer than キミ in songs, so the bare token is always キミ.
+    # (Compounds such as 君臨 are their own tokens and are unaffected.)
+    "君": "キミ",
 }
 
 
@@ -126,7 +134,36 @@ def _isAllKatakana(text: str) -> bool:
     return bool(text) and all(0x30A0 <= ord(ch) <= 0x30FF for ch in text)
 
 
-def _wordReading(word, prevWord=None):
+# Single-character counters / measure words that make a preceding 何 read なん (何人 何回 何歳 何時 何度 ...).
+_NAN_COUNTERS = frozenset("人回歳時度日月年個本枚分秒番階倍冊台匹杯才週円点号件割通軒羽頭足着組曲")
+# Sounds after which 何 becomes なん. に is left out on purpose: the particle に is なに (何に使う), while counters that
+# start with it (何人, 何日) are caught by _NAN_COUNTERS.
+_NAN_FOLLOWERS = frozenset("たちつてとだぢづでどなぬねの")
+
+
+def _nanOrNani(nextWord) -> str:
+    """ナン or ナニ for the bare token 何, from what follows it. なに when it ends a phrase (nothing after it, or a space /
+    line break), なん before a counter or a た/だ/な-row sound, なに otherwise."""
+    if nextWord is None or getattr(nextWord, "white_space", ""):
+        return "ナニ"
+    following = nextWord.surface
+    if not following:
+        return "ナニ"
+    if following in _NAN_COUNTERS or following[0] in _NAN_FOLLOWERS:
+        return "ナン"
+    return "ナニ"
+
+
+def _wordReading(word, prevWord=None, nextWord=None):
+    # 何 is なん before a counter or a t/d/n sound (何人, 何度, 何だ, 何で, 何て, 何の) and なに everywhere else (何を, 何が,
+    # 何も, 何か, 何から, 何に, 何より, 何してる, and 何 on its own). UniDic reads it ナン in nearly every context.
+    if word.surface == "何":
+        return _nanOrNani(nextWord)
+
+    # 下 right after の is した ("under": 太陽の下で), not UniDic's もと ("under the guidance of").
+    if word.surface == "下" and prevWord is not None and prevWord.surface == "の":
+        return "シタ"
+
     # 心 as a bound suffix (接尾辞, "-spirit/-mindset") is genuinely ambiguous between on'yomi
     # シン (a real Sino-Japanese compound, e.g. 好奇心 kōkishin) and kun'yomi ゴコロ (rendaku'd
     # kokoro, e.g. 遊び心 asobigokoro) - UniDic's fixed dictionary already gets the common
@@ -146,15 +183,21 @@ def _wordReading(word, prevWord=None):
     ):
         return "ゴコロ"
 
+    # 君 is always キミ: see _READING_OVERRIDES (it used to apply only after whitespace or a line break).
     override = _READING_OVERRIDES.get(word.surface)
     if override:
         return override
     feature = word.feature
-    return getattr(feature, "pron", None) or getattr(feature, "kana", None)
+    reading = getattr(feature, "pron", None) or getattr(feature, "kana", None)
+    # 寂しい: UniDic's reading is the standard サビシイ, but songs sing サミシイ (the common variant; TWICE
+    # "Funny Valentine" 寂しくしないで = samishiku). Applies to the adjective's own token (寂しい/寂しく/寂し...).
+    if reading and word.surface.startswith("寂し") and getattr(feature, "lemma", None) == "寂しい" and reading.startswith("サビ"):
+        return "サミ" + reading[2:]
+    return reading
 
 
-def _tokenKatakanaReading(word, prevWord=None) -> str:
-    reading = _wordReading(word, prevWord)
+def _tokenKatakanaReading(word, prevWord=None, nextWord=None) -> str:
+    reading = _wordReading(word, prevWord, nextWord)
     if not reading:
         return word.surface
     return _expandLongVowelMark(reading)
@@ -164,13 +207,13 @@ def _katakanaToHiragana(text: str) -> str:
     return text.translate(_KATAKANA_TO_HIRAGANA)
 
 
-def _rawTokenReading(word, prevWord=None) -> str:
+def _rawTokenReading(word, prevWord=None, nextWord=None) -> str:
     """
     A token's reading with any real chouonpu ("ー") left intact, unlike _tokenKatakanaReading()
     which always expands it into a specific kana letter for conventional kana-spelling display.
     Only used by the macron-romaji path in kanjiLineToReading() - see _collapseChouonpuToMacron().
     """
-    reading = _wordReading(word, prevWord)
+    reading = _wordReading(word, prevWord, nextWord)
     return reading if reading else word.surface
 
 
@@ -227,13 +270,17 @@ def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
     parts = []
     prevReading = ""
     prevWord = None
-    for word in tagger(stripped):
+    tokens = list(tagger(stripped))
+    for n, word in enumerate(tokens):
+        nextWord = tokens[n + 1] if n + 1 < len(tokens) else None
         posClass = getattr(word.feature, "pos1", "")
         # The hiragana path wants the conventional kana spelling (chouonpu expanded into a real
         # kana letter, e.g. とうきょう); the romaji path wants the real chouonpu left intact so
         # _collapseChouonpuToMacron() can tell a genuine long vowel apart from a token that just
         # looks similar (see that function's docstring) - kakasi handles a raw "ー" fine either way.
-        raw = _rawTokenReading(word, prevWord)
+        raw = _rawTokenReading(word, prevWord, nextWord)
+        if word.surface.isascii() and word.surface.isdigit():
+            raw = numberToWords(word.surface)       # digits are read as English words (3回 -> three kai)
         reading = raw if outputFormat == "romaji" else _expandLongVowelMark(raw)
         # A word boundary can fall right between a sokuon ("っ", gemination marker) and the
         # consonant it doubles (e.g. fugashi splits あって into あっ + て) - a space there breaks
@@ -241,7 +288,16 @@ def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
         # it as a literal standalone "tsu" (あって -> "atsu te" instead of "atte"). Confirmed via
         # testing: kakasi only geminates when the sokuon is immediately followed by the consonant
         # kana, with nothing in between. So never insert a space right after a trailing sokuon.
-        if parts and posClass not in _NO_LEADING_SPACE_POS and not prevReading.endswith("ッ"):
+        # An apostrophe inside an English word (don't, it's) is tokenized as its own symbol between two
+        # letter tokens - keep the word whole instead of "don' t".
+        isContraction = (
+            word.surface == "'" and prevReading[-1:].isascii() and prevReading[-1:].isalpha()
+        ) or (
+            prevWord is not None and prevWord.surface == "'" and len(parts) >= 2
+            and parts[-2:-1] and parts[-2][-1:].isascii() and parts[-2][-1:].isalpha()
+            and reading[:1].isascii() and reading[:1].isalpha()
+        )
+        if parts and not isContraction and posClass not in _NO_LEADING_SPACE_POS and not prevReading.endswith("ッ"):
             parts.append(" ")
         parts.append(reading)
         prevReading = reading

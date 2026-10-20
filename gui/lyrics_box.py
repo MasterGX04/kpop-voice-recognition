@@ -1,7 +1,10 @@
 from PIL import Image, ImageTk
 import tkinter as tk
+import bisect
+import tkinter.font as tkfont
 
-from core.lyric_text import stripForDisplay
+from core.line_timing import karaokeUnits
+from core.lyric_text import stripForDisplay, stripAll
 
 LYRIC_ENTRANCE_ANIMATION_CHUNKS = 9   # entrance/push-down animation length, in 40ms chunks
 LYRIC_LEAD_BUFFER_CHUNKS = 2
@@ -11,7 +14,7 @@ class LyricBox:
     def __init__(self, canvas, parent, memberNames, circleImages,
                  koreanLyric, romanization, englishTrans,
                  startChunk, language, lyricId, isAdLib=False, adLibDuration=25,
-                 linkedLabel=None):
+                 linkedLabel=None, splitHyphens=False):
         self.canvas = canvas
         self.parent = parent
         self.memberNames = memberNames
@@ -21,6 +24,16 @@ class LyricBox:
         self.startChunk = startChunk
         self.lyricId = lyricId
         self.linkedLabel = linkedLabel
+        self.splitHyphens = splitHyphens   # le-le-lethal times as separate words (core.line_timing.timingTextOf)
+        self.karaokeSpan = None    # (start, end) chunks, set by attachKaraokeTiming (TK2)
+        self.karaokeTiming = None  # core.line_timing result, None when the lyric has no karaoke
+        self.karaokeTokens = []    # one canvas item per word/gap of the sung line (TK3), see _createKaraokeText
+        self._karaokeSegments = None
+        self._karaokeStarts = []   # start chunk of each karaoke unit, set by _karaokeLayout
+        self._plainBase = 0
+        self._measureFonts = {}
+        self._litCount = None      # words currently painted lit (None = tokens not painted yet)
+        self._lastKaraokeChunk = None   # the chunk last painted, so a rebuild (resize) can repaint at once
         self.isAdLib = isAdLib  # New flag for ad-libs
         self.adLibDuration = adLibDuration
         
@@ -598,6 +611,10 @@ class LyricBox:
         self.textItemOffsets = []
         self.photoItemIds = []
         self._photoRefByItemId = {}
+        self.karaokeTokens = []
+        self._litCount = None   # fresh items: repaint on the next updateKaraokeForChunk
+        self._karaokeSegments = self._karaokeLayout()
+        self._plainBase = 0   # offset of the current line in the sung text with markers stripped
 
         # Start content inside the padded card
         contentX = x + padX
@@ -676,11 +693,12 @@ class LyricBox:
         if self.language in ("Korean", "Japanese"):
             for line in stripForDisplay(self.koreanLyric or "").split("\n"):
                 if line.strip():
-                    self._createColorCodedText(textX, curY, line, self.boldFont, self.memberColors)
+                    self._createColorCodedText(textX, curY, line, self.boldFont, self.memberColors, karaoke=True)
 
                     lastId = self.textItems[-1] if self.textItems else None
                     lineHeight = self._getItemHeight(lastId) if lastId else 0
                     curY += lineHeight + innerGapY
+                self._plainBase += len(stripAll(line)) + 1
 
             for line in (self.romanization or "").split("\n"):
                 if line.strip():
@@ -701,14 +719,19 @@ class LyricBox:
                     curY += lineHeight + innerGapY
 
         # --- English translation (always) ---
+        englishIsSung = self.language not in ("Korean", "Japanese")
+        if englishIsSung:
+            self._plainBase = 0
         for line in (self.englishTrans or "").split("\n"):
             if line.strip():
                 fontToUse = self.boldFont if self.language in ("Korean", "Japanese") else self.englishFont
-                self._createColorCodedText(textX, curY, line, fontToUse, self.memberColors)
+                self._createColorCodedText(textX, curY, line, fontToUse, self.memberColors, karaoke=englishIsSung)
 
                 lastId = self.textItems[-1] if self.textItems else None
                 lineHeight = self._getItemHeight(lastId) if lastId else 0
                 curY += lineHeight + innerGapY
+            if englishIsSung:
+                self._plainBase += len(stripAll(line)) + 1
 
         # ---- Background card (rounded white rect behind everything) ----
         bbox = self._bboxOfItems(self.textOnlyItems)
@@ -755,11 +778,135 @@ class LyricBox:
         # Total height should include the background card
         self.totalHeight = (bgY2 - bgY1)
           
-    def _createColorCodedText(self, x, y, text, font, colors, anchor="nw"):
+    def _karaokeOn(self):
+        """The app-wide karaoke switch (Lyrics menu / K key). Off draws every lyric as one plain text, with no per-word
+        canvas items and no per-frame recolouring - the point of the switch is a lighter app over a music video."""
+        return getattr(self.parent, "karaokeEnabled", True)
+
+    def setKaraokeEnabled(self, enabled):
+        """Redraw this card for the new switch state (per-word items on, plain text off). Cards with no karaoke timing
+        and ad-libs look the same either way, so they are left alone."""
+        if self.karaokeTiming is not None and not self.isAdLib:
+            self.rebuildForResize()
+
+    def setKaraokeTiming(self, span, timing):
+        """Attach a span + word timing and redraw the card with per-word items. The box is built before the timing
+        exists (song load), so without this redraw it would show no karaoke until the window was next resized."""
+        self.karaokeSpan = span
+        changed = timing is not self.karaokeTiming
+        self.karaokeTiming = timing
+        if timing is not None and changed and not self.isAdLib:
+            self.rebuildForResize()
+
+    def _karaokeLayout(self):
+        """[(plainStart, plainEnd, unitIndex or None)] over the sung text with every marker stripped (see
+        core.line_timing.karaokeUnits: a kana-only word is one unit per syllable, any other word one unit, gaps None).
+        Also sets self._karaokeStarts, the start chunk of each unit. None when the lyric has no timing or its pieces do
+        not reassemble to the text (then it draws as before)."""
+        timing = self.karaokeTiming
+        if not timing or self.isAdLib or not self._karaokeOn():
+            return None
+        sung = self.koreanLyric if self.language in ("Korean", "Japanese") else self.englishTrans
+        plain = stripAll(sung or "")
+        segments, starts = karaokeUnits(timing)
+        if "".join(plain[a:b] for a, b, _ in segments) != plain:
+            return None
+        self._karaokeStarts = starts
+        return segments
+
+    def _measureFont(self, font):
+        if font not in self._measureFonts:
+            self._measureFonts[font] = tkfont.Font(root=self.canvas, font=font)
+        return self._measureFonts[font]
+
+    def _karaokeColor(self, colorIndex, lit):
+        """Member colour when lit; the same colour blended toward white when not."""
+        color = self.memberColors[min(colorIndex, len(self.memberColors) - 1)]
+        if lit:
+            return color
+        r, g, b = (v // 257 for v in self.canvas.winfo_rgb(color))
+        mix = lambda v: int(v + (255 - v) * 0.65)
+        return f"#{mix(r):02x}{mix(g):02x}{mix(b):02x}"
+
+    def _createKaraokeText(self, x, y, text, font, colors, anchor):
+        """One canvas item per word and per gap of this line (colour still changes at each '|'), so TK4 can recolour
+        a word with itemconfig. Each item sits at font.measure(text before it), not at the sum of item widths, so
+        kerning cannot drift. Returns False (nothing drawn) when this line cannot be mapped onto the timing."""
+        segments = self._karaokeSegments
+        if not segments:
+            return False
+        plain, bars = [], []
+        for ch in stripForDisplay(text):
+            if ch == "|":
+                bars.append(len(plain))
+            else:
+                plain.append(ch)
+        plain = "".join(plain)
+        base = self._plainBase
+        if not segments or segments[-1][1] < base + len(plain):
+            return False
+
+        cuts = {0, len(plain)} | {b for b in bars if 0 < b < len(plain)}
+        for a, b, _ in segments:
+            for c in (a - base, b - base):
+                if 0 < c < len(plain):
+                    cuts.add(c)
+        cuts = sorted(cuts)
+        measure = self._measureFont(font)
+        for a, b in zip(cuts, cuts[1:]):
+            unitIndex = next((w for sa, sb, w in segments if sa <= base + a < sb), None)
+            colorIndex = sum(1 for bar in bars if bar <= a)
+            itemX = x + measure.measure(plain[:a])
+            textId = self.canvas.create_text(
+                itemX, y, text=plain[a:b], font=font,
+                fill=self._karaokeColor(colorIndex, True), anchor=anchor, state="normal")
+            self.canvas.addtag_withtag("lyrics", textId)
+            self.textItems.append(textId)
+            self.textOnlyItems.append(textId)
+            self._storeOffset(textId, itemX, y)
+            self.karaokeTokens.append({"id": textId, "unit": unitIndex, "color": colorIndex})
+        return True
+
+    def updateKaraokeForChunk(self, chunk):
+        """Light every unit (a word, or a syllable of a kana word) whose start is <= `chunk` and dim the rest. A pure function of the chunk (a seek or an
+        exported frame needs no history); while the chunk only moves forward just the newly started words are
+        recoloured, usually none per frame. No-op for a card without karaoke tokens."""
+        self._lastKaraokeChunk = chunk
+        if not self.karaokeTokens or not self.karaokeTiming:
+            return
+        order = getattr(self, "_karaokeOrder", None)
+        if order is None or order[0] is not self._karaokeStarts:
+            starts = sorted((start, unit) for unit, start in enumerate(self._karaokeStarts))
+            order = self._karaokeOrder = (self._karaokeStarts, [s for s, _ in starts], [u for _, u in starts])
+            self._litCount = None
+        _, startChunks, wordsByStart = order
+        count = bisect.bisect_right(startChunks, chunk)
+        previous = self._litCount
+        if count == previous:
+            return
+        self._litCount = count
+        if previous is None or count < previous:
+            self.paintKaraoke(set(wordsByStart[:count]))
+            return
+        newlyLit = set(wordsByStart[previous:count])
+        for token in self.karaokeTokens:
+            if token["unit"] in newlyLit:
+                self.canvas.itemconfig(token["id"], fill=self._karaokeColor(token["color"], True))
+
+    def paintKaraoke(self, litUnits=None):
+        """Colour every word token lit or dim: `litUnits` = set of word indexes that are lit (None = all lit, today's
+        look). Gaps and punctuation (word None) always stay lit."""
+        for token in self.karaokeTokens:
+            lit = litUnits is None or token["unit"] is None or token["unit"] in litUnits
+            self.canvas.itemconfig(token["id"], fill=self._karaokeColor(token["color"], lit))
+
+    def _createColorCodedText(self, x, y, text, font, colors, anchor="nw", karaoke=False):
         """
         Create multi-colored text where color changes at each '|'.
         All positions are stored as RELATIVE offsets from lyric box origin.
         """
+        if karaoke and self._createKaraokeText(x, y, text, font, colors, anchor):
+            return
         parts = stripForDisplay(text).split("|")  # Split text at '|' (the invisible pause marker never draws)
         textX = x
         colorIndex = 0  # Start with the first member's color
@@ -955,6 +1102,11 @@ class LyricBox:
         else:
             self.createLyricDisplay()  
         
+        # fresh items are all lit: repaint the karaoke state now rather than on the next frame (a resize while paused
+        # would otherwise show every word lit until playback moves)
+        if self.karaokeTokens and self._lastKaraokeChunk is not None:
+            self.updateKaraokeForChunk(self._lastKaraokeChunk)
+
         # restore visibility
         # print(f"WAS {self.memberNames} visibile? {wasVisible}")
         if wasVisible:

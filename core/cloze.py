@@ -16,6 +16,8 @@ case, not a bug.
 
 import random
 
+from core import distractors, ja_inflect
+from core import grammar_breakdown
 from core.grammar_breakdown import breakdownLine as breakdownJapaneseLine
 from core.korean_grammar_breakdown import breakdownLine as breakdownKoreanLine
 
@@ -67,3 +69,90 @@ def buildClozeCard(language: str, lemma: str, lyricLine: str):
         "answerSurface": surface,
         "gloss": match.get("gloss"),
     }
+
+
+_TERMINAL_FORMS = ("終止形", "連体形")
+
+
+def _tokenForm(lyricLine: str, surface: str, lemma: str):
+    """UniDic's cForm for the token that is `surface` / `lemma` in this line ("連用形-撥音便"), or None."""
+    for word in grammar_breakdown.getTagger()(grammar_breakdown.normalizeVariantKanji(lyricLine)):
+        if word.surface == surface and grammar_breakdown._lemmaOf(word) == lemma:
+            cForm = getattr(word.feature, "cForm", None)
+            return cForm if cForm and cForm != "*" else None
+    return None
+
+
+def _firstGloss(glosses) -> str:
+    if isinstance(glosses, str):
+        return glosses
+    return "; ".join((glosses or [])[:2])
+
+
+def buildClozeChoiceCard(language: str, lemma: str, lyricLine: str, n: int = 3, rng=None):
+    """
+    Multiple-choice version of buildClozeCard() (.claude/QUIZ_SUITE_PLAN.md, M2): the same blanked line plus
+    `choices` (the answer and up to `n` wrong options, shuffled) and `answerIndex`. Japanese only.
+
+    The wrong options are inflected into the blank's own form, otherwise 食べ next to 飲む gives the answer away. That
+    is only done when it can be PROVEN right: the answer's own surface must be reproduced exactly from its lemma and
+    UniDic form by core.ja_inflect, so a spelling variant (いる for 居る), a potential form, or an irregular verb makes
+    this return None and the caller tries another occurrence or falls back to the typed cloze. Also None when fewer
+    than two believable wrong options exist (a 2-option question is guessable).
+    """
+    if language != "Japanese":
+        return None
+    card = buildClozeCard(language, lemma, lyricLine)
+    if card is None or BLANK_MARKER not in card["blankedLine"]:
+        return None
+
+    surface = card["answerSurface"]
+    entries = distractors._loadJmdict().get(lemma)
+    sense = entries[0]["senses"][0] if entries else None
+    conj = ja_inflect.convType(sense["pos"], lemma) if sense else None
+    cForm = _tokenForm(lyricLine, surface, lemma)
+
+    readings = [distractors._toHiragana(r) for r in entries[0]["readings"]] if entries else []
+
+    def inflectedTransform(spell):
+        """Options inflected into the blank's form, or None if the answer's own surface can't be reproduced that way.
+        `spell(w)` gives the dictionary spelling to inflect: the lemma itself, or its kana reading."""
+        soundChange = cForm.partition("-")[2] in ("促音便", "撥音便", "イ音便")
+        answerVoiced = ja_inflect.voicedTe(conj)
+
+        def transform(w):
+            text = ja_inflect.inflect(spell(w), w["conj"], cForm)
+            if text is None or (soundChange and ja_inflect.voicedTe(w["conj"]) != answerVoiced):
+                return None                                 # 飲んた beside 聞いた: た/だ would give it away
+            return text
+        return transform
+
+    transform = None
+    if surface == lemma and (cForm is None or cForm.startswith(_TERMINAL_FORMS) or conj is None):
+        transform = lambda w: w["lemma"]                    # dictionary form (or a word that doesn't inflect)
+    elif conj is not None and cForm and ja_inflect.inflect(lemma, conj, cForm) == surface:
+        transform = inflectedTransform(lambda w: w["lemma"])
+    elif distractors._isKanaOnly(surface):
+        # The line spells a kanji word in kana (一人 -> ひとり): show every option in kana too, or the lone kanji
+        # option would be the answer's mirror image.
+        if conj is None and surface in readings:
+            transform = lambda w: distractors._toHiragana(w["reading"])
+        elif conj is not None and cForm and any(ja_inflect.inflect(r, conj, cForm) == surface for r in readings):
+            transform = inflectedTransform(lambda w: distractors._toHiragana(w["reading"]))
+    if transform is None:
+        return None
+
+    wrong = distractors.buildDistractors("word", language, lemma, n=n, rng=rng, transform=transform)
+    wrong = [d for d in wrong if d["text"] != surface]
+    if len(wrong) < 2:
+        return None
+
+    answer = {"text": surface, "reading": entries[0]["readings"][0] if entries else None,
+              "gloss": card.get("gloss") or _firstGloss(sense["gloss"] if sense else None),
+              "why": "correct", "correct": True}
+    choices = [answer] + [{"text": d["text"], "reading": d["reading"], "gloss": _firstGloss(d["gloss"]),
+                           "why": d["why"], "correct": False} for d in wrong]
+    (rng or random).shuffle(choices)
+    card["choices"] = choices
+    card["answerIndex"] = next(i for i, c in enumerate(choices) if c["correct"])
+    return card

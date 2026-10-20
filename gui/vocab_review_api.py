@@ -16,11 +16,15 @@ import traceback
 
 import pygame
 
-from core import vocab_store_ja, vocab_store_ko, vocab_link
-from core.cloze import buildClozeCard, orderOccurrencesForCloze
+from core import vocab_store_ja, vocab_store_ko, vocab_link, gemini_client, translation_log, jlpt_levels
+from core import distractors
+from core.reading_quiz import buildReadingChoices
+from core.word_quiz import buildQuestion
+from core import grammar_quiz, grammar_tally
+from core.cloze import buildClozeCard, buildClozeChoiceCard, orderOccurrencesForCloze
 from core.group_registry import GroupRegistry
 from core.karaoke_timing import timeLine, calibrateLag, rowCheck, nudgeAnchor
-from core import tap_store
+from core import tap_store, line_timing
 from core import lyric_file
 from core.lyric_text import findRawLyricText, stripAll, toEditorText, fromEditorText
 from core.song_stats import loadRawLabels
@@ -62,12 +66,34 @@ def _songOccurrences(store, vocabId, limit, song):
     return store.getOccurrences(vocabId, limit=limit)
 
 
+def _localChunks(text, language):
+    """The local tagger's split of a line as head+tail chunks - the ground truth handed to Gemini."""
+    if language == "Japanese":
+        from core import grammar_breakdown
+        return grammar_breakdown.groupIntoChunks(grammar_breakdown.breakdownLine(text))
+    from core import korean_grammar_breakdown
+    return korean_grammar_breakdown.groupIntoChunks(korean_grammar_breakdown.breakdownLine(text), text)
+
+
 class VocabReviewApi:
-    def __init__(self):
+    def __init__(self, startupRequest=None):
+        self._startupRequest = startupRequest   # set when the Tk app opened this window for one lyric (tap along)
         # This process has no Tk/Toplevel driving pygame like gui/audio_tester.py's
         # VoiceDetectionApp does - init the mixer lazily on first playback request instead.
         self._mixerReady = False
         self._stopTimer = None
+        # The multiple-choice cloze needs the distractor word pool (~3 s to build) and the tagger; build both off the
+        # UI thread now so the first question doesn't stall.
+        threading.Thread(target=self._warmQuizData, daemon=True).start()
+
+    @staticmethod
+    def _warmQuizData():
+        try:
+            distractors.warmUp()
+            from core import grammar_breakdown
+            grammar_breakdown.getTagger()
+        except Exception:
+            traceback.print_exc()
 
     def _ensureMixer(self):
         if not self._mixerReady:
@@ -122,7 +148,96 @@ class VocabReviewApi:
         except Exception as exc:
             return _err(exc)
 
-    def getClozeCardDetail(self, vocabId, language, lemma, song=None):
+    def getKanjiInfo(self, language, lemma, lemmaReading=None):
+        """JLPT level of the word plus, per kanji in it, its level and on/kun readings (.claude/
+        JLPT_LEVEL_STRIP_PLAN.md, M2). Japanese only - a Korean card gets no kanji rows. `lemma` /
+        `lemmaReading` are supplied by the caller (already held by the queue card), like
+        getClozeCardDetail(), so no DB read is needed."""
+        try:
+            if language != "Japanese":
+                return _ok({"jlptLevel": None, "kanji": []})
+            return _ok(jlpt_levels.describeWord(lemma, lemmaReading))
+        except Exception as exc:
+            return _err(exc)
+
+    def getReadingChoices(self, language, lemma, lemmaReading):
+        """Kanji -> reading multiple choice for a Reading card (.claude/QUIZ_SUITE_PLAN.md, M3): {"choices": [{text,
+        why, correct}], "answerIndex"}, or ok(None) when no good question exists for this word (no kanji, not
+        Japanese, too few believable wrong readings) so the page shows the plain card instead. `lemma` and
+        `lemmaReading` come from the queue card the page already holds, like getKanjiInfo()."""
+        try:
+            return _ok(buildReadingChoices(language, lemma, lemmaReading))
+        except Exception as exc:
+            return _err(exc)
+
+    def getQuizQuestion(self, language, lemma, lemmaReading, gloss):
+        """One multiple-choice question for a Reading card (.claude/QUIZ_SUITE_PLAN.md, M3 + M4): randomly "reading"
+        (pick the reading), "word" (kana + meaning -> pick the kanji word) or, for words on the false-friend list,
+        "falseFriend" (pick the real Japanese meaning). Returns {type, label, prompt, choices, answerIndex}, or ok(None)
+        when no good question exists so the page shows the plain card. `prompt` is the text to show in place of the
+        word (None = keep showing the word). Everything comes from the queue card the page already holds."""
+        try:
+            return _ok(buildQuestion(language, lemma, lemmaReading, gloss or []))
+        except Exception as exc:
+            return _err(exc)
+
+    def getGrammarQuestion(self, level=None):
+        """One Grammar ("Parse it") question about one of the learner's own verbs or i-adjectives (core/grammar_quiz.py,
+        core/verb_chain.py). Japanese only. {type, label, prompt, choices, answerIndex, points, surface, lemma, breakdown,
+        notes}, or ok(None) when no word can be quizzed. `level` 1-3 caps how many helper endings the form has."""
+        try:
+            lemmas = [c["lemma"] for c in vocab_store_ja.listAllVocab(limit=100000)]
+            return _ok(grammar_quiz.buildGrammarQuestion(lemmas, level=int(level) if level else None))
+        except Exception as exc:
+            return _err(exc)
+
+    def gradeGrammarAnswer(self, lemma, ops, terminal, typed):
+        """Grade the learner's TYPED form for a Grammar question (core/grammar_grade.py): {score 0-100, verdict, message,
+        surface, typed, slips, matched, rightPoints, wrongPoints}. The tally counts points the typed form kept as right and
+        the points it lost as wrong, so a form that is one ending off only dents that ending's accuracy."""
+        try:
+            result = grammar_quiz.gradeAnswer(lemma, ops, terminal, typed)
+            if result["verdict"] != "empty":
+                try:
+                    grammar_tally.record(result["rightPoints"], True)
+                    grammar_tally.record(result["wrongPoints"], False)
+                except Exception:
+                    traceback.print_exc()          # the grade still shows; only the tally missed it
+            return _ok(result)
+        except Exception as exc:
+            return _err(exc)
+
+    def explainGrammarForm(self, lemma, ops, terminal, cacheOnly=False):
+        """Gemini's plain-English explanation (Traditional Chinese only on the example sentence) of the quizzed form (core.gemini_client.explainConjugation),
+        built from the rule-made steps (味わう -> 味わわせる -> ...). `cacheOnly` returns a saved answer or None without a call."""
+        try:
+            steps = grammar_quiz.explanationSteps(lemma, ops, terminal)
+            if not steps:
+                return _ok(None)
+            if cacheOnly:
+                return _ok(gemini_client.cachedConjugation(lemma, steps[-1]["surface"]))
+            return _ok(gemini_client.explainConjugation(lemma, grammar_quiz.glossFor(lemma), steps))
+        except gemini_client.GeminiError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def recordGrammarAnswer(self, points, correct):
+        """Count one Grammar answer against every grammar point it exercised (core/grammar_tally.py)."""
+        try:
+            grammar_tally.record(list(points or []), bool(correct))
+            return _ok()
+        except Exception as exc:
+            return _err(exc)
+
+    def getGrammarStats(self):
+        """[{point, label, right, wrong, total, accuracy}] per grammar point, weakest first."""
+        try:
+            return _ok(grammar_tally.stats())
+        except Exception as exc:
+            return _err(exc)
+
+    def getClozeCardDetail(self, vocabId, language, lemma, song=None, choice=False):
         """
         Grammar cloze drill (Milestone 5): blank `lemma`'s own surface span out of one of its real
         lyric-line occurrences. `lemma` is supplied by the caller (already held by the loaded queue
@@ -137,17 +252,137 @@ class VocabReviewApi:
         edited lyric line) - falls through to the next candidate rather than giving up. Returns
         _ok(None) rather than an error when NO occurrence works - a real, expected "can't quiz this
         word right now" case, not a failure.
+
+        `choice=True` (multiple-choice mode, .claude/QUIZ_SUITE_PLAN.md M2) returns the first occurrence that can
+        produce a card with `choices` / `answerIndex`. When none can (kana-spelled variants, irregular verbs, too few
+        believable wrong options) it falls back to the plain typed card, which simply has no `choices` key, so the page
+        shows the typed cloze for that word instead of nothing.
         """
         try:
             store = _STORES[language]
             occurrences = _songOccurrences(store, vocabId, _CLOZE_OCCURRENCE_LIMIT, song)
+            typed = None
             for occurrence in orderOccurrencesForCloze(occurrences):
-                card = buildClozeCard(language, lemma, occurrence["lyricLine"])
-                if card:
-                    card["group"] = occurrence["group"]
-                    card["song"] = occurrence["song"]
-                    return _ok(card)
-            return _ok(None)
+                if choice:
+                    card = buildClozeChoiceCard(language, lemma, occurrence["lyricLine"])
+                    if card:
+                        card["group"] = occurrence["group"]
+                        card["song"] = occurrence["song"]
+                        return _ok(card)
+                if typed is None or not choice:
+                    card = buildClozeCard(language, lemma, occurrence["lyricLine"])
+                    if card:
+                        card["group"] = occurrence["group"]
+                        card["song"] = occurrence["song"]
+                        if not choice:
+                            return _ok(card)
+                        typed = card
+            return _ok(typed)
+        except Exception as exc:
+            return _err(exc)
+
+    def getGrammarBreakdown(self, text, language):
+        """
+        Local (offline) grammar breakdown of one lyric line for the card's Grammar panel - a thin
+        wrapper over core.grammar_breakdown / core.korean_grammar_breakdown, imported lazily so the
+        tagger/Kiwi model only loads the first time the panel is actually opened.
+
+        Returns {"language", "entries", "chunks"}: `entries` is the flat per-token list (both
+        languages); `chunks` is the head+tail grouping per phrase (core.grammar_breakdown for Japanese, one
+        chunk per space-separated word via core.korean_grammar_breakdown.groupIntoChunks for Korean).
+        English has no breakdown, so it comes back empty rather than as an error.
+        """
+        try:
+            if language == "Japanese":
+                from core import grammar_breakdown
+                entries = grammar_breakdown.breakdownLine(text)
+                return _ok({"language": language, "entries": entries,
+                            "chunks": grammar_breakdown.groupIntoChunks(entries)})
+            if language == "Korean":
+                from core import korean_grammar_breakdown
+                entries = korean_grammar_breakdown.breakdownLine(text)
+                return _ok({"language": language, "entries": entries,
+                            "chunks": korean_grammar_breakdown.groupIntoChunks(entries, text)})
+            return _ok({"language": language, "entries": [], "chunks": None})
+        except Exception as exc:
+            return _err(exc)
+
+    def explainGrammar(self, text, language, cacheOnly=False):
+        """
+        Gemini's explanation of one lyric line (core.gemini_client.explainLine), anchored to the same
+        local split getGrammarBreakdown() shows. `cacheOnly` returns a previously saved answer or None
+        without touching the network, so the panel can show earlier explanations for free. A GeminiError
+        (no key, rate limit, ...) is a normal, readable message - returned as an error without a traceback.
+        """
+        try:
+            if language not in ("Japanese", "Korean"):
+                return _ok(None)
+            if cacheOnly:
+                return _ok(gemini_client.cachedExplanation(text, language))
+            return _ok(gemini_client.explainLine(text, language, _localChunks(text, language)))
+        except gemini_client.GeminiError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def canQuizTranslation(self, text, language):
+        """Whether the translation quiz makes sense for this line: Japanese/Korean lines with at least one
+        kana/kanji/hangul character. A line that is already all English has nothing to translate."""
+        try:
+            return _ok(language in ("Japanese", "Korean") and not gemini_client.isEntirelyEnglish(text or ""))
+        except Exception as exc:
+            return _err(exc)
+
+    def gradeTranslation(self, text, language, answer, group=None, song=None, singers=None, lyricId=None):
+        """
+        Translation quiz: Gemini grades the learner's own English translation of one lyric line out of 10
+        (one decimal) with feedback, a reference translation, and what was right/missed. English already
+        inside the line (e.g. "Unpuzzle my lego") is passed to the grader as given, not something to
+        translate. `group`/`song`/`singers` give the grader the song's context so it can accept any
+        plausible pronoun and reading. Not cached - every attempt differs. Gemini problems come back as
+        readable messages.
+
+        Every graded attempt is saved to the translation_attempt table (core/translation_log.py) so progress
+        can be read back. The result carries `saved` (False if the write failed - the grade is still
+        shown, never lost to a database problem), plus the line's updated `history` and `summary`.
+        """
+        try:
+            if language not in ("Japanese", "Korean"):
+                return {"ok": False, "error": "The translation quiz is for Japanese and Korean lines."}
+            if not (answer or "").strip():
+                return {"ok": False, "error": "Type your translation first."}
+            context = {"group": group, "song": song, "singers": singers or []}
+            result = gemini_client.gradeTranslation(text, language, answer, _localChunks(text, language),
+                                                    context=context)
+            try:
+                translation_log.recordAttempt(language, group, song, lyricId, text, answer.strip(), result,
+                                              model=gemini_client.modelName())
+                result["saved"] = True
+            except Exception:
+                traceback.print_exc()
+                result["saved"] = False
+            history = translation_log.getLineHistory(language, group, song, text) if result["saved"] else []
+            result["history"] = history
+            result["summary"] = translation_log.summarize(history)
+            return _ok(result)
+        except gemini_client.GeminiError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def getTranslationHistory(self, text, language, group=None, song=None):
+        """Every earlier attempt at this exact line (oldest first) plus {attempts, first, last, best}."""
+        try:
+            history = translation_log.getLineHistory(language, group, song, text)
+            return _ok({"history": history, "summary": translation_log.summarize(history)})
+        except Exception as exc:
+            return _err(exc)
+
+    def getTranslationProgress(self, language=None):
+        """Overall translation-quiz progress: lines tried, attempts, first-vs-latest averages, and one row
+        per line ever attempted (most recent first)."""
+        try:
+            return _ok(translation_log.getProgress(language))
         except Exception as exc:
             return _err(exc)
 
@@ -249,6 +484,21 @@ class VocabReviewApi:
             if self._mixerReady:
                 pygame.mixer.music.stop()
             return _ok()
+        except Exception as exc:
+            return _err(exc)
+
+    def getStartupRequest(self):
+        """The one-lyric tap-along request this window was opened with ({"language", "occurrence": {group, song,
+        startChunk, endChunk, lyricLine, singers, lyricId}}), or None for the normal flashcard window."""
+        return _ok(self._startupRequest)
+
+    def closeWindow(self):
+        """Close this window (the tap-only window closes itself when its dialog does)."""
+        try:
+            import webview
+            for window in list(webview.windows):
+                window.destroy()
+            return _ok(None)
         except Exception as exc:
             return _err(exc)
 
@@ -362,6 +612,18 @@ class VocabReviewApi:
         except Exception as exc:
             return _err(exc)
 
+    def setCompressedWord(self, text, on):
+        """The tap dialog's squeeze button: list `text` (on) in data/compressed_words.txt, or drop every listed ending
+        it matches (off). See core.compressed_words. Returns the words removed when turning off."""
+        try:
+            from core import compressed_words
+            if on:
+                compressed_words.addWord(text)
+                return _ok([])
+            return _ok(compressed_words.removeMatching(text))
+        except Exception as exc:
+            return _err(exc)
+
     def getKanjiReading(self, text):
         """Hiragana reading of a (kanji) word, for the pause editor's "split kanji" button. None if it has no
         kana reading or is not Japanese script."""
@@ -372,57 +634,10 @@ class VocabReviewApi:
         except Exception as exc:
             return _err(exc)
 
-    def _timingText(self, group, song, lyricLine, lyricId):
-        """(text for timeLine, lyricId): the raw lyric (pause markers and split-kanji readings kept, "|" dropped)
-        recovered from the song's lyrics file by `lyricId`, else by matching the clean line; the clean line itself
-        when no match. The resolved id is what taps are stored under, so a card without one still finds its take."""
-        from core.vocab_sync import _readLyricEntries, _lyricsPath
-        from core.lyric_text import findRawLyricEntry
-
-        text = stripAll(lyricLine)
-        entry = findRawLyricEntry(_readLyricEntries(_lyricsPath(group, song)), lyricId, text)
-        if entry is None:
-            return text, lyricId
-        return (entry.get("korean") or "").replace("|", ""), entry.get("lyricId") or lyricId
-
-    @staticmethod
-    def _tapKey(lyricId, unit):
-        """Takes are kept per unit: word takes under the lyric id itself (as first saved), syllable takes beside it."""
-        return lyricId if unit == "word" else f"{lyricId}#{unit}"
-
-    def _timed(self, group, song, startChunk, endChunk, timingText, lyricId, rows, singers, language, unit):
-        """The card's timing with its saved take applied. `unit` None = automatic: a syllable take if one applies,
-        else a word take, else the plain estimate (word units). Adds tapStatus ("none" | "ok" | "stale"), tapLag,
-        tapUnit (which take is applied) and the resolved lyricId."""
-        def run(u, anchors=None):
-            return timeLine(timingText, language, startChunk, endChunk, rows, singers, anchors=anchors, unit=u)
-
-        stale = False
-        for u in ([unit] if unit else ["syllable", "word"]):
-            result = run(u)
-            take = tap_store.getTake(group, song, self._tapKey(lyricId, u), result["words"])
-            if take["status"] == "ok" and take["anchors"]:
-                result = run(u, take["anchors"])
-                result.update(tapStatus="ok", tapLag=take["lag"], tapUnit=u, lyricId=lyricId, anchors=take["anchors"],
-                              raw=take["raw"], tapRate=take["rate"])
-                return result
-            stale = stale or take["status"] == "stale"
-        shown = run(unit or "word")
-        shown.update(tapStatus="stale" if stale else "none", tapLag=None, tapUnit=None, lyricId=lyricId)
-        return shown
-
-    def _timingText(self, group, song, lyricLine, lyricId):
-        """(text for timeLine, lyricId): the raw lyric (pause markers and split-kanji readings kept, "|" dropped)
-        recovered from the song's lyrics file by `lyricId`, else by matching the clean line; the clean line itself
-        when no match. The resolved id is what taps are stored under, so a card without one still finds its take."""
-        from core.vocab_sync import _readLyricEntries, _lyricsPath
-        from core.lyric_text import findRawLyricEntry
-
-        text = stripAll(lyricLine)
-        entry = findRawLyricEntry(_readLyricEntries(_lyricsPath(group, song)), lyricId, text)
-        if entry is None:
-            return text, lyricId
-        return (entry.get("korean") or "").replace("|", ""), entry.get("lyricId") or lyricId
+    # Timing glue lives in core.line_timing so the Tk LyricBox shares it.
+    _timingText = staticmethod(line_timing.timingText)
+    _tapKey = staticmethod(line_timing.tapKey)
+    _timed = staticmethod(line_timing.timed)
 
     def getLineTiming(self, group, song, startChunk, endChunk, lyricLine, singers, language, lyricId=None, unit=None):
         """Word-by-word position estimates for one occurrence's lyric card, so the front end can

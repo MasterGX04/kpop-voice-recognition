@@ -127,6 +127,13 @@ CREATE TABLE IF NOT EXISTS cognate_link (
     UNIQUE(vocab_ja_id, vocab_ko_id)
 );
 
+CREATE TABLE IF NOT EXISTS grammar_tally (
+    point TEXT PRIMARY KEY,
+    n_right INTEGER NOT NULL DEFAULT 0,
+    n_wrong INTEGER NOT NULL DEFAULT 0,
+    last_ts INTEGER
+);
+
 CREATE TABLE IF NOT EXISTS review_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     language TEXT NOT NULL,
@@ -142,6 +149,28 @@ CREATE TABLE IF NOT EXISTS review_log (
     duration_ms INTEGER
 );
 
+-- One row per graded translation attempt (core/translation_log.py): the lyric line, what the learner
+-- wrote, and the grader's score/feedback. Kept as a log - never updated - so improvement over time
+-- (the first attempt vs. the latest) can always be read back. A line is identified by its song + text.
+CREATE TABLE IF NOT EXISTS translation_attempt (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    language TEXT NOT NULL,
+    group_name TEXT NOT NULL DEFAULT '',
+    song_title TEXT NOT NULL DEFAULT '',
+    lyric_id TEXT,
+    line_text TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    score REAL NOT NULL,
+    reference_translation TEXT,
+    feedback TEXT,
+    missed_json TEXT,
+    got_right_json TEXT,
+    model TEXT,
+    attempted_ts INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_translation_attempt_line ON translation_attempt(language, group_name, song_title, line_text);
+CREATE INDEX IF NOT EXISTS idx_translation_attempt_ts ON translation_attempt(attempted_ts);
 CREATE INDEX IF NOT EXISTS idx_review_log_reviewed ON review_log(reviewed_ts);
 CREATE INDEX IF NOT EXISTS idx_review_log_card ON review_log(language, vocab_id, track);
 CREATE INDEX IF NOT EXISTS idx_srs_ja_meaning_due ON srs_card_ja(meaning_due_ts);

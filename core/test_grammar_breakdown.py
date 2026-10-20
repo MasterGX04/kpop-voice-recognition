@@ -174,6 +174,65 @@ class BreakdownLineTests(unittest.TestCase):
         self.assertIsNotNone(megumi["gloss"])
 
 
+class ConjugationFormTests(unittest.TestCase):
+    def test_inflecting_tokens_carry_a_form_label_and_others_do_not(self):
+        entries = breakdownLine("食べたくなかった")
+        forms = {e["surface"]: e["form"] for e in entries}
+        self.assertIn("連用形", forms["食べ"])
+        self.assertIn("small っ", forms["なかっ"])
+        self.assertIn("終止形", forms["た"])
+        self.assertIsNone(breakdownLine("君の")[1]["form"])   # particle: not inflected
+
+    def test_negative_after_a_conjugated_verb_is_glossed_as_negative_not_nonexistent(self):
+        nakatta = next(e for e in breakdownLine("食べたくなかった") if e["surface"] == "なかっ")
+        self.assertEqual(nakatta["role"], "function")
+        self.assertIn("negative", nakatta["gloss"])
+
+    def test_standalone_nai_after_a_particle_keeps_its_existence_meaning(self):
+        nai = next(e for e in breakdownLine("お金がない") if e["surface"] == "ない")
+        self.assertIn("nonexistent", nai["gloss"])
+
+
+class PatternFileTests(unittest.TestCase):
+    def test_nakute_ii_is_one_pattern_unit_starting_its_own_chunk(self):
+        entries = breakdownLine("答えなんてなくていい")
+        self.assertEqual([e["surface"] for e in entries], ["答え", "なんて", "なくていい"])
+        self.assertEqual(entries[2]["role"], "pattern")
+        self.assertIn("don't need to", entries[2]["gloss"])
+        chunks = groupIntoChunks(entries)
+        self.assertEqual([c["surface"] for c in chunks], ["答えなんて", "なくていい"])
+        self.assertEqual(chunks[1]["label"], "Predicate")
+
+    def test_longest_pattern_wins(self):
+        entries = breakdownLine("行かなくてもいい")
+        self.assertEqual([e["surface"] for e in entries], ["行か", "なくてもいい"])
+
+    def test_nakereba_naranai_obligation(self):
+        entries = breakdownLine("食べなければならない")
+        self.assertEqual([e["surface"] for e in entries], ["食べ", "なければならない"])
+        self.assertIn("must", entries[1]["gloss"])
+
+    def test_naide_matches_but_nakute_does_not(self):
+        # Same lemmas (ない + て), different spelling: surface matching keeps them apart.
+        naide = [e for e in breakdownLine("振り向かないで") if e["role"] == "pattern"]
+        self.assertEqual([e["surface"] for e in naide], ["ないで"])
+        self.assertEqual([e for e in breakdownLine("食べなくて") if e["role"] == "pattern"], [])
+
+    def test_teitai_and_contracted_tetai(self):
+        for line, surface in (("浸っていたい", "ていたい"), ("感じてたい", "てたい")):
+            patterns = [e for e in breakdownLine(line) if e["role"] == "pattern"]
+            self.assertEqual([e["surface"] for e in patterns], [surface], line)
+            self.assertIn("want to keep doing", patterns[0]["gloss"])
+
+    def test_teru_no(self):
+        patterns = [e for e in breakdownLine("待ってるの") if e["role"] == "pattern"]
+        self.assertEqual([e["surface"] for e in patterns], ["てるの"])
+
+    def test_nanite_has_a_curated_gloss(self):
+        nante = next(e for e in breakdownLine("答えなんて") if e["surface"] == "なんて")
+        self.assertIn("things like", nante["gloss"])
+
+
 class GroupIntoChunksTests(unittest.TestCase):
     def test_trailing_particles_attach_to_the_preceding_content_word(self):
         # Real user feedback: a flat token-by-token list "looks like a discombobulated blob of

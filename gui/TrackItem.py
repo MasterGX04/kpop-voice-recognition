@@ -175,8 +175,12 @@ class TrackItem:
         Checks timeline conditions and triggers swap animations.
         """
         currentSlotIndex = self.parent.slotMap[self.trackMember]
-        currentValue = self.timeline[currentChunk]
-        
+
+        # Anticipate the overtake: compare both members this many chunks ahead
+        leadChunks = 4
+        futureIndex = min(currentChunk + leadChunks, len(self.timeline) - 1)
+        currentValue = self.timeline[futureIndex]
+
         baseChunkLength = 20
         membersToPass = []
         
@@ -192,8 +196,6 @@ class TrackItem:
             otherKey = next(name for name, idx in originalSlotMap.items() if idx == slot)
             otherTrackItem = self.parent.memberImages[otherKey]
             
-            # Look slightly ahead
-            futureIndex = min(currentChunk + 4, len(self.timeline) - 1)
             otherValue = otherTrackItem.timeline[futureIndex]
 
             if currentValue > otherValue:

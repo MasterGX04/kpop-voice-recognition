@@ -7,7 +7,7 @@ Stdlib unittest only, matching core/test_grammar_breakdown.py's style. Run with:
 
 import unittest
 
-from core.korean_grammar_breakdown import breakdownLine
+from core.korean_grammar_breakdown import breakdownLine, groupIntoChunks
 
 
 class BreakdownLineTests(unittest.TestCase):
@@ -269,6 +269,51 @@ class BreakdownLineTests(unittest.TestCase):
         from core.korean_grammar_breakdown import _bieupIrregularAdjective
         self.assertIsNone(_bieupIrregularAdjective("하다"))  # too short to have a target syllable
         self.assertIsNone(_bieupIrregularAdjective("공부하다"))  # doesn't end in 워하다 at all
+
+
+_LYRIC = "하나의 숨결에 담기엔\n널 향한 말들이 넘쳐"
+
+
+class RealLyricRegressionTests(unittest.TestCase):
+    """The line a user reported as 'complete gibberish' (flashcard Grammar panel)."""
+
+    def _entry(self, surface):
+        return next(e for e in breakdownLine(_LYRIC) if e["surface"] == surface)
+
+    def test_numeral_hana_is_one_not_a_small_amount(self):
+        # NR was mapped to Wiktionary "noun", which picked the unrelated "(even a) small amount" entry.
+        self.assertIn("one", self._entry("하나")["gloss"])
+
+    def test_plural_suffix_deul_is_grammar_not_the_noun_meadow(self):
+        deul = self._entry("들")
+        self.assertEqual(deul["role"], "function")
+        self.assertIn("plural", deul["gloss"])
+        self.assertNotIn("meadow", deul["gloss"])
+
+    def test_homograph_mal_shows_words_first_and_lists_horse_as_another_meaning(self):
+        mal = self._entry("말")
+        self.assertIn("speech", mal["gloss"])
+        self.assertTrue(any("horse" in alt for alt in mal["alternates"]))
+        self.assertEqual(self._entry("숨결")["alternates"], [])   # one meaning: nothing to list
+
+    def test_entries_carry_offsets_and_every_morpheme_tag(self):
+        nul = self._entry("널")
+        self.assertEqual(_LYRIC[nul["start"]:nul["end"]], "널")
+        self.assertEqual(nul["tags"], "NP+JKO")
+
+    def test_chunks_are_the_written_words_each_with_its_job(self):
+        chunks = groupIntoChunks(breakdownLine(_LYRIC), _LYRIC)
+        self.assertEqual([c["surface"] for c in chunks],
+                         ["하나의", "숨결에", "담기엔", "널", "향한", "말들이", "넘쳐"])
+        labels = {c["surface"]: c["label"] for c in chunks}
+        self.assertEqual(labels["널"], "Object")
+        self.assertEqual(labels["말들이"], "Subject")
+        self.assertEqual(labels["향한"], "Describes the next noun")
+        self.assertEqual(labels["넘쳐"], "Predicate (ends the sentence)")
+        self.assertIn("Possessive", labels["하나의"])
+        malDeulI = next(c for c in chunks if c["surface"] == "말들이")
+        self.assertEqual([e["surface"] for e in [malDeulI["head"]] + malDeulI["tail"]], ["말", "들", "이"])
+
 
 
 if __name__ == "__main__":

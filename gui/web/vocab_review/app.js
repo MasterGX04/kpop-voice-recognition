@@ -26,6 +26,14 @@ const state = {
   // comment: a fresh random occurrence every time, never cached/pinned).
   currentCloze: null,
   clozeRevealed: false,
+  // Multiple-choice cloze (.claude/QUIZ_SUITE_PLAN.md M2): the toggle, and the index picked on the current card
+  // (null until answered). Persisted in localStorage only as a per-viewer convenience.
+  clozeChoiceOn: true,
+  choicePick: null,
+  // Reading-track multiple choice (M3): {choices, answerIndex} for the current Reading card, or null.
+  readingQuiz: null,
+  // Grammar track ("Parse it", core/verb_chain.py): the question on screen and the session's score. No due queue.
+  drill: { question: null, right: 0, total: 0, graded: false },
   // Selected {group, song} (null = all songs). Per language - songs differ between Japanese and
   // Korean, so switching language clears it. songs = the picker's data for the current language.
   song: null,
@@ -71,6 +79,16 @@ async function callApi(name, ...args) {
 
 function currentCard() {
   return state.cards[state.index] || null;
+}
+
+// Set when this window was opened from the Tk lyric box (right-click > Tap along) for ONE lyric - any language,
+// no flashcard: {occurrence}. The tap dialog then works on that lyric instead of the current study card.
+let tapOnly = null;
+
+async function currentOccurrenceDetail() {
+  if (tapOnly) return { occurrence: tapOnly.occurrence };
+  const card = currentCard();
+  return card ? await getDetail(card) : null;
 }
 
 function hasNoMeaning(card) {
@@ -192,6 +210,12 @@ function stopAudioIfCardChanged(card) {
 async function render() {
   const cards = state.cards;
   stopAudioIfCardChanged(cards[state.index] || null);
+  updateChoiceToggle();
+  if (state.filters.track === "grammar") {
+    await renderDrill();
+    return;
+  }
+  el("drillPanel").hidden = true;
   const prevBtn = el("prevBtn");
   const nextBtn = el("nextBtn");
   const randomBtn = el("randomCardBtn");
@@ -230,13 +254,63 @@ async function render() {
   } else {
     el("clozePanel").hidden = true;
     el("standardView").hidden = false;
-    setRatingRowVisible(true);
-    await renderStandard(card);
+    setSuggestedRating(null);
+    const readingQuiz =
+      ChoiceQuiz.quizKind(state.filters.track, state.filters.language, state.clozeChoiceOn) === "reading";
+    resetReadingQuiz(readingQuiz);
+    setRatingRowVisible(!readingQuiz);
+    if (readingQuiz) el("prompt").textContent = "…";   // never flash the word before we know the question type
+    // The question and the card body load in parallel; the body stays hidden (data-pending) until a choice is made.
+    const gloss = (card.meaning && card.meaning.gloss) || [];
+    const choices = readingQuiz
+      ? callApi("getQuizQuestion", state.filters.language, card.lemma, card.lemmaReading || "", gloss)
+          .catch(() => null)
+          .then((question) => showReadingQuiz(card, question))
+      : null;
+    await Promise.all([renderStandard(card), choices]);
   }
 }
 
+// Show the question for a Reading card. Three types (core/word_quiz.py): "reading" (word on screen, pick its reading),
+// "word" (kana + meaning on screen INSTEAD of the word, pick the kanji) and "falseFriend" (word on screen, pick its real
+// Japanese meaning). `question.prompt` replaces the word when it is set; each type hides what would give it away.
+function showReadingQuiz(card, question) {
+  if (currentCard() !== card) return;   // Prev/Next was clicked while the question was loading
+  state.readingQuiz = question;
+  if (question) {
+    el("standardView").dataset.pending = question.type;
+    el("prompt").textContent = question.prompt || cardWord(card);
+    el("questionLabel").textContent = question.label;
+    el("questionLabel").hidden = false;
+    renderChoices(question, el("readingChoiceList"));
+    // Hear-first: a "word" question plays the song line the word comes from (its text is hidden), so the answer can
+    // be recognised by ear as well as by meaning. Replay / slow buttons stay until the question is answered.
+    el("questionAudio").hidden = question.type !== "word";
+    if (question.type === "word" && el("questionAutoplay").checked) playQuestionClip(card, 1);
+    return;
+  }
+  // No believable question for this word: show the plain card.
+  el("prompt").textContent = cardWord(card);
+  el("readingFallbackNote").hidden = false;
+  revealReading();
+}
+
+// Play the card's own line for a "word" question. Failures (no audio file for the song, say) already show in the error
+// banner via callApi; they must not stop the question from being answered.
+async function playQuestionClip(card, rate) {
+  if (currentCard() !== card) return;
+  try {
+    await playOccurrenceAudio(0, false, rate);
+  } catch (e) { /* shown in the banner; the question still works without sound */ }
+}
+
+function cardWord(card) {
+  return card.surface || card.lemma;
+}
+
 async function renderStandard(card) {
-  el("prompt").textContent = card.surface || card.lemma;
+  // While a quiz question is pending the prompt belongs to the question (it may be kana + meaning, not the word).
+  if (!el("standardView").dataset.pending) el("prompt").textContent = cardWord(card);
   el("warning").textContent = hasNoMeaning(card)
     ? "⚠ No meaning found - fill one in with Edit Meaning"
     : "";
@@ -250,6 +324,78 @@ async function renderStandard(card) {
 
   const bridge = await callApi("getCognateBridge", card.vocabId, state.filters.language);
   renderCognateBridge(bridge);
+
+  const kanjiInfo = await callApi("getKanjiInfo", state.filters.language, card.lemma, card.lemmaReading || null);
+  if (currentCard() === card) renderKanjiStrip(kanjiInfo);   // the card may have changed during the awaits
+}
+
+// Hepburn romanization of katakana (on'yomi), for katakana practice. Unknown characters pass through.
+const KATA_BASE = {
+  ア: "a", イ: "i", ウ: "u", エ: "e", オ: "o", カ: "ka", キ: "ki", ク: "ku", ケ: "ke", コ: "ko",
+  ガ: "ga", ギ: "gi", グ: "gu", ゲ: "ge", ゴ: "go", サ: "sa", シ: "shi", ス: "su", セ: "se", ソ: "so",
+  ザ: "za", ジ: "ji", ズ: "zu", ゼ: "ze", ゾ: "zo", タ: "ta", チ: "chi", ツ: "tsu", テ: "te", ト: "to",
+  ダ: "da", ヂ: "ji", ヅ: "zu", デ: "de", ド: "do", ナ: "na", ニ: "ni", ヌ: "nu", ネ: "ne", ノ: "no",
+  ハ: "ha", ヒ: "hi", フ: "fu", ヘ: "he", ホ: "ho", バ: "ba", ビ: "bi", ブ: "bu", ベ: "be", ボ: "bo",
+  パ: "pa", ピ: "pi", プ: "pu", ペ: "pe", ポ: "po", マ: "ma", ミ: "mi", ム: "mu", メ: "me", モ: "mo",
+  ヤ: "ya", ユ: "yu", ヨ: "yo", ラ: "ra", リ: "ri", ル: "ru", レ: "re", ロ: "ro", ワ: "wa", ヲ: "o",
+  ン: "n", ヴ: "vu",
+};
+const KATA_SMALL = { ャ: "ya", ュ: "yu", ョ: "yo" };   // combine with an i-row kana: キ+ャ = kya
+
+function katakanaToRomaji(text) {
+  let out = "";
+  let doubleNext = false;
+  const chars = Array.from(text);
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i];
+    if (c === "ッ") { doubleNext = true; continue; }
+    if (c === "ー") { const m = out.match(/[aiueo]$/); if (m) out += m[0]; continue; }
+    let syl = KATA_BASE[c];
+    if (syl === undefined) { out += c; continue; }
+    const small = KATA_SMALL[chars[i + 1]];
+    if (small && syl.endsWith("i")) {
+      // shi/chi/ji + ya -> sha/cha/ja; others keep their consonant: ki+ya -> kya
+      syl = /^(sh|ch|j)i$/.test(syl) ? syl.slice(0, -1) + small.slice(1) : syl.slice(0, -1) + small;
+      i++;
+    }
+    if (doubleNext) { out += syl.startsWith("ch") ? "t" : syl[0]; doubleNext = false; }
+    out += syl;
+  }
+  return out;
+}
+
+// JLPT level of the word + each kanji's level with its kun'yomi and on'yomi side by side
+// (.claude/JLPT_LEVEL_STRIP_PLAN.md, M3). Built with textContent so lyric text can never inject markup.
+function renderKanjiStrip(info) {
+  const box = el("kanjiStrip");
+  box.innerHTML = "";
+  const kanji = (info && info.kanji) || [];
+  if (!info || (!info.jlptLevel && !kanji.length)) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+
+  const head = document.createElement("div");
+  head.className = "kanji-strip-head";
+  head.textContent = info.jlptLevel ? `JLPT ${info.jlptLevel} word` : "Not on a JLPT word list";
+  box.appendChild(head);
+
+  for (const k of kanji) {
+    const row = document.createElement("div");
+    row.className = "kanji-row";
+    const add = (cls, text) => {
+      const span = document.createElement("span");
+      span.className = cls;
+      span.textContent = text;
+      row.appendChild(span);
+    };
+    add("kanji-char", k.char);
+    add("kanji-level", k.level ? `kanji ${k.level}` : "kanji: no level");
+    add("kanji-kun", "kun: " + (k.kun.length ? k.kun.join("、").replace(/\./g, "-") : "—"));
+    add("kanji-on", "on: " + (k.on.length ? k.on.map((r) => `${r} (${katakanaToRomaji(r)})`).join("、") : "—"));
+    box.appendChild(row);
+  }
 }
 
 // Cloze (Milestone 5): unlike getCardDetail(), deliberately NOT cached - "a random real
@@ -258,13 +404,21 @@ async function renderStandard(card) {
 async function renderCloze(card) {
   state.clozeRevealed = false;
   state.currentCloze = null;
+  state.choicePick = null;
   el("clozeAnswer").hidden = true;
   el("clozeUnavailable").hidden = true;
+  el("clozeFallbackNote").hidden = true;
+  el("choiceList").hidden = true;
+  el("choiceList").innerHTML = "";
   el("clozeLine").textContent = "...";
+  setSuggestedRating(null);
   setRatingRowVisible(false);
 
+  // Japanese only for now (Korean has no distractor data yet) - the toggle isn't offered for Korean.
+  const wantChoice = ChoiceQuiz.quizKind("cloze", state.filters.language, state.clozeChoiceOn) === "cloze";
+
   const clozeCard = await callApi(
-    "getClozeCardDetail", card.vocabId, state.filters.language, card.lemma, state.song
+    "getClozeCardDetail", card.vocabId, state.filters.language, card.lemma, state.song, wantChoice
   );
   // The card may have changed (Prev/Next clicked again) while this await was in flight.
   if (currentCard() !== card) return;
@@ -276,8 +430,342 @@ async function renderCloze(card) {
     el("revealBtn").hidden = true;
     return;
   }
-  el("revealBtn").hidden = false;
   el("clozeLine").textContent = clozeCard.blankedLine;
+  if (clozeCard.choices) {
+    el("revealBtn").hidden = true;
+    renderChoices(clozeCard, el("choiceList"));
+    return;
+  }
+  el("clozeFallbackNote").hidden = !wantChoice;
+  el("revealBtn").hidden = false;
+}
+
+function renderChoices(quiz, list) {
+  list.innerHTML = "";
+  quiz.choices.forEach((choice, index) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.dataset.index = String(index);
+    const key = document.createElement("span");
+    key.className = "choice-key";
+    key.textContent = String(index + 1);
+    btn.appendChild(key);
+    btn.appendChild(document.createTextNode(choice.text));
+    btn.addEventListener("click", () => pickChoice(quiz, index));
+    list.appendChild(btn);
+  });
+  list.hidden = false;
+}
+
+function setSuggestedRating(rating) {
+  document.querySelectorAll(".rate-btn").forEach((btn) =>
+    btn.classList.toggle("suggested", btn.dataset.rating === rating)
+  );
+}
+
+// The quiz on screen right now, if any: {kind: "cloze" | "reading", quiz: {choices, answerIndex, ...}, list}.
+function activeQuiz() {
+  const kind = ChoiceQuiz.quizKind(state.filters.track, state.filters.language, state.clozeChoiceOn);
+  const quiz = kind === "cloze" ? state.currentCloze
+    : kind === "reading" ? state.readingQuiz
+    : kind === "drill" ? state.drill.question : null;
+  if (!quiz || !quiz.choices) return null;
+  const listId = kind === "cloze" ? "choiceList" : kind === "reading" ? "readingChoiceList" : "drillChoices";
+  return { kind, quiz, list: el(listId) };
+}
+
+// Lock the options, colour the right/wrong ones, show each option's note (reading/meaning/why it was offered), then hand
+// over to the track's usual reveal + rating row with the suggested rating (correct -> Good, wrong -> Again) outlined.
+function pickChoice(quiz, index) {
+  const active = activeQuiz();
+  if (!active || active.quiz !== quiz || state.choicePick !== null) return;
+  state.choicePick = index;
+  const result = ChoiceQuiz.grade(quiz, index);
+  active.list.querySelectorAll(".choice-btn").forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === result.correctIndex) btn.classList.add("correct");
+    else if (i === index) btn.classList.add("wrong");
+    const note = document.createElement("span");
+    note.className = "choice-note";
+    note.textContent = ChoiceQuiz.optionNote(quiz.choices[i]);
+    btn.appendChild(note);
+  });
+  if (active.kind === "drill") {
+    revealDrill(quiz, result.correct);
+    return;
+  }
+  if (active.kind === "cloze") revealCloze();
+  else revealReading();
+  setSuggestedRating(result.suggestedRating);
+}
+
+// Reading card: the answer (reading, meaning, kanji strip) stays hidden until a choice is made.
+function revealReading() {
+  delete el("standardView").dataset.pending;
+  el("questionLabel").hidden = true;
+  el("questionAudio").hidden = true;
+  const card = currentCard();
+  if (card) el("prompt").textContent = cardWord(card);   // a "word" question hid it; the answer shows it again
+  setRatingRowVisible(true);
+}
+
+// Set up (or tear down) the Reading card's quiz state before its content is filled in.
+function resetReadingQuiz(pending) {
+  state.readingQuiz = null;
+  state.choicePick = null;
+  el("readingChoiceList").hidden = true;
+  el("readingChoiceList").innerHTML = "";
+  el("readingFallbackNote").hidden = true;
+  el("questionLabel").hidden = true;
+  el("questionAudio").hidden = true;
+  // Until the question type is known, hide as much as the strictest type ("word") does.
+  if (pending) el("standardView").dataset.pending = "word";
+  else delete el("standardView").dataset.pending;
+}
+
+// ---- Grammar quiz ("Parse it"): conjugation questions about the learner's own verbs and adjectives ----
+async function renderDrill() {
+  el("standardView").hidden = true;
+  el("clozePanel").hidden = true;
+  el("drillPanel").hidden = false;
+  setRatingRowVisible(false);
+  el("positionLabel").textContent = "";
+  if (state.filters.language !== "Japanese") {
+    el("drillEmpty").textContent = "The Grammar quiz is Japanese only for now.";
+    el("drillEmpty").hidden = false;
+    el("drillPrompt").textContent = "";
+    el("drillLabel").textContent = "";
+    el("drillChoices").hidden = true;
+    el("drillTyped").hidden = true;
+    el("drillSteps").hidden = true;
+    return;
+  }
+  el("drillEmpty").textContent = "No verbs or adjectives in your vocabulary can be conjugated yet.";
+  if (!state.drill.question) await loadDrillQuestion();     // re-rendering keeps the question you were looking at
+}
+
+async function loadDrillQuestion() {
+  const level = el("drillLevel").value;
+  state.drill.question = null;
+  state.drill.graded = false;
+  state.choicePick = null;
+  el("drillAnswer").hidden = true;
+  el("drillGrade").hidden = true;
+  el("drillExplainWrap").hidden = true;
+  el("drillExplainBody").innerHTML = "";
+  el("drillNext").hidden = true;
+  el("drillEmpty").hidden = true;
+  el("drillChoices").hidden = true;
+  el("drillChoices").innerHTML = "";
+  el("drillTyped").hidden = true;
+  el("drillSteps").hidden = true;
+  el("drillGloss").textContent = "";
+  el("drillLabel").textContent = "";
+  el("drillPrompt").textContent = "…";
+  const question = await callApi("getGrammarQuestion", level ? Number(level) : null);
+  if (state.filters.track !== "grammar") return;           // moved to another track while it loaded
+  state.drill.question = question;
+  if (!question) {
+    el("drillPrompt").textContent = "";
+    el("drillEmpty").hidden = false;
+    return;
+  }
+  el("drillLabel").textContent = question.label;
+  el("drillPrompt").textContent = question.prompt;
+  el("drillGloss").textContent = question.gloss || "";
+  if (question.choices) {
+    renderChoices(question, el("drillChoices"));
+    return;
+  }
+  // Typed question: the word, then each step to apply, one per line.
+  const steps = el("drillSteps");
+  steps.innerHTML = "";
+  (question.steps || []).forEach((label) => {
+    const li = document.createElement("li");
+    li.textContent = label;
+    steps.appendChild(li);
+  });
+  steps.hidden = false;
+  const input = el("drillInput");
+  input.value = "";
+  input.readOnly = false;
+  el("drillCheck").disabled = false;
+  el("drillTyped").hidden = false;
+  input.focus();
+}
+
+// Typed answer: the backend scores it (sound slips forgiven, a changed grammar point costs points) and tallies each point.
+async function submitDrillAnswer() {
+  const question = state.drill.question;
+  if (!question || question.choices || state.drill.graded) return;
+  const typed = el("drillInput").value.trim();
+  if (!typed) return;
+  state.drill.graded = true;
+  el("drillInput").readOnly = true;
+  el("drillCheck").disabled = true;
+  let grade;
+  try {
+    grade = await callApi("gradeGrammarAnswer", question.lemma, question.ops, question.terminal, typed);
+  } catch (err) {
+    state.drill.graded = false;                 // the banner shows the error; let the learner retry
+    el("drillInput").readOnly = false;
+    el("drillCheck").disabled = false;
+    return;
+  }
+  if (state.drill.question !== question) return;
+  showDrillGrade(question, grade);
+  revealDrill(question, grade.score >= 90, true);
+}
+
+function showDrillGrade(question, grade) {
+  const box = el("drillGrade");
+  box.innerHTML = "";
+  box.className = `drill-grade ${grade.score >= 90 ? "good" : grade.score >= 50 ? "mid" : "bad"}`;
+  const score = document.createElement("div");
+  score.className = "drill-grade-score";
+  score.textContent = `${grade.score}%`;
+  const msg = document.createElement("div");
+  msg.textContent = grade.message;
+  const answer = document.createElement("div");
+  answer.className = "drill-grade-answer";
+  answer.textContent = grade.score === 100 ? grade.surface : `Answer: ${grade.surface}`;
+  box.append(score, msg, answer);
+  if (grade.wrongPoints.length && grade.verdict !== "empty") {
+    const miss = document.createElement("div");
+    miss.className = "control-label";
+    miss.textContent = `Missed: ${grade.wrongLabels.join(", ")}`;
+    box.appendChild(miss);
+  }
+  box.hidden = false;
+}
+
+function renderConjugationExplanation(data) {
+  const body = el("drillExplainBody");
+  body.innerHTML = "";
+  const add = (cls, text) => {
+    const d = document.createElement("div");
+    if (cls) d.className = cls;
+    d.textContent = text;
+    body.appendChild(d);
+  };
+  add("drill-explain-head", data.meaning_en);
+  data.steps.forEach((st) => {
+    const row = document.createElement("div");
+    row.className = "drill-explain-step";
+    for (const text of [st.surface, st.en]) {
+      const cell = document.createElement("span");
+      cell.textContent = text;
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+  });
+  if (data.watch_out_en) add("control-label", data.watch_out_en);
+  if (data.example && data.example.ja) {        // Traditional Chinese appears only here, as the example's translation
+    add("drill-explain-head", data.example.ja);
+    add("", data.example.en);
+    add("control-label", data.example.zh);
+  }
+}
+
+async function explainDrillForm(cacheOnly) {
+  const q = state.drill.question;
+  if (!q) return;
+  const btn = el("drillExplain");
+  if (!cacheOnly) { btn.disabled = true; btn.textContent = "Asking Gemini…"; }
+  try {
+    const data = await callApi("explainGrammarForm", q.lemma, q.ops, q.terminal, !!cacheOnly);
+    if (state.drill.question !== q) return;
+    if (data) {
+      renderConjugationExplanation(data);
+      btn.hidden = true;
+    }
+  } catch (err) {
+    /* callApi already put the message in the banner (no key, rate limit...) */
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Explain this form (Gemini)";
+  }
+}
+
+// After a pick: the word cut into its pieces with what each piece is, how the form is built, and the running score.
+function revealDrill(question, correct, typed) {
+  state.drill.total += 1;
+  if (correct) state.drill.right += 1;
+  el("drillScore").textContent = `Session: ${state.drill.right} / ${state.drill.total}`;
+
+  const box = el("drillAnswer");
+  box.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "control-label";
+  head.textContent = `${question.surface} = ${question.lemma} in this form`;
+  box.appendChild(head);
+  const pieces = document.createElement("div");
+  pieces.className = "drill-pieces";
+  question.breakdown.forEach((b, i) => {
+    const piece = document.createElement("div");
+    piece.className = "drill-piece";
+    const text = document.createElement("div");
+    text.className = "drill-piece-text";
+    text.textContent = b.text;
+    const label = document.createElement("div");
+    label.className = "drill-piece-label";
+    label.textContent = i === 0 && b.label === "verb" ? `form of ${question.lemma}` : b.label;
+    piece.appendChild(text);
+    piece.appendChild(label);
+    pieces.appendChild(piece);
+  });
+  box.appendChild(pieces);
+  if (question.notes && question.notes.length) {
+    const notes = document.createElement("ul");
+    notes.className = "drill-notes";
+    question.notes.forEach((n) => {
+      const li = document.createElement("li");
+      li.textContent = n;
+      notes.appendChild(li);
+    });
+    box.appendChild(notes);
+  }
+  box.hidden = false;
+  el("drillNext").hidden = false;
+  el("drillExplainWrap").hidden = false;
+  el("drillExplain").hidden = false;
+  el("drillExplainBody").innerHTML = "";
+  if (typed) {                                   // already tallied by gradeGrammarAnswer; show a saved explanation for free
+    if (el("drillStats").open) loadDrillStats();
+    explainDrillForm(true);
+    return;
+  }
+
+  callApi("recordGrammarAnswer", question.points, correct)
+    .then(() => { if (el("drillStats").open) loadDrillStats(); })
+    .catch(() => { /* the banner already shows it; the quiz keeps going */ });
+}
+
+async function loadDrillStats() {
+  const rows = await callApi("getGrammarStats");
+  const body = el("drillStatsBody");
+  body.innerHTML = "";
+  if (!rows.length) {
+    body.textContent = "Nothing yet - answer a few questions first.";
+    return;
+  }
+  rows.forEach((r) => {
+    const row = document.createElement("div");
+    row.className = "drill-stats-row";
+    const name = document.createElement("span");
+    name.textContent = r.label;
+    const score = document.createElement("span");
+    score.textContent = `${r.right} / ${r.total}  (${Math.round(100 * r.accuracy)}%)`;
+    row.appendChild(name);
+    row.appendChild(score);
+    body.appendChild(row);
+  });
+}
+
+// The toggle is offered only where a quiz exists: Japanese, on the Cloze or Reading track.
+function updateChoiceToggle() {
+  const offered = ["cloze", "reading"].includes(state.filters.track) && state.filters.language === "Japanese";
+  el("choiceToggleLabel").hidden = !offered;
 }
 
 function revealCloze() {
@@ -314,6 +802,18 @@ function _legHtml(title, bodyHtml) {
 
 function renderCognateBridge(bridge) {
   const container = el("cognateBridge");
+  const kanji = (bridge && bridge.kanjiChinese) || [];
+  if (bridge && !bridge.cognateForm && kanji.length) {
+    // A native (kun'yomi) word: no Chinese cognate as a whole, but each kanji is a Chinese word on its own.
+    container.hidden = false;
+    const rows = kanji.map((k) => {
+      const form = k.traditional && k.traditional !== k.kanji ? `${k.kanji} (${k.traditional})` : k.kanji;
+      const gloss = (k.gloss || []).join("; ");
+      return `${form} <span class="control-label">(${k.pinyin || "no reading"})</span> ${gloss ? "— " + gloss : "— not a Chinese word on its own"}`;
+    });
+    container.innerHTML = _legHtml("Chinese, kanji by kanji", rows.join("<br>"));
+    return;
+  }
   if (!bridge || !bridge.cognateForm) {
     container.hidden = true;
     container.innerHTML = "";
@@ -356,30 +856,395 @@ function renderCognateBridge(bridge) {
 
 let lastShownOccurrence = null;   // guards the async timing redraw against a card change
 
+// Grammar panel: local breakdown (core/grammar_breakdown.py, core/korean_grammar_breakdown.py) of the line on show. Fetched
+// only while the panel is open - the first call loads the tagger/Kiwi - and refetched when the card changes.
+function grammarPartEl(entry) {
+  const row = document.createElement("div");
+  row.className = `grammar-part ${entry.role}`;
+  const surface = document.createElement("span");
+  surface.className = "g-surface";
+  surface.textContent = entry.surface;
+  const gloss = document.createElement("span");
+  gloss.className = entry.gloss ? "g-gloss" : "g-none";
+  gloss.textContent = entry.gloss || "no gloss";
+  row.append(surface);
+  // An inflected stem is not a word on its own (담 is really 담다): show the dictionary form beside it.
+  if (entry.role === "content" && entry.lemma && entry.lemma !== entry.surface && !entry.lemma.includes("+")) {
+    row.append(spanEl("g-lemma", `(${entry.lemma})`));
+  }
+  row.append(gloss);
+  // Same-spelled words the parser cannot tell apart (말: speech / horse / end ...) - context decides.
+  if ((entry.alternates || []).length) {
+    const alt = spanEl("g-alt", `also: ${entry.alternates.join(" / ")}`);
+    alt.title = "Other dictionary words spelled the same - the sentence decides which one is meant";
+    row.append(alt);
+  }
+  // Conjugation form (verbs/adjectives/auxiliaries): the short name inline, the full explanation on hover.
+  if (entry.form) {
+    const form = document.createElement("span");
+    form.className = "g-kind";
+    form.textContent = entry.form.split(" (")[0];
+    form.title = entry.form;
+    row.append(form);
+  }
+  return row;
+}
+
+function renderGrammarBody(data) {
+  const body = el("grammarBody");
+  body.textContent = "";
+  if (!data || !data.entries.length) {
+    body.textContent = "Nothing to break down for this line.";
+    return;
+  }
+  // Japanese comes pre-grouped into head+tail chunks; Korean is already one entry per written syllable group.
+  const chunks = data.chunks || data.entries.map((e) => ({ surface: e.surface, head: e, tail: [], label: null }));
+  for (const chunk of chunks) {
+    const box = document.createElement("div");
+    box.className = "grammar-chunk";
+    const surface = document.createElement("div");
+    surface.className = "grammar-chunk-surface";
+    surface.textContent = chunk.surface;
+    const parts = document.createElement("div");
+    parts.className = "grammar-parts";
+    for (const entry of [chunk.head, ...chunk.tail]) parts.append(grammarPartEl(entry));
+    box.append(surface, parts);
+    if (chunk.label) {
+      const label = document.createElement("div");
+      label.className = "grammar-label";
+      label.textContent = chunk.label;
+      box.append(label);
+    }
+    body.append(box);
+  }
+}
+
+function spanEl(className, text) {
+  const s = document.createElement("span");
+  s.className = className;
+  s.textContent = text;
+  return s;
+}
+
+// Gemini's explanation (core/gemini_client.py): translation, one note per piece, then each whole verb/adjective
+// phrase in casual and polite. Built with DOM calls, like the local breakdown - model text is never parsed as HTML.
+function renderExplanation(data) {
+  const body = el("explainBody");
+  body.textContent = "";
+  if (!data) return;
+  const translation = document.createElement("div");
+  translation.className = "explain-translation";
+  translation.textContent = data.translation || "";
+  body.append(translation);
+  for (const c of data.chunks || []) {
+    const piece = document.createElement("div");
+    piece.className = "explain-piece";
+    piece.append(spanEl("e-surface", c.surface || ""), spanEl("e-form", c.form || ""));
+    if (c.how_it_works) piece.append(spanEl("e-how", c.how_it_works));
+    if (c.nuance) piece.append(spanEl("e-nuance", c.nuance));
+    body.append(piece);
+  }
+  if ((data.phrases || []).length) {
+    const phrases = document.createElement("div");
+    phrases.className = "explain-phrases";
+    for (const p of data.phrases) {
+      const row = document.createElement("div");
+      row.className = "e-phrase";
+      row.append(spanEl("e-surface", p.surface || ""), spanEl("e-label", "casual"), document.createTextNode(p.casual || "-"),
+        spanEl("e-label", "polite"), document.createTextNode(p.polite || "-"));
+      phrases.append(row);
+    }
+    body.append(phrases);
+  }
+  el("explainStatus").textContent = data.cached ? "saved answer (no cost)" : "";
+}
+
+async function loadSavedExplanation(occ) {
+  el("explainBody").textContent = "";
+  el("explainStatus").textContent = "";
+  try {
+    const data = await callApi("explainGrammar", occ.lyricLine, state.filters.language, true);
+    if (occ === lastShownOccurrence) renderExplanation(data);
+  } catch (e) { /* cache lookup never errors the user */ }
+}
+
+async function explainCurrentLine() {
+  const occ = lastShownOccurrence;
+  if (!occ) return;
+  const btn = el("explainBtn");
+  btn.disabled = true;
+  el("explainStatus").textContent = "Asking Gemini...";
+  try {
+    const data = await callApi("explainGrammar", occ.lyricLine, state.filters.language, false);
+    if (occ === lastShownOccurrence) renderExplanation(data);
+  } catch (e) {
+    if (occ === lastShownOccurrence) el("explainStatus").textContent = "";   // callApi already showed the error banner
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Translation quiz: the learner types an English translation, Gemini grades it out of 10. The panel resets on every
+// card (the reference translation is only shown after grading, so nothing is spoiled) and is hidden when the line has
+// nothing to translate (all English, or English mode).
+// Every graded attempt is saved (core/translation_log.py), so the panel shows whether this line was tried before and
+// how the scores moved: "tried 3x - best 9.0 - last 7.5" in the heading and the past attempts under the quiz.
+const scoreClass = QuizFormat.scoreClass;   // pure helpers live in quiz_format.js (unit-tested under node)
+
+function shortDate(ts) {
+  return new Date(ts * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+function setQuizSummary(summary) {
+  const label = el("quizSummaryText");
+  label.textContent = QuizFormat.headingText(summary);
+  label.className = QuizFormat.tried(summary) ? "tried" : "";
+}
+
+// The badge on the card itself, next to the song name: always says whether this line has been translated, so it is
+// visible without opening the quiz. Clicking it opens the quiz panel. Hidden when the line has no quiz (English).
+function showTriedBadge(summary) {
+  const badge = el("triedBadge");
+  const info = QuizFormat.badgeInfo(summary);
+  badge.textContent = info.text;
+  badge.className = `tried-badge ${info.kind}`;
+  badge.title = info.title;
+  badge.hidden = false;
+}
+
+function openQuizFromBadge() {
+  const panel = el("quizPanel");
+  if (panel.hidden) return;
+  panel.open = true;
+  panel.scrollIntoView({ block: "nearest" });
+  el("quizInput").focus();
+}
+
+function renderQuizHistory(history) {
+  const box = el("quizHistory");
+  box.textContent = "";
+  if (!history || !history.length) return;
+  const trend = document.createElement("div");
+  trend.className = "quiz-trend";
+  trend.textContent = "Your scores: " + QuizFormat.trendText(history);
+  box.append(trend);
+  for (const a of history.slice(-8).reverse()) {            // newest first, the last eight
+    const row = document.createElement("div");
+    row.className = "quiz-attempt";
+    const chip = spanEl(`quiz-chip ${scoreClass(a.score)}`, a.score.toFixed(1));
+    const answer = spanEl("answer", a.answer.replace(/\s*\n\s*/g, " / "));
+    answer.title = a.answer;
+    row.append(spanEl("when", shortDate(a.attemptedTs)), chip, answer);
+    box.append(row);
+  }
+}
+
+async function updateQuizPanel(occ) {
+  const panel = el("quizPanel");
+  panel.hidden = true;
+  el("quizInput").value = "";
+  el("quizResult").textContent = "";
+  el("quizStatus").textContent = "";
+  el("quizHistory").textContent = "";
+  el("triedBadge").hidden = true;
+  setQuizSummary(null);
+  try {
+    const ok = await callApi("canQuizTranslation", occ.lyricLine, state.filters.language);
+    if (!ok || occ !== lastShownOccurrence) return;
+    panel.hidden = false;
+    const past = await callApi("getTranslationHistory", occ.lyricLine, state.filters.language, occ.group, occ.song);
+    if (occ !== lastShownOccurrence) return;
+    setQuizSummary(past.summary);
+    showTriedBadge(past.summary);
+    renderQuizHistory(past.history);
+  } catch (e) { /* leave it hidden / unlabelled; callApi already showed any error */ }
+}
+
+async function openQuizProgress() {
+  const body = el("quizProgressBody");
+  body.textContent = "Loading...";
+  el("quizProgressDialog").showModal();
+  try {
+    const p = await callApi("getTranslationProgress", null);
+    body.textContent = "";
+    if (!p.linesTried) {
+      body.textContent = "No translations graded yet - try the quiz on a line.";
+      return;
+    }
+    const stats = document.createElement("div");
+    stats.className = "quiz-progress-stats";
+    const stat = (value, label) => {
+      const d = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = value;
+      d.append(b, document.createTextNode(label));
+      return d;
+    };
+    stats.append(stat(p.linesTried, "lines tried"), stat(p.attempts, "attempts"));
+    if (p.avgBest !== null) stats.append(stat(p.avgBest.toFixed(1), "average best score"));
+    if (p.retriedLines) {
+      stats.append(stat(`${p.avgFirst.toFixed(1)} → ${p.avgLast.toFixed(1)}`,
+        `first vs latest attempt (${p.retriedLines} retried line${p.retriedLines === 1 ? "" : "s"})`));
+    }
+    body.append(stats);
+
+    const table = document.createElement("table");
+    table.className = "quiz-progress-table";
+    const head = table.createTHead().insertRow();
+    for (const h of ["Line", "Tries", "First → last", "Best", "Last tried"]) {
+      const th = document.createElement("th");
+      th.textContent = h;
+      head.append(th);
+    }
+    const tbody = table.createTBody();
+    for (const line of p.lines) {
+      const row = tbody.insertRow();
+      const lineCell = row.insertCell();
+      lineCell.textContent = line.lineText.replace(/\s*\n\s*/g, " / ");
+      const song = document.createElement("div");
+      song.className = "song";
+      song.textContent = `${line.group} — ${line.song}`;
+      lineCell.append(song);
+      row.insertCell().textContent = line.attempts;
+      row.insertCell().textContent = line.attempts > 1 ? `${line.first.toFixed(1)} → ${line.last.toFixed(1)}` : line.last.toFixed(1);
+      const best = row.insertCell();
+      best.append(spanEl(`quiz-chip ${scoreClass(line.best)}`, line.best.toFixed(1)));
+      row.insertCell().textContent = shortDate(line.lastTs);
+    }
+    body.append(table);
+  } catch (e) {
+    body.textContent = "";
+  }
+}
+
+function listEl(className, items) {
+  const ul = document.createElement("ul");
+  ul.className = `quiz-list ${className}`;
+  for (const item of items) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    ul.append(li);
+  }
+  return ul;
+}
+
+function renderQuizResult(r) {
+  const box = el("quizResult");
+  box.textContent = "";
+  const score = document.createElement("div");
+  score.className = "quiz-score " + (r.score >= 8 ? "high" : r.score >= 5 ? "mid" : "low");
+  score.append(document.createTextNode(r.score.toFixed(1)), spanEl("quiz-outof", " / 10"));
+  const feedback = document.createElement("div");
+  feedback.className = "quiz-feedback";
+  feedback.textContent = r.feedback;
+  box.append(score, feedback);
+  if ((r.got_right || []).length) box.append(listEl("right", r.got_right));
+  if ((r.missed || []).length) box.append(listEl("wrong", r.missed));
+  const ref = document.createElement("div");
+  ref.className = "quiz-reference";
+  ref.append(spanEl("control-label", "A good translation: "), document.createTextNode(r.reference_translation));
+  box.append(ref);
+}
+
+async function gradeCurrentTranslation() {
+  const occ = lastShownOccurrence;
+  const answer = el("quizInput").value;
+  if (!occ) return;
+  if (!answer.trim()) {
+    el("quizStatus").textContent = "Type your translation first.";
+    return;
+  }
+  const btn = el("quizGradeBtn");
+  btn.disabled = true;
+  el("quizStatus").textContent = "Grading...";
+  try {
+    const result = await callApi("gradeTranslation", occ.lyricLine, state.filters.language, answer,
+      occ.group, occ.song, occ.singers || [], occ.lyricId || null);
+    if (occ !== lastShownOccurrence) return;
+    renderQuizResult(result);
+    if (result.saved) {
+      setQuizSummary(result.summary);
+      showTriedBadge(result.summary);
+      renderQuizHistory(result.history);
+      el("quizStatus").textContent = "Saved. Edit your answer and grade again to try a better version.";
+    } else {
+      el("quizStatus").textContent = "Graded, but this attempt could NOT be saved to your progress.";
+    }
+  } catch (e) {
+    if (occ === lastShownOccurrence) el("quizStatus").textContent = "";   // callApi already showed the error banner
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function refreshGrammarPanel() {
+  const panel = el("grammarPanel");
+  const occ = lastShownOccurrence;
+  if (!occ || !panel.open) return;
+  el("grammarBody").textContent = "Loading...";
+  loadSavedExplanation(occ);
+  try {
+    const data = await callApi("getGrammarBreakdown", occ.lyricLine, state.filters.language);
+    if (occ === lastShownOccurrence) renderGrammarBody(data);
+  } catch (e) { /* callApi already surfaced the error */ }
+}
+
 function renderOccurrenceRow(detail) {
   const row = el("occurrenceRow");
   const occ = detail && detail.occurrence;
   if (!occ) {
     lastShownOccurrence = null;
     row.hidden = true;
+    el("grammarPanel").hidden = true;
+    el("quizPanel").hidden = true;
+    el("triedBadge").hidden = true;
     return;
   }
   row.hidden = false;
+  // English lyrics have no breakdown; Japanese and Korean do.
+  el("grammarPanel").hidden = state.filters.language === "English";
   el("occurrenceSource").textContent = `From ${occ.group} — ${occ.song}`;
 
   // Full lyric as clickable words. Drawn at once from the plain character-count estimate
   // (karaoke.js), then redrawn from the pause-aware timing (core/karaoke_timing.py: label-row
   // pauses + reading-based beats) as soon as the backend answers. Pieces reassemble to the exact
   // text either way, so line breaks survive (CSS white-space: pre-wrap) and nothing is truncated.
-  const locale = state.filters.language === "Korean" ? "ko" : "ja";
+  const locale = { Korean: "ko", English: "en" }[state.filters.language] || "ja";
   drawLyricLine(Karaoke.segmentLine(occ.lyricLine, locale));
 
   const requested = occ;
-  callApi("getLineTiming", occ.group, occ.song, occ.startChunk, occ.endChunk, occ.lyricLine,
-    occ.singers || [], state.filters.language, occ.lyricId || null).then((timing) => {
-    if (timing && timing.pieces && requested === lastShownOccurrence) drawLyricLine(timing.pieces);
+  const timingArgs = [occ.group, occ.song, occ.startChunk, occ.endChunk, occ.lyricLine,
+    occ.singers || [], state.filters.language, occ.lyricId || null];
+  callApi("getLineTiming", ...timingArgs).then(async (timing) => {
+    if (!timing || !timing.pieces || requested !== lastShownOccurrence) return;
+    let pieces = timing.pieces;
+    let estimated = false;
+    if (timing.unit !== "syllable") {
+      // A syllable take was not applied (no take, or only a word take): still fetch the syllables so the kana row and
+      // syllable lighting exist. With no take at all they are the estimate; with a word take the word times stay
+      // authoritative and a word's kana light together with it.
+      const syl = await callApi("getLineTiming", ...timingArgs, "syllable").catch(() => null);
+      if (requested !== lastShownOccurrence) return;
+      if (syl && syl.pieces) {
+        if (timing.tapStatus === "ok") {
+          const byWord = syl.pieces.filter((p) => p.isWord);
+          let n = 0;
+          pieces = timing.pieces.map((p) => {
+            if (!p.isWord) return p;
+            const match = byWord[n++];
+            return match && match.syllables ? { ...p, kanaLabels: match.syllables.map((x) => x.label) } : p;
+          });
+        } else {
+          pieces = syl.pieces;
+          estimated = true;
+        }
+      }
+    }
+    drawLyricLine(pieces, estimated);
   }).catch(() => { /* keep the estimate drawn above; callApi already surfaced the error */ });
   lastShownOccurrence = occ;
+  refreshGrammarPanel();
+  updateQuizPanel(occ);
 
   // Lit words take the first singer's colour from groups.json (the CSS default blue when unknown).
   el("occurrenceLine").style.removeProperty("--singer-color");
@@ -388,9 +1253,37 @@ function renderOccurrenceRow(detail) {
   }).catch(() => {});
 }
 
-function drawLyricLine(pieces) {
+// Kana above kanji while a clip plays - HIDDEN by default so the line can be used for memorisation; the choice is kept for
+// the session. The row always takes its space (visibility, not display), so the line never jumps when a clip starts.
+function kanaShown() {
+  try { return sessionStorage.getItem("showKana") === "1"; } catch (e) { return false; }
+}
+
+function applyKanaToggle() {
+  el("occurrenceLine").classList.toggle("kana-on", el("kanaToggle").checked);
+}
+
+// Where in the clip (0..1) a syllable starts, for click-to-play (the word's own playFraction covers its first syllable).
+function syllableFraction(startChunk) {
+  const occ = lastShownOccurrence;
+  return occ ? Math.min(1, Math.max(0, (startChunk - occ.startChunk) / Math.max(1, occ.endChunk - occ.startChunk))) : 0;
+}
+
+function makeSyllableSpan(label, startChunk, className, endChunk) {
+  const syl = document.createElement("span");
+  syl.className = className;
+  syl.textContent = label;
+  karaokeWords.push({ span: syl, startChunk, endChunk, state: "off" });
+  return syl;
+}
+
+function drawLyricLine(pieces, estimated = false) {
   const line = el("occurrenceLine");
+  line.title = estimated ? "Syllable times are an estimate - tap along to fix them" : "";
+  line.classList.toggle("est", estimated);
   line.textContent = "";
+  // The wipe needs a real END time. Estimated syllables only pop: a wipe over a guessed length would look sure of itself.
+  const endOf = (x) => (estimated || typeof x.endChunk !== "number" ? undefined : x.endChunk);
   karaokeWords = [];
   let lastFraction = 0;
   let lastExact = false;
@@ -401,8 +1294,35 @@ function drawLyricLine(pieces) {
     }
     const span = document.createElement("span");
     span.className = "tok";
-    span.textContent = seg.text;
     span.title = "Play from here (estimated position)";
+    // Syllables: from a syllable view of the timing (each lights on its own time), or the labels of the same word taken
+    // from it while a word take rules the times (they then light together with the word).
+    const syls = seg.syllables && seg.syllables.length ? seg.syllables
+      : (seg.kanaLabels ? seg.kanaLabels.map((label) => ({ label, startChunk: seg.startChunk })) : null);
+    const joined = syls ? syls.map((x) => x.label).join("") : "";
+    const splitKana = !!syls && syls.length > 1 && seg.text === joined;      // a kana word: lights syllable by syllable
+    const kanaAbove = !!syls && seg.text !== joined && /[\u4e00-\u9fff]/.test(seg.text);   // a kanji word: kana over it
+    if (splitKana) {
+      span.classList.add("split");
+      syls.forEach((x, k) => {
+        const syl = makeSyllableSpan(x.label, x.startChunk, "syl", endOf(x));
+        syl.addEventListener("click", (event) => {
+          if (k === 0 || String(window.getSelection()).length) return;      // the first syllable is the word's own click
+          event.stopPropagation();
+          playOccurrenceAudio(syllableFraction(x.startChunk), false);
+        });
+        span.appendChild(syl);
+      });
+    } else if (kanaAbove) {
+      span.classList.add("has-kana", "inner");        // the kana row and the written word light themselves
+      const kana = document.createElement("span");
+      kana.className = "kana";
+      syls.forEach((x) => kana.appendChild(makeSyllableSpan(x.label, x.startChunk, "syl", endOf(x))));
+      span.append(kana, makeSyllableSpan(seg.text, seg.startChunk, "syl", endOf(seg)));
+    } else {
+      span.textContent = seg.text;
+    }
+    if (splitKana) span.classList.add("inner");
     // playFraction (pause-aware timing) already includes a lead-in that never reaches back into the
     // previous line; the plain-estimate fallback has none, so it gets the default lead.
     const exact = seg.playFraction !== undefined;
@@ -413,7 +1333,8 @@ function drawLyricLine(pieces) {
     });
     line.appendChild(span);
     // Only words with real chunk info (core/karaoke_timing) can light up; the plain-estimate fallback has none.
-    karaokeWords.push({ span, startChunk: seg.startChunk, lit: false });
+    // A kana word that lights syllable by syllable has no word-level light of its own.
+    if (!splitKana && !kanaAbove) karaokeWords.push({ span, startChunk: seg.startChunk, endChunk: endOf(seg), state: "off" });
     lastFraction = from;
     lastExact = exact;
   }
@@ -421,6 +1342,24 @@ function drawLyricLine(pieces) {
   el("playLastWordBtn").dataset.exact = lastExact ? "1" : "";
   if (karaokePlay) paintKaraoke(currentKaraokeChunk());   // a redraw mid-clip (timing arrived late) keeps the lit state
 }
+
+// Copying part of the lyric: every word is its own element (and a kanji word is a flex column with the kana row above
+// it), so the browser's own copy puts a line break after each word. Rebuild the text from the selected DOM instead -
+// words joined with nothing between them, the kana row left out - so the only line breaks are the ones in the lyric.
+function lyricTextOfRange(range) {
+  const fragment = range.cloneContents();
+  fragment.querySelectorAll(".kana").forEach((node) => node.remove());
+  return fragment.textContent;
+}
+
+document.addEventListener("copy", (event) => {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return;
+  const range = selection.getRangeAt(0);
+  if (!el("occurrenceLine").contains(range.commonAncestorContainer)) return;   // only a selection inside the lyric
+  event.clipboardData.setData("text/plain", lyricTextOfRange(range));
+  event.preventDefault();
+});
 
 // Karaoke highlight (K1 + K2, .claude/KARAOKE_PLAN.md). The audio plays in the Python process, so the page runs its
 // own clock from what playOccurrenceAudio returns (Karaoke.chunkAt). Each word lights when the clock reaches its
@@ -439,11 +1378,17 @@ function currentKaraokeChunk() {
 
 function paintKaraoke(chunk) {
   for (const w of karaokeWords) {
-    const lit = Karaoke.isLit(w.startChunk, chunk);
-    if (lit !== w.lit) {                      // toggle only on a state change
-      w.lit = lit;
-      w.span.classList.toggle("lit", lit);
+    // "off" (not sung yet) -> "wipe" (being sung: the fill sweeps across, math in Karaoke.wipeProgress) -> "on" (lit to
+    // the end of the clip). Words without an end time (estimates) skip "wipe" and pop.
+    const p = Karaoke.wipeProgress(w.startChunk, w.endChunk, chunk);
+    const state = p === null ? (Karaoke.isLit(w.startChunk, chunk) ? "on" : "off") : (p >= 1 ? "on" : p > 0 ? "wipe" : "off");
+    if (state !== w.state) {                  // toggle only on a state change
+      w.state = state;
+      w.span.classList.toggle("lit", state === "on");
+      w.span.classList.toggle("wiping", state === "wipe");
+      if (state !== "wipe") w.span.style.removeProperty("--p");
     }
+    if (state === "wipe") w.span.style.setProperty("--p", (p * 100).toFixed(1) + "%");   // the one thing that moves per frame
   }
   if (karaokeOnFrame) karaokeOnFrame(chunk);
   el("occurrenceLine").classList.toggle("playing", chunk !== null);   // unsung words dim only while a clip runs
@@ -575,7 +1520,7 @@ function insertPauseGlyph() {
 // and removes the human reaction lag (saveTaps) from the taps on exact row-start words.
 const tap = { timing: null, take: null, chips: [], phase: "idle", countTimer: 0, token: 0, unit: "syllable", rate: 1,
               preview: null, replayStarts: null, edit: null };
-const LATIN_UNIT = /^[A-Za-z]+$/;
+const LATIN_UNIT = /^[A-Za-z]+(?:['’][A-Za-z]+)*$/;
 const HELD_BEAT = /^ー$/;
 
 // With "tap ー っ ん" off, those beats are never asked for: the take steps over them (they keep their estimate).
@@ -628,6 +1573,16 @@ function renderTapChips(timing) {
         group.appendChild(chip);
         tap.chips.push(chip);
       }
+      if (seg.squeeze) {
+        const btn = document.createElement("span");
+        btn.className = "tap-squeeze" + (seg.squeeze === "on" ? " on" : "");
+        btn.dataset.word = seg.text;
+        btn.textContent = "∩";
+        btn.title = seg.squeeze === "on"
+          ? `The last vowel of ${seg.text} is sung squeezed into the syllable before it (listed in data/compressed_words.txt). Click to remove it from the list.`
+          : `Click if the last vowel of ${seg.text} is sung squeezed into the syllable before it (nai, tai, ai): it will be skipped when tapping, for every song.`;
+        group.appendChild(btn);
+      }
       line.appendChild(group);
       continue;
     }
@@ -663,6 +1618,7 @@ function setTapPhase(phase) {
   tap.phase = phase;
   const recording = phase === "count" || phase === "record";
   tapEl("tapStart").hidden = recording;
+  tapEl("tapCancel").hidden = !recording;
   tapEl("tapStart").textContent = phase === "idle" ? "Start take" : "Retake";
   tapEl("tapReplay").hidden = recording || !tap.edit;
   tapEl("tapClear").hidden = !(tap.timing && tap.timing.tapStatus === "ok" && tap.timing.tapUnit === tap.unit) || recording;
@@ -713,9 +1669,10 @@ function updateNudgeBar() {
 function describeSavedTake(timing) {
   if (timing.tapStatus === "ok") {
     const other = timing.tapUnit !== tap.unit ? ` (it is a ${timing.tapUnit} take; you are viewing ${tap.unit}s)` : "";
-    return `A saved ${timing.tapUnit} take is applied to this card${other} - ${Math.round(timing.tapLag * 40)} ms of tap lag was removed.`;
+    const edited = timing.tapRemapped ? ` The words were edited since: ${timing.tapDropped} tapped word(s) lost their tap (re-tap them); the rest were carried over.` : "";
+    return `A saved ${timing.tapUnit} take is applied to this card${other} - ${Math.round(timing.tapLag * 40)} ms of tap lag was removed.${edited}`;
   }
-  if (timing.tapStatus === "stale") return "A saved take exists but the words changed since (pause or kanji split edited), so it is NOT applied. Tap again to replace it.";
+  if (timing.tapStatus === "stale") return "A saved take exists but the words changed since and none of its tapped words survive, so it is NOT applied. Tap again to replace it.";
   return "No saved take: word times inside a row are an even-tempo estimate.";
 }
 
@@ -941,6 +1898,7 @@ function showCountBeat(text) {
 }
 
 async function beginTake() {
+  if (!guardUnsavedTake("retake")) return;                        // a new take would replace the unsaved one
   cancelTapTimers();
   stopPlayback();
   const token = tap.token;
@@ -981,6 +1939,18 @@ async function beginTake() {
   if (token !== tap.token) return;
   karaokeOnEnd = () => finishTake();               // the clip ran out: whatever was not tapped stays estimated
   setTimeout(() => { if (token === tap.token && tap.phase === "record") tapEl("tapCount").textContent = ""; }, 500);
+}
+
+// Throw a take away mid-way (count-in or recording): nothing is saved, the audio stops, and the dialog goes back to
+// where it was before Start take - a saved take, if any, is shown again - ready for an instant retry.
+async function cancelTake() {
+  if (!tapRecording()) return;
+  cancelTapTimers();
+  stopPlayback();
+  tapEl("tapCount").textContent = "";
+  tap.take = null;
+  await loadTapTiming();
+  tapEl("tapResult").textContent = "Take cancelled - nothing was saved.";
 }
 
 // Does the take agree with the label rows? Each row's first beat should land on the row start (gap ~0 once your
@@ -1026,9 +1996,19 @@ async function finishTake() {
 }
 
 function onTapKey(event) {
+  if (el("tapUnsavedDialog").open) return;                        // the warning has its own buttons and Esc
   if (tapEl("tapDialog").open && !tapRecording() && handleNudgeKey(event)) return;
+  if (tapEl("tapDialog").open && event.code === "Escape" && !tapRecording() && tapUnsaved()) {
+    event.preventDefault();                                       // Esc must not silently drop a take either
+    guardUnsavedTake("close");
+    return;
+  }
   if (!tapEl("tapDialog").open || (tap.phase !== "record" && tap.phase !== "count")) return;
-  if (event.code === "Escape") return;             // the dialog's own close
+  if (event.code === "Escape") {                   // Esc while recording = cancel the take, not close the dialog
+    event.preventDefault();
+    cancelTake();
+    return;
+  }
   event.preventDefault();
   if (event.repeat || tap.phase !== "record") return;
   if (event.code === "Space") {
@@ -1072,8 +2052,7 @@ async function saveNudgedTake() {
   setTapPhase("idle");
   tapEl("tapStart").textContent = "Retake";
   showTapShifts();
-  const card = currentCard();
-  renderOccurrenceRow(card ? await getDetail(card) : null);
+  renderOccurrenceRow(await currentOccurrenceDetail());
 }
 
 async function saveTapTake() {
@@ -1100,9 +2079,35 @@ async function saveTapTake() {
   showTapShifts();
   tapEl("tapSave").hidden = true;
   tapEl("tapStart").textContent = "Retake";
-  const card = currentCard();
-  const detail = card ? await getDetail(card) : null;
+  const detail = await currentOccurrenceDetail();
   renderOccurrenceRow(detail);                     // the card behind now highlights from the saved take
+}
+
+// Unsaved work in the tap dialog: a finished take that was never kept, or nudges that were never saved. Closing (Close,
+// Esc) or starting another take would lose it, so those ask first.
+function tapUnsaved() {
+  if (tapRecording()) return false;
+  if (tap.phase === "done" && tap.take && tap.take.tappedCount() > 0) return true;
+  return !!(tap.edit && tap.edit.dirty);
+}
+
+function tapUnsavedWhat() {
+  return tap.phase === "done" && tap.take && tap.take.tappedCount() > 0
+    ? `a finished take (${tap.take.tappedCount()} taps)` : "nudges you made to the saved take";
+}
+
+// Returns true when it is fine to go on (nothing to lose); otherwise opens the warning and returns false.
+function guardUnsavedTake(afterSave) {
+  if (!tapUnsaved()) return true;
+  tapEl("tapUnsavedText").textContent = `Not saved yet: ${tapUnsavedWhat()}. Continuing now will lose that work.`
+    + " Save it first - or discard it on purpose.";
+  tap.afterSave = afterSave;
+  el("tapUnsavedDialog").showModal();
+  return false;
+}
+
+function requestTapClose() {
+  if (guardUnsavedTake("close")) el("tapDialog").close();
 }
 
 async function clearTapTake() {
@@ -1119,8 +2124,7 @@ async function clearTapTake() {
   tapEl("tapStatus").textContent = describeSavedTake(tap.timing);
   tapEl("tapResult").textContent = "Saved take cleared.";
   setTapPhase("idle");
-  const card = currentCard();
-  const detail = card ? await getDetail(card) : null;
+  const detail = await currentOccurrenceDetail();
   renderOccurrenceRow(detail);
 }
 
@@ -1180,15 +2184,12 @@ async function savePauseEditor() {
     return;
   }
   el("pauseEditDialog").close();
-  const card = currentCard();
-  const detail = card ? await getDetail(card) : null;
+  const detail = await currentOccurrenceDetail();
   renderOccurrenceRow(detail);           // re-fetches the timing, which now sees the new markers
 }
 
 async function playOccurrenceAudio(startFraction = 0, exact = false, rate = 1) {
-  const card = currentCard();
-  if (!card) return;
-  const detail = await getDetail(card);
+  const detail = await currentOccurrenceDetail();
   const occ = detail && detail.occurrence;
   if (!occ) return;
   stopKaraoke();
@@ -1210,15 +2211,16 @@ async function loadNextStudyCard() {
 function applyModeVisibility() {
   const browse = state.mode === "browse";
   const triage = state.mode === "triage";
-  el("browseFilters").hidden = !browse;
-  el("browseNav").hidden = !browse;
-  el("reshuffleBtn").hidden = !browse;
-  if (!browse) el("songWords").hidden = true;
-  el("triagePanel").hidden = !triage;
-  // The study-card chrome is meaningless on the triage list.
-  el("queueBadge").hidden = triage;
-  el("studyActions").hidden = triage;
-  if (triage) {
+  const drill = state.filters.track === "grammar";     // the Grammar quiz has no queue, so none of the queue chrome applies
+  el("browseFilters").hidden = !browse || drill;
+  el("browseNav").hidden = !browse || drill;
+  el("reshuffleBtn").hidden = !browse || drill;
+  if (!browse || drill) el("songWords").hidden = true;
+  el("triagePanel").hidden = !triage || drill;
+  // The study-card chrome is meaningless on the triage list and on the Grammar quiz.
+  el("queueBadge").hidden = triage || drill;
+  el("studyActions").hidden = triage || drill;
+  if (triage || drill) {
     el("standardView").hidden = true;
     el("clozePanel").hidden = true;
     setRatingRowVisible(false);
@@ -1283,6 +2285,7 @@ async function afterCardHandled(card, suspended) {
     await loadNextStudyCard();
   } else {
     card.suspended = suspended;
+    if (!suspended) card.known = true;   // markCurrentKnown() passes false; suspend passes true
     updateSuspendButton();
   }
 }
@@ -1290,10 +2293,18 @@ async function afterCardHandled(card, suspended) {
 function updateSuspendButton() {
   const card = currentCard();
   el("suspendBtn").textContent = card && card.suspended ? "Unsuspend" : "Suspend";
+  // Show which words are already marked known (and not yet really reviewed) - otherwise they are
+  // indistinguishable from an Easy-rated word, which only waits ~8 days.
+  const known = !!(card && card.known);
+  const btn = el("knownBtn");
+  btn.textContent = known ? "✓ Marked known" : "I already know this";
+  btn.classList.toggle("is-known", known);
+  btn.title = known ? "Already marked known - it comes back once, in about 2 months, as a check." : "";
 }
 
 async function loadQueue() {
   applyModeVisibility();
+  if (state.filters.track === "grammar") return render();
   if (state.mode === "triage") return loadTriage();
   if (state.mode === "study") return loadNextStudyCard();
   const f = state.filters;
@@ -1550,6 +2561,18 @@ function updateAmbiguousFilterVisibility() {
 }
 
 function wireControls() {
+  el("grammarPanel").addEventListener("toggle", refreshGrammarPanel);
+  el("explainBtn").addEventListener("click", explainCurrentLine);
+  el("quizGradeBtn").addEventListener("click", gradeCurrentTranslation);
+  el("quizProgressBtn").addEventListener("click", openQuizProgress);
+  el("triedBadge").addEventListener("click", openQuizFromBadge);
+  el("quizProgressClose").addEventListener("click", () => el("quizProgressDialog").close());
+  el("quizInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      gradeCurrentTranslation();
+    }
+  });
   document.querySelectorAll('input[name="language"]').forEach((r) =>
     r.addEventListener("change", (e) => {
       state.filters.language = e.target.value;
@@ -1628,24 +2651,72 @@ function wireControls() {
   el("reloadBtn").addEventListener("click", loadQueue);
 
   el("playAudioBtn").addEventListener("click", () => playOccurrenceAudio(0));
+  el("kanaToggle").checked = kanaShown();
+  applyKanaToggle();
+  el("kanaToggle").addEventListener("change", () => {
+    try { sessionStorage.setItem("showKana", el("kanaToggle").checked ? "1" : ""); } catch (e) { /* private mode: just this page */ }
+    applyKanaToggle();
+  });
+  const sizeSlider = el("lineSizeSlider");
+  const applyLineSize = () => el("occurrenceLine").style.setProperty("--line-size", sizeSlider.value + "em");
+  try { const saved = parseFloat(localStorage.getItem("lineSize")); if (saved >= 1 && saved <= 4) sizeSlider.value = saved; } catch (e) { /* default size */ }
+  applyLineSize();
+  sizeSlider.addEventListener("input", () => {
+    applyLineSize();
+    try { localStorage.setItem("lineSize", sizeSlider.value); } catch (e) { /* private mode: just this page */ }
+  });
   el("editPausesBtn").addEventListener("click", openPauseEditor);
   el("tapAlongBtn").addEventListener("click", openTapAlong);
   el("tapStart").addEventListener("click", beginTake);
+  el("tapCancel").addEventListener("click", cancelTake);
   el("tapSave").addEventListener("click", saveTapTake);
   el("tapReplay").addEventListener("click", replayTake);
   el("tapClear").addEventListener("click", clearTapTake);
-  el("tapClose").addEventListener("click", () => el("tapDialog").close());
-  el("tapLine").addEventListener("click", (event) => {
+  el("tapClose").addEventListener("click", requestTapClose);
+  el("tapUnsavedKeep").addEventListener("click", () => el("tapUnsavedDialog").close());
+  el("tapUnsavedDiscard").addEventListener("click", () => {
+    el("tapUnsavedDialog").close();
+    tap.take = null;                                    // nothing left to lose: the dialog may close / the next take may start
+    if (tap.edit) tap.edit.dirty = false;
+    tap.phase = "idle";
+    if (tap.afterSave === "retake") loadTapTiming().then(beginTake);
+    else el("tapDialog").close();
+  });
+  el("tapUnsavedSave").addEventListener("click", async () => {
+    await saveTapTake();
+    if (tapUnsaved()) return;                           // the save failed: its error is showing, stay on the warning
+    el("tapUnsavedDialog").close();
+    if (tap.afterSave === "retake") beginTake();
+    else el("tapDialog").close();
+  });
+  el("tapLine").addEventListener("click", async (event) => {
+    const squeeze = event.target.closest(".tap-squeeze");
+    if (squeeze) {
+      if (tapRecording()) return;
+      if (tapUnsaved()) { setTapError("Save or discard your take first - changing the squeezed words reloads the line."); return; }
+      const res = await window.pywebview.api.setCompressedWord(squeeze.dataset.word, !squeeze.classList.contains("on"));
+      if (!res.ok) { setTapError(res.error); return; }
+      await loadTapTiming();
+      return;
+    }
     const chip = event.target.closest(".tap-chip");
     if (chip) selectBeat(tap.chips.indexOf(chip));
   });
   el("tapNudge").querySelectorAll("button[data-nudge]").forEach((btn) =>
     btn.addEventListener("click", () => { nudgeSelected(Number(btn.dataset.nudge)); el("tapDialog").focus(); }));
   el("tapNudgeReset").addEventListener("click", () => { nudgeSelected(null); el("tapDialog").focus(); });
-  el("tapDialog").addEventListener("cancel", (event) => {     // Esc deselects a picked beat before it closes the dialog
+  el("tapDialog").addEventListener("cancel", (event) => {     // Esc cancels a take in progress, or deselects a beat, before it closes the dialog
+    if (tapRecording()) {
+      event.preventDefault();
+      cancelTake();
+      return;
+    }
     if (tap.edit && tap.edit.selected !== null) {
       event.preventDefault();
       selectBeat(tap.edit.selected);
+    } else if (tapUnsaved()) {
+      event.preventDefault();
+      guardUnsavedTake("close");
     }
   });
   document.querySelectorAll('#tapDialog input[name="tapUnit"]').forEach((box) => box.addEventListener("change", () => {
@@ -1655,7 +2726,10 @@ function wireControls() {
   document.querySelectorAll('#tapDialog input[name="tapRate"]').forEach((box) => box.addEventListener("change", () => {
     tap.rate = Number(box.value);
   }));
-  el("tapDialog").addEventListener("close", () => { cancelTapTimers(); stopPlayback(); tap.phase = "idle"; });
+  el("tapDialog").addEventListener("close", () => {
+    cancelTapTimers(); stopPlayback(); tap.phase = "idle";
+    if (tapOnly) window.pywebview.api.closeWindow();     // the window exists only for this dialog
+  });
   document.addEventListener("keydown", onTapKey, true);
   el("pauseEditInsert").addEventListener("click", insertPauseGlyph);
   el("pauseEditSplitKanji").addEventListener("click", splitKanjiAtCursor);
@@ -1683,10 +2757,66 @@ function wireControls() {
   el("triageSelectNone").addEventListener("click", () => setAllTriage(false));
 
   el("revealBtn").addEventListener("click", revealCloze);
+
+  el("drillNext").addEventListener("click", loadDrillQuestion);
+  el("drillCheck").addEventListener("click", submitDrillAnswer);
+  el("drillExplain").addEventListener("click", () => explainDrillForm(false));
+  el("drillInput").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;   // Enter that confirms an IME conversion
+    e.preventDefault();
+    if (state.drill.graded) loadDrillQuestion();
+    else submitDrillAnswer();
+  });
+  el("drillLevel").addEventListener("change", loadDrillQuestion);
+  el("drillStats").addEventListener("toggle", () => { if (el("drillStats").open) loadDrillStats(); });
+
+  el("questionPlayBtn").addEventListener("click", () => playQuestionClip(currentCard(), 1));
+  el("questionSlowBtn").addEventListener("click", () => playQuestionClip(currentCard(), 0.7));
+  try { el("questionAutoplay").checked = localStorage.getItem("questionAutoplay") !== "off"; } catch (e) { /* default: on */ }
+  el("questionAutoplay").addEventListener("change", (e) => {
+    try { localStorage.setItem("questionAutoplay", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+  });
+
+  try { state.clozeChoiceOn = localStorage.getItem("clozeChoice") !== "off"; } catch (e) { /* default: on */ }
+  el("clozeChoiceToggle").checked = state.clozeChoiceOn;
+  el("clozeChoiceToggle").addEventListener("change", (e) => {
+    state.clozeChoiceOn = e.target.checked;
+    try { localStorage.setItem("clozeChoice", state.clozeChoiceOn ? "on" : "off"); } catch (err) { /* this page only */ }
+    render();
+  });
+  document.addEventListener("keydown", (e) => {
+    const active = activeQuiz();
+    if (!active) return;
+    const tag = e.target.tagName;
+    if (tag === "TEXTAREA" || tag === "INPUT" || tag === "BUTTON" && e.key !== "Enter" && e.key !== " ") return;
+    if (document.querySelector("dialog[open]")) return;
+    const action = ChoiceQuiz.keyAction(e.key, { optionCount: active.quiz.choices.length, answered: state.choicePick !== null });
+    if (!action) return;
+    e.preventDefault();
+    if (action.type === "pick") pickChoice(active.quiz, action.index);
+    else if (active.kind === "drill") loadDrillQuestion();
+    else rate(ChoiceQuiz.grade(active.quiz, state.choicePick).suggestedRating);
+  });
 }
 
-window.addEventListener("pywebviewready", () => {
+// Tap-only window: show just the tap dialog for the lyric the Tk app asked about.
+async function startTapOnly(request) {
+  state.filters.language = request.language;
+  tapOnly = { occurrence: request.occurrence };
+  document.body.classList.add("tap-only");
+  document.title = `Tap along - ${request.occurrence.song}`;
+  renderOccurrenceRow({ occurrence: request.occurrence });
+  await openTapAlong();
+  if (!el("tapDialog").open) window.pywebview.api.closeWindow();   // no audio span: nothing to tap
+}
+
+window.addEventListener("pywebviewready", async () => {
   wireControls();
+  const startup = await window.pywebview.api.getStartupRequest();
+  if (startup.ok && startup.data) {
+    startTapOnly(startup.data);
+    return;
+  }
   updateAmbiguousFilterVisibility();
   loadSongs().then(loadQueue);
 });

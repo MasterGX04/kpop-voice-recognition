@@ -84,6 +84,17 @@ def getLinkedWords(language: str, vocab_id: int) -> list:
         conn.close()
 
 
+def _kanjiChinese(lemma: str) -> list:
+    """lookupKanjiChinese() for each distinct kanji of `lemma`, in order (kana are skipped)."""
+    from core.kanji_reference import lookupKanjiChinese
+    seen, out = set(), []
+    for ch in lemma or "":
+        if "一" <= ch <= "鿿" and ch not in seen:
+            seen.add(ch)
+            out.append(lookupKanjiChinese(ch))
+    return out
+
+
 def getCognateBridge(language: str, vocab_id: int) -> dict:
     """
     Three-way Japanese Kanji / Korean Hanja / Chinese-source comparison for a Sino-vocabulary word
@@ -154,7 +165,10 @@ def getCognateBridge(language: str, vocab_id: int) -> dict:
             predictedKorean = None if korean else lookupHangulCognate(lemma, category)
 
             return {"cognateForm": cognateForm, "japanese": japanese, "korean": korean,
-                    "chinese": chinese, "predictedKorean": predictedKorean}
+                    "chinese": chinese, "predictedKorean": predictedKorean,
+                    # A native (kun'yomi) word has no Chinese cognate as a whole, but its kanji are Chinese words:
+                    # each one's Mandarin reading and sense (眠 mian2 "to sleep"). Empty for a cognate word.
+                    "kanjiChinese": [] if cognateForm else _kanjiChinese(lemma)}
 
         elif language == "ko":
             row = conn.execute("SELECT lemma FROM vocab_ko WHERE id = ?", (vocab_id,)).fetchone()

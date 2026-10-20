@@ -6,7 +6,7 @@ using kiwipiepy instead of fugashi. Design reference: .claude/KOREAN_GRAMMAR_BRE
 """
 
 from core.korean_utils import getKiwi
-from core.korean_dictionary import lookupKoreanMeaning
+from core.korean_dictionary import lookupKoreanMeaning, allEntries, wikiPosForTag
 from core.korean_hanja import lookupHanja
 
 # Sejong-tagset punctuation (SF/SP/SS/SE/SO/SW) carries no grammar of its own and is skipped
@@ -130,6 +130,16 @@ _FUNCTION_GLOSSES = {
     # gloss ("under a situation") plus noise Hanja candidates for a single grammatical suffix.
     "XSA": {"하": "-하다: adjective-forming suffix (e.g. 평온+하다, \"to be tranquil\")"},
     "XSV": {"하": "-하다: verb-forming suffix (e.g. 공부+하다, \"to study\")"},
+    # XSN - noun-attached suffixes. Without this, a plural 들 (말들 "words") fell through to the content
+    # path and was glossed as the unrelated noun 들 "meadow, field" (no suffix entry exists for it, so the
+    # POS match failed and the lookup fell back to the first same-spelled entry).
+    "XSN": {
+        "들": "plural marker (-s): 말들 = \"words\"",
+        "님": "honorific title suffix (Mr./Ms./-nim)",
+        "적": "-ic / -al (makes a noun describe something)",
+        "씩": "each / at a time (distributive)",
+        "쯤": "about / around (approximately)",
+    },
     # XSM - adverbializer suffix (히/이), the -하다 suffix's sibling for forming adverbs instead of
     # adjectives/verbs (따뜻+이/히 -> 따뜻이/따뜻히 "warmly"). Same real gap as XSA/XSV: without
     # this, a bare XSM token fell into the ordinary content path and got looked up as if it were
@@ -141,7 +151,7 @@ _FUNCTION_GLOSSES = {
 }
 
 _FUNCTION_TAG_PREFIXES = ("J", "E")
-_FUNCTION_TAGS = {"VX", "VCP", "VCN", "XSA", "XSV", "XSM"}
+_FUNCTION_TAGS = {"VX", "VCP", "VCN", "XSA", "XSV", "XSM", "XSN"}
 
 # XR (bound root) + one of these suffix tags, when the suffix's own lemma is exactly "하", means
 # the citation form actually being used is the composed adjective/verb (나른+하다 -> "languid"),
@@ -330,6 +340,26 @@ def _resolveHanja(token):
     return hanja
 
 
+def _otherMeanings(lemma, tag, chosen, limit=3):
+    """
+    Short glosses of the OTHER same-part-of-speech dictionary entries spelled like `lemma` (말: "speech"
+    is shown, but also "horse", "end", ...). Kiwi tags every 말 as the same plain noun, so the parser cannot
+    tell which one a lyric means - showing the others keeps the first-listed entry from looking like the
+    only possibility. Empty when the word has one meaning.
+    """
+    if chosen.get("status") != "found":
+        return []
+    wikiPos = wikiPosForTag(tag)
+    others = []
+    for entry in allEntries(lemma):
+        if wikiPos and entry["pos"] != wikiPos:
+            continue
+        if entry["gloss"] == chosen["gloss"] or not entry["gloss"]:
+            continue
+        others.append(entry["gloss"][0])
+    return others[:limit]
+
+
 def _contentEntry(token, nextToken=None) -> dict:
     resolvedLemma, result = _resolveGloss(token, nextToken)
     gloss = "; ".join(result["gloss"][:2]) if result["status"] == "found" else None
@@ -354,7 +384,8 @@ def _contentEntry(token, nextToken=None) -> dict:
     # that caller doesn't re-run (and potentially fail to reproduce) the same fallback logic - see
     # analyzeKoreanSelection's own comment on why it stopped re-deriving from scratch.
     return {"surface": token.form, "lemma": resolvedLemma, "tag": token.tag, "role": "content",
-            "gloss": gloss, "hanja": hanja, "meaning": result}
+            "gloss": gloss, "hanja": hanja, "meaning": result,
+            "alternates": _otherMeanings(resolvedLemma, token.tag, result)}
 
 
 def _functionEntry(token) -> dict:
@@ -381,9 +412,11 @@ def _mergeGroup(text, group):
     end = max(t.start + t.len for t in tokens)
     surface = text[start:end]
 
+    tags = "+".join(e["tag"] for e in entries)   # every morpheme's tag, for role labels (merged "tag" is content-only)
+
     if len(entries) == 1:
         merged = dict(entries[0])
-        merged["surface"] = surface
+        merged.update({"surface": surface, "start": start, "end": end, "tags": tags})
         return merged
 
     isContent = any(e["role"] == "content" for e in entries)
@@ -404,12 +437,16 @@ def _mergeGroup(text, group):
 
     return {
         "surface": surface,
+        "start": start,
+        "end": end,
+        "tags": tags,
         "lemma": "+".join(e["lemma"] for e in lemmaSource),
         "tag": "+".join(e["tag"] for e in lemmaSource),
         "role": "content" if isContent else "function",
         "gloss": " + ".join(glossParts) if glossParts else None,
         "hanja": hanjaSource["hanja"] if hanjaSource else None,
         "meaning": hanjaSource["meaning"] if hanjaSource else None,
+        "alternates": hanjaSource.get("alternates", []) if hanjaSource else [],
     }
 
 
@@ -463,3 +500,62 @@ def breakdownLine(text: str) -> list:
         groupEnd = tokenEnd if groupEnd is None else max(groupEnd, tokenEnd)
 
     return [_mergeGroup(text, group) for group in groups]
+
+
+# Role label for a word, from the LAST morpheme's tag (and lemma) - what the ending of an eojeol (a
+# space-separated Korean word) does in the sentence. Display only, like core.grammar_breakdown's labels.
+_TAG_ROLE_LABELS = {
+    "JKS": "Subject",
+    "JKO": "Object",
+    "JKG": "Possessive (modifies the next noun)",
+    "JKB": "Location / time / means",
+    "JKC": "Complement",
+    "JKV": "Calling out to someone",
+    "JKQ": "Quotation",
+    "JX": "Topic / contrast",
+    "JC": "Connects nouns (and / with)",
+    "EF": "Predicate (ends the sentence)",
+    "ETM": "Describes the next noun",
+    "EC": "Connects to the next clause",
+    "ETN": "Turned into a noun",
+    "EP": "Tense / honorific",
+}
+_LABEL_BY_LEMMA = {("JX", "도"): "Also", ("JKB", "처럼"): "Like / similar to", ("JKB", "에게"): "To someone"}
+
+
+def _labelForWord(entries):
+    last = entries[-1]
+    tags = (last.get("tags") or last["tag"]).split("+")
+    lastTag = tags[-1]
+    lastLemma = last["lemma"].split("+")[-1]
+    return _LABEL_BY_LEMMA.get((lastTag, lastLemma)) or _TAG_ROLE_LABELS.get(lastTag)
+
+
+def groupIntoChunks(entries: list, text: str) -> list:
+    """
+    Group breakdownLine()'s flat morpheme entries into one chunk per eojeol - the space-separated
+    written word, which is how a Korean sentence is actually read (하나의 | 숨결에 | 담기엔 | ...) - the
+    same shape core.grammar_breakdown.groupIntoChunks() gives Japanese: {"surface", "head", "tail",
+    "label"}, `head` the word's first morpheme, `tail` the rest, `label` the word's job in the sentence
+    (Subject/Object/Predicate/...) from its final particle or ending. `text` is the string breakdownLine()
+    was given: each entry carries start/end offsets into it, and a gap with whitespace starts a new word.
+    """
+    chunks, current, previousEnd = [], None, None
+    for entry in entries:
+        newWord = current is None or (previousEnd is not None and text[previousEnd:entry["start"]].strip() == ""
+                                      and text[previousEnd:entry["start"]] != "")
+        if newWord:
+            current = []
+            chunks.append(current)
+        current.append(entry)
+        previousEnd = entry["end"]
+
+    result = []
+    for words in chunks:
+        result.append({
+            "surface": "".join(e["surface"] for e in words),
+            "head": words[0],
+            "tail": words[1:],
+            "label": _labelForWord(words),
+        })
+    return result

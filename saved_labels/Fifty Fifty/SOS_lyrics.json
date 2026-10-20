@@ -10,6 +10,8 @@
         "startChunk": 1462,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "482908a0-8c00-4958-b3ab-4b3c6b9ccdd8",
+        "linkedLabel": null
     }
 ]

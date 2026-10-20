@@ -179,7 +179,8 @@ _CARD_COLUMNS = (
     "v.id, v.lemma, v.lemma_reading, v.surface, v.category, v.meaning_json, "
     "v.cognate_form, v.cognate_pinyin, v.cognate_gloss_json, v.mnemonic_pinyin_json, "
     "(SELECT s.meaning_suspended AND s.reading_suspended AND s.cloze_suspended "
-    "FROM srs_card_ja s WHERE s.vocab_ja_id = v.id)"
+    "FROM srs_card_ja s WHERE s.vocab_ja_id = v.id), "
+    f"(SELECT {vocab_store.knownSql('s')} FROM srs_card_ja s WHERE s.vocab_ja_id = v.id)"
 )
 
 
@@ -191,6 +192,7 @@ def _rowToCard(r) -> dict:
         "cognateGloss": json.loads(r[8]) if r[8] else None,
         "mnemonicPinyin": json.loads(r[9]) if r[9] else None,
         "suspended": bool(r[10]),
+        "known": bool(r[11]),
     }
 
 
@@ -206,7 +208,7 @@ def getDueCards(track: str, limit: int = 20) -> list:
         rows = conn.execute(
             f"""SELECT {_CARD_COLUMNS}
                 FROM srs_card_ja s JOIN vocab_ja v ON v.id = s.vocab_ja_id
-                WHERE s.{dueCol} <= ? ORDER BY s.{dueCol} ASC LIMIT ?""",
+                WHERE s.{dueCol} <= ? AND s.{track}_suspended = 0 ORDER BY s.{dueCol} ASC LIMIT ?""",
             (now(), limit),
         ).fetchall()
         return [_rowToCard(r) for r in rows]

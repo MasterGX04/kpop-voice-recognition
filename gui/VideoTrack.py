@@ -1002,6 +1002,9 @@ class VideoTrackItem(TrackItem):
                 frame = frameQueue.get()
                 if frame is None:
                     break
+                # VideoWriter silently drops frames whose size differs from the opened size
+                if frame.shape[1] != width or frame.shape[0] != height:
+                    frame = cv2.resize(frame, (width, height))
                 out.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
             out.release()
         except Exception as e:
@@ -1018,13 +1021,32 @@ class VideoTrackItem(TrackItem):
         )
     
     def _getWavDurationMs(self, wavPath: str) -> int:
-        # Fast, no ffprobe required (works for .wav)
-        with wave.open(wavPath, "rb") as wf:
-            frames = wf.getnframes()
-            rate = wf.getframerate()
-            if rate <= 0:
-                return 0
-            return int((frames / float(rate)) * 1000.0)
+        """Duration of the source audio in ms. Name is historical: handles any format ffmpeg can read.
+        .wav is read directly (fast); anything wave can't parse (mp3/flac/m4a, float or 24-bit wav)
+        goes through ffprobe, and failing that the already-loaded playback audio length is used."""
+        try:
+            with wave.open(wavPath, "rb") as wf:
+                frames = wf.getnframes()
+                rate = wf.getframerate()
+                if rate > 0:
+                    return int((frames / float(rate)) * 1000.0)
+        except Exception:
+            pass
+
+        try:
+            done = subprocess.run(
+                [resourcePath("ffprobe.exe"), "-v", "error", "-show_entries", "format=duration",
+                 "-of", "default=noprint_wrappers=1:nokey=1", wavPath],
+                capture_output=True, text=True, timeout=30,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            )
+            seconds = float(done.stdout.strip())
+            if seconds > 0:
+                return int(seconds * 1000.0)
+        except Exception:
+            pass
+
+        return int(getattr(self.parent, "totalDurationMs", 0) or 0)
     
     def _restoreLiveVideoBindingAfterExport(self):
         # If export replaced the canvas image with _exportImgRef, point it back to tkImg.
@@ -1278,7 +1300,10 @@ class VideoTrackItem(TrackItem):
             unit="frame",
             leave=True,
             position=0,
-            dynamic_ncols=True
+            dynamic_ncols=True,
+            # Launched without a console (pythonw / double-click) sys.stderr is None and tqdm's first write crashed the
+            # whole export before a single frame was rendered.
+            disable=(sys.stderr is None)
         )
 
         try:
@@ -1381,7 +1406,13 @@ class VideoTrackItem(TrackItem):
                             out = Image.alpha_composite(base, overlay).convert("RGB")
                             rgbFrame = np.array(out, dtype=np.uint8)
 
-                        frameQueue.put(rgbFrame)
+                        # Don't block forever if the writer thread died with a full queue
+                        while writerThread.is_alive():
+                            try:
+                                frameQueue.put(rgbFrame, timeout=0.5)
+                                break
+                            except queue.Full:
+                                continue
                         goodFrames += 1
 
                 except Exception as e:
@@ -1404,11 +1435,13 @@ class VideoTrackItem(TrackItem):
 
             # Stop writer
             try:
-                frameQueue.put(None)
+                frameQueue.put(None, timeout=2)
             except Exception:
                 pass
+            # Let the writer drain queued frames up to the None sentinel; setting writerStop first
+            # made it quit early and truncate the tail of the video.
+            writerThread.join(timeout=60)
             writerStop.set()
-            writerThread.join(timeout=30)
 
             try:
                 self.parent._finishExportVideo()

@@ -1,0 +1,936 @@
+[
+    {
+        "lyricId": "24dbd23f-957b-4719-ab42-5b2cce7e63fc",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 486,
+            "endChunk": 548
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "君の香りがする\nこの道を辿って行く",
+        "romanization": "kimi no kaori ga suru\nkono michi o tadotte iku",
+        "english": "It smells like you\nThe road that I walk on",
+        "startChunk": 475,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1b351450-1841-405c-a682-292b9175e841",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 627,
+            "endChunk": 772
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "イヤホン差し込むこの鼓動に\n確かな想いがその先にある",
+        "romanization": "iyahon sashikomu kono kodō ni\ntashika na omoi ga sono saki ni aru",
+        "english": "I plug my earphone to my status\nMy true feelings lie beyond there",
+        "startChunk": 616,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2d3567de-9548-42d7-9b9a-3f79a11c4281",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 770,
+            "endChunk": 821
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "Oh baby why you far away？\n慣れない君がいないとなんかね",
+        "romanization": "Oh baby why you far away？\nnare nai kimi ga i nai to nankane",
+        "english": "Oh baby why you far away\nI can’t get used to you not being here",
+        "startChunk": 759,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dcb48f12-19b2-47c0-8982-88dc38b88bb6",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 899,
+            "endChunk": 937
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "何か足りない気がする\nずっと一緒に二人いたいだけなのに",
+        "romanization": "nan ka tari nai ki ga suru\nzutto issho ni futari itai dake na no ni",
+        "english": "I feel like something is missing\nI just want to be together with you always",
+        "startChunk": 888,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8d1bcba9-0b5f-4a96-aea5-62f9d761b603",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1035,
+            "endChunk": 1117
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "気付けば君はこのスマホの中だけで\nしか会えない目の前に現れて",
+        "romanization": "kizuke ba kimi wa kono sumaho no naka dake de\nshika ae nai me no mae ni araware te",
+        "english": "When I realize we were only be able to meet \ninside this smartphone\nYou appeared before my eyes",
+        "startChunk": 1024,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6312ae24-1567-4561-a140-786353ff127d",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1199,
+            "endChunk": 1277
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "一緒にいれない寂しさ今日も噛み締め\n想いと裏腹　時間だけ過ぎてく",
+        "romanization": "issho ni ire nai samishi sa kyō mo kamishime\nomoi to urahara   jikan dake sugi teku",
+        "english": "Today too I feel the sadness of not able to see you\nContrary to my feelings time passes rapidly",
+        "startChunk": 1188,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fb450532-448e-43cb-9121-49b420f2f420",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1350,
+            "endChunk": 1364
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "不安な気持ちになっても\n距離の様心離れないでと\n信じて届ける風の先には\nいつも俺がいる同じ空の下 my baby",
+        "romanization": "fuan na kimochi ni natte mo\nkyori no sama kokoro hanare nai de to\nshinji te todokeru kaze no saki ni wa\nitsu mo ore ga iru onaji sora no shita my baby",
+        "english": "Even if I feel insecure\nI believe that my heart will not leave you\nMy heart will reach past beyond the wind\nI am always under the same sky my baby",
+        "startChunk": 1339,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a452daf5-41f8-4ab8-9545-784228fcb931",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1618,
+            "endChunk": 1692
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "全て for you\n答えなんて\nなくていい全ては\n君の笑顔の中にある",
+        "romanization": "subete for you\nkotae nante\nnaku te ī subete wa\nkimi no egao no naka ni aru",
+        "english": "Everything is for you\nEverything is alright\nEven if there is no answer\nEverything is inside your smile",
+        "startChunk": 1607,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2eb0cc61-b32e-48ab-bf84-26a8e73b253a",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1931,
+            "endChunk": 1983
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "Truth 離れていても\n心と心は繋がっている\nForever　君と",
+        "romanization": "Truth hanare te i te mo\nkokoro to kokoro wa tsunagatte iru\nForever kimi to",
+        "english": "Truth even if we are apart\nOur hearts are connected to each other\nForever with you",
+        "startChunk": 1920,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5206f569-8d2c-458f-a5cf-4e5b5f5bb011",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2222,
+            "endChunk": 2256
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 2211,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "37ed5af5-37f1-4bf3-b21d-1f930ff514b7",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 2249,
+            "endChunk": 2297
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "花びらのシャワー",
+        "romanization": "hanabira no shawā",
+        "english": "Flower petals shower",
+        "startChunk": 2238,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c2026cfe-67a6-474d-b743-8a09e9cc38a8",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2294,
+            "endChunk": 2329
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 2283,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5dbc683b-ea2e-477c-a3c8-575feb622965",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 2321,
+            "endChunk": 2370
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "太陽の中",
+        "romanization": "taiyō no naka",
+        "english": "Inside the sun",
+        "startChunk": 2310,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f57584df-7c48-4e39-8b1b-b1ce32a67bbf",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2371,
+            "endChunk": 2442
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "僕は抱きしめている\n胸の中で君をずっと",
+        "romanization": "boku wa dakishime te iru\nmune no naka de kimi o zutto",
+        "english": "I am embracing you always\nInside my heart forever",
+        "startChunk": 2360,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "82a92f03-4faf-4ed5-923d-8a45bded3978",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2511,
+            "endChunk": 2546
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 2500,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0775a410-86b5-4bbb-b563-4ea5b4a4e495",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2538,
+            "endChunk": 2569
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook",
+            "RM"
+        ],
+        "korean": "花びらの|シャワー",
+        "romanization": "hanabira no shawa",
+        "english": "Flower pe|tals shower",
+        "startChunk": 2527,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d02fcaab-ed21-4ce3-834e-3817a0c09f32",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2583,
+            "endChunk": 2620
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 2572,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f756c055-baf4-4b05-86a6-31801e664501",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2609,
+            "endChunk": 2677
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "太陽の下でずっと二人は\nどんな時も繋がっているからね大丈夫",
+        "romanization": "taiyō no shita de zutto futari wa\ndonna toki mo tsunagatte iru kara ne daijōbu",
+        "english": "Under the sun forever just the two of us\nIt is alright since we are connected always",
+        "startChunk": 2598,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ec9cee7d-b452-4447-bf50-1527af16ea37",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2844,
+            "endChunk": 2912
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ooh yeah yeah, yeah",
+        "startChunk": 2833,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "36a817fa-6bf1-44be-a880-959c34634147",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 2971,
+            "endChunk": 3020
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "遠い場所過ごす二人\n今日は何かもうすっかり\n寂しくて会いたい\n独りの夜よけい感じるその大きさに",
+        "romanization": "tōi basho sugosu futari\nkyō wa nani ka mō sukkari\nsamishiku te ai tai\nhitori no yoru yokē kanjiru sono ōki sa ni",
+        "english": "We live far away from each other\nToday too I feel lonely\nI want to see you\nThe night that I am alone I unnecessarily feel the lonelier",
+        "startChunk": 2960,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ff54fce0-2f3d-4953-8ec1-6374db49790f",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3242,
+            "endChunk": 3490
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "距離と心比例するなんて\n噂が気になりたまらくなって\n心配になるもっと時は過ぎどんどん\n溢れるため息の数も相当",
+        "romanization": "kyori to shin hirē suru nante\nuwasa ga ki ni nari ta ma raku na tte\nshinpai ni naru motto toki wa sugi dondon\nafureru tameiki no kazu mo sōtō",
+        "english": "With distance my heart opens more\nIt feels unbearable when I hear your rumor\nI become more frustrated with more time passes\nThe amount that over flows always",
+        "startChunk": 3231,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b215b8ee-2cec-4f41-a3f7-0bf8d46c4d1c",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3493,
+            "endChunk": 3546
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "Oh girl, 君のその笑顔が残ってるのさ\n離れていても気持ちならいつも\n同じ二人はいつまでも一緒",
+        "romanization": "Oh girl, kimi no sono egao ga nokotteru no sa\nhanare te i te mo kimochi nara itsu mo\nonaji futari wa itsu made mo issho",
+        "english": "Oh girl your smile still remains here\nEven if we are apart my feelings are\nStill the same, we are always together",
+        "startChunk": 3503,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3051e781-01d6-4bb9-8d6f-21dabe12cb7d",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3788,
+            "endChunk": 3861
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "全て for you\n答えなんて\nなくていい全ては\n君の笑顔の中にある",
+        "romanization": "subete for you\nkotae nante\nnaku te ī subete wa\nkimi no egao no naka ni aru",
+        "english": "Everything is for you\nEverything is alright\nEven if there is no answer\nEverything is inside your smile",
+        "startChunk": 3777,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47403d86-77f8-4a8a-8516-722c2a150f6f",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 4102,
+            "endChunk": 4151
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "Truth 離れていても\n心と心は繋がっている\nForever　君と",
+        "romanization": "Truth hanare te i te mo\nkokoro to kokoro wa tsunagatte iru\nForever kimi to",
+        "english": "Truth even if we are apart\nOur hearts are connected to each other\nForever with you",
+        "startChunk": 4091,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "21a14b08-467d-4a86-aa37-f024db57de52",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4389,
+            "endChunk": 4422
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 4378,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0704a3e9-86e2-481e-b801-f96200a1752f",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 4416,
+            "endChunk": 4468
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "花びらのシャワー",
+        "romanization": "hanabira no shawā",
+        "english": "Flower petals shower",
+        "startChunk": 4405,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b5e12a77-ac29-45cc-a74f-df04383af41f",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4463,
+            "endChunk": 4494
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 4452,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a0974bad-1747-4131-803f-8d411356063b",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 4490,
+            "endChunk": 4539
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "太陽の中",
+        "romanization": "taiyō no naka",
+        "english": "Inside the sun",
+        "startChunk": 4479,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "24a9aff8-b097-4ad4-aea9-4d400aa82070",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4544,
+            "endChunk": 4613
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "僕は抱きしめている\n胸の中で君をずっと",
+        "romanization": "boku wa dakishime te iru\nmune no naka de kimi o zutto",
+        "english": "I am embracing you always\nInside my heart forever",
+        "startChunk": 4533,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ff2585d6-20c8-4f97-a3fd-87315fc3a3d7",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4680,
+            "endChunk": 4711
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 4669,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0c672b62-9e36-4133-9922-e3ca1d99de50",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4708,
+            "endChunk": 4737
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook",
+            "RM"
+        ],
+        "korean": "花びらの|シャワー",
+        "romanization": "hanabira no shawa",
+        "english": "Flower pe|tals shower",
+        "startChunk": 4697,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9b0634ca-5ce4-4edc-b4d4-a48728a3f644",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4751,
+            "endChunk": 4783
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 4740,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4d093a43-56e1-4ed9-923d-348185458850",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4779,
+            "endChunk": 4994
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "太陽の下でずっと二人は\nどんな時も繋がっているからね大丈夫",
+        "romanization": "taiyō no shita de zutto futari wa\ndonna toki mo tsunagatte iru kara ne daijōbu",
+        "english": "Under the sun forever just the two of us\nIt is alright since we are connected always",
+        "startChunk": 4768,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8ae1a512-3cab-4fff-967f-cb484b97b35a",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 4993,
+            "endChunk": 5123
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "例え遠くにいても\n二人同じ空見てるよ",
+        "romanization": "tatoe tōku ni i te mo\nfutari onaji sora mi teru yo",
+        "english": "Even if we are far away\nWe are looking at the same sky",
+        "startChunk": 4982,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1d0bcd29-c70c-4f7e-88a8-04517643249d",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 5136,
+            "endChunk": 5266
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "例え何があっても\n君がいれば何も怖くはないよもう",
+        "romanization": "tatoe nan ga atte mo\nkimi ga ire ba nan mo kowaku wa nai yo mō",
+        "english": "Even if something happens\nIf you are here I am not afraid anymore",
+        "startChunk": 5125,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ee12b7d3-8da1-4e77-83f0-47a324ed4b15",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 5267,
+            "endChunk": 5403
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "Eh 信じ合ってるから\n互いの愛が輝き合う様に",
+        "romanization": "shinjiatteru kara\ntagai no ai ga kagayaki au yō ni",
+        "english": "I believe\nOur love will lit for eternity",
+        "startChunk": 5256,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "40988d6f-eb59-4a76-9f52-f476545872a8",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 5424,
+            "endChunk": 5549
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "奇麗な二人のままさ\n桜の花びらの様に",
+        "romanization": "kirē na futari no mama sa\nsakura no hanabira no yō ni",
+        "english": "",
+        "startChunk": 5413,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e89a2e71-ede1-4f09-94a2-c7cd4cfc3db7",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 5524,
+            "endChunk": 5594
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "全て for you\n答えなんて\nなくていい全ては\n君の笑顔の中にある",
+        "romanization": "subete for you\nkotae nante\nnaku te ī subete wa\nkimi no egao no naka ni aru",
+        "english": "Everything is for you\nEverything is alright\nEven if there is no answer\nEverything is inside your smile",
+        "startChunk": 5513,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "65880ea7-7369-405a-a681-fbe3d4d642d2",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 5835,
+            "endChunk": 5885
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "Truth 離れていても\n心と心は繋がっている\nForever　君と",
+        "romanization": "Truth hanare te i te mo\nkokoro to kokoro wa tsunagatte iru\nForever kimi to",
+        "english": "Truth even if we are apart\nOur hearts are connected to each other\nForever with you",
+        "startChunk": 5824,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "258bdd9f-c003-4b7e-9737-14e773bb206f",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 6126,
+            "endChunk": 6156
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 6115,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "91ccbb15-8607-404e-98f0-6e7097344cfc",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 6151,
+            "endChunk": 6202
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "花びらのシャワー",
+        "romanization": "hanabira no shawā",
+        "english": "Flower petals shower",
+        "startChunk": 6140,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2bf155fc-b883-4209-8510-60d5e1cf2698",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 6197,
+            "endChunk": 6229
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 6186,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9e6f0979-844a-436d-91ff-ccbbb50b9f7e",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 6224,
+            "endChunk": 6274
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "太陽の中",
+        "romanization": "taiyō no naka",
+        "english": "Inside the sun",
+        "startChunk": 6213,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "86ab8f8d-5ecf-478f-b739-a44ee9c7ef29",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 6279,
+            "endChunk": 6346
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "僕は抱きしめている\n胸の中で君をずっと",
+        "romanization": "boku wa dakishime te iru\nmune no naka de kimi o zutto",
+        "english": "I am embracing you always\nInside my heart forever",
+        "startChunk": 6268,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1d7873c8-ff40-4daa-9501-16bb6ed98308",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 6414,
+            "endChunk": 6446
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ヒラヒラ舞う",
+        "romanization": "hirahira mau",
+        "english": "Flutter already",
+        "startChunk": 6403,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2bd3ca38-9636-40c5-aaf1-a3dafe50e0c9",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 6441,
+            "endChunk": 6473
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook",
+            "RM"
+        ],
+        "korean": "花びらの|シャワー",
+        "romanization": "hanabira no shawa",
+        "english": "Flower pe|tals shower",
+        "startChunk": 6430,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a4b15021-516f-4ecd-bbf3-d09b28cde5de",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 6486,
+            "endChunk": 6520
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "キラキラ舞う",
+        "romanization": "kirakira mau",
+        "english": "Sparkle already",
+        "startChunk": 6475,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "30c6ee79-0375-44a8-b2b5-954248adaba6",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 6512,
+            "endChunk": 6622
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "太陽の下でずっと二人は",
+        "romanization": "taiyō no shita de zutto futari wa",
+        "english": "Under the sun forever just the two of us",
+        "startChunk": 6501,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bd07e28a-ae83-4a0f-a7da-e5ae874520e3",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 6609,
+            "endChunk": 6729
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "どんな時も繋がっているからね大丈夫",
+        "romanization": "donna toki mo tsunagatte iru kara ne daijōbu",
+        "english": "It is alright since we are connected always",
+        "startChunk": 6598,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

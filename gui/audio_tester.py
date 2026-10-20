@@ -129,6 +129,7 @@ class VoiceDetectionApp:
         self._buildActiveLyricIds = []
         self.lyricsLayerDirty = False
         self.lyricsSuppressed = False
+        self.karaokeEnabled = True   # Lyrics > Karaoke Highlight / K; read by every LyricBox
         self.slotHeightBase = 0
 
         self.testSongPath = cachedMix
@@ -363,6 +364,7 @@ class VoiceDetectionApp:
         self.enableRootKeybinds()
         self.canvas.focus_set() 
         self.cropVideoVar = tk.BooleanVar(value=False)
+        self.karaokeVar = tk.BooleanVar(value=self.karaokeEnabled)
         self.setupMenubar(self.root)
         
         # Dragging state
@@ -2187,6 +2189,15 @@ class VoiceDetectionApp:
             accelerator="L",
             command=self.lyricsEditor.openLyricsEditorMenu
         )
+        lyricsMenu.add_separator()
+        lyricsMenu.add_checkbutton(
+            label="Karaoke Highlight",
+            accelerator="K",
+            variable=self.karaokeVar,
+            onvalue=True,
+            offvalue=False,
+            command=self.toggleKaraoke
+        )
         self.menubar.add_cascade(label="Lyrics", menu=lyricsMenu)
 
         # --- Vocab menu (Kanji/Hanja vocab + SRS compile & review - core.vocab_sync) ---
@@ -3081,6 +3092,7 @@ class VoiceDetectionApp:
         self.canvas.unbind("<KeyPress-w>")
         self.canvas.unbind("<KeyPress-p>")
         self.canvas.unbind("<KeyPress-l>")
+        self.canvas.unbind("<KeyPress-k>")
         self.canvas.unbind("<KeyPress-x>")
         self.canvas.unbind("<KeyPress-v>")
         self.canvas.unbind("<Return>")
@@ -3112,6 +3124,7 @@ class VoiceDetectionApp:
         self.canvas.bind("<ButtonPress-1>", self.onMarkerClick)
         self.canvas.bind("<B1-Motion>", self.onMarkerMotion)
         self.canvas.bind("<ButtonRelease-1>", self.onMarkerRelease)
+        self.canvas.bind("<Button-3>", self.onLyricRightClick)
         
         self.canvas.bind("<KeyPress-a>", self.moveMarkerLeft)
         self.canvas.bind("<KeyPress-d>", self.moveMarkerRight)
@@ -3121,6 +3134,7 @@ class VoiceDetectionApp:
         self.canvas.bind("<KeyPress-w>", self.addEndPoint)
         self.canvas.bind("<KeyPress-p>", self.togglePanelVisibility)
         self.canvas.bind("<KeyPress-l>", self.lyricsEditor.openLyricsEditorMenu)
+        self.canvas.bind("<KeyPress-k>", self.toggleKaraoke)
         self.root.bind_all("<space>", self.togglePlayPause)
         self.root.bind("<KeyPress-v>", self.toggleAudioMode)
         
@@ -3184,9 +3198,111 @@ class VoiceDetectionApp:
 
             circleImages = self._getCircleImages(memberName)
 
-            lyricBox = LyricBox(canvas=self.canvas, parent=self, memberNames=memberName, circleImages=circleImages, koreanLyric=koreanLyric, romanization=romanization, englishTrans=englishTrans, startChunk=startChunk, language=language, lyricId=lyricId, isAdLib=isAdLib, adLibDuration=adLibDuration, linkedLabel=linkedLabel)
+            lyricBox = LyricBox(canvas=self.canvas, parent=self, memberNames=memberName, circleImages=circleImages, koreanLyric=koreanLyric, romanization=romanization, englishTrans=englishTrans, startChunk=startChunk, language=language, lyricId=lyricId, isAdLib=isAdLib, adLibDuration=adLibDuration, linkedLabel=linkedLabel, splitHyphens=bool(lyric.get("splitHyphens", False)))
             self.lyrics[lyricId] = lyricBox
-    
+
+        self.attachKaraokeTiming(lyricsData)
+
+    def _lyricIdAtCanvasPoint(self, x, y):
+        """Id of the visible lyric box under a canvas point (topmost wins), or None."""
+        owner = {item: lid for lid, box in self.lyrics.items() if box.isVisible for item in box.textItems}
+        for item in reversed(self.canvas.find_overlapping(x - 2, y - 2, x + 2, y + 2)):
+            if item in owner:
+                return owner[item]
+        return None
+
+    def onLyricRightClick(self, event):
+        lyricId = self._lyricIdAtCanvasPoint(event.x, event.y)
+        if lyricId is None:
+            return
+        menu = tk.Menu(self.root, tearoff=0)
+        menu.add_command(label="Tap along / edit timing...", command=lambda: self.openTapAlongForLyric(lyricId))
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
+
+    def openTapAlongForLyric(self, lyricId):
+        """Open the tap-along / timing editor (the flashcard window's dialog) for one lyric of this song, in any
+        language. It works from the saved files, so a lyric added a moment ago is fine; when the window closes the
+        lyric's new timing is reloaded (reloadLyricAfterTap)."""
+        from core import line_timing
+        from core.label_runs import resolveAllSpans
+        from core.lyric_text import stripAll
+        from core.song_stats import loadRawLabels
+        from gui.vocab_review_launcher import openTapAlongWindow
+
+        entries = self.lyricsEditor._loadAndMigrateLyricsJsonList()
+        index = next((i for i, e in enumerate(entries) if e.get("lyricId") == lyricId), None)
+        if index is None:
+            messagebox.showinfo("Tap along", "This lyric is not saved yet.", parent=self.root)
+            return
+        span = resolveAllSpans(loadRawLabels(self.selectedGroup, self.songName), entries).get(index)
+        if not span or span[1] is None or span[1] <= span[0]:
+            messagebox.showinfo(
+                "Tap along",
+                "This lyric has no audio span to tap along to. Link it to a label (or give it labels for its singer) first.",
+                parent=self.root)
+            return
+        entry = entries[index]
+        names = entry.get("memberName")
+        singers = names if isinstance(names, list) else ([names] if names else [])
+        if self.isPlaying and not self.isPaused:
+            self.pause()        # the tap window plays the clip itself
+        request = {
+            "language": entry.get("language") or "English",
+            "occurrence": {
+                "group": self.selectedGroup, "song": self.songName, "startChunk": span[0], "endChunk": span[1],
+                "lyricLine": stripAll(line_timing.rawLyric(entry)), "singers": singers, "lyricId": lyricId,
+            },
+        }
+        openTapAlongWindow(self.root, request, onClosed=lambda: self.reloadLyricAfterTap(lyricId))
+
+    def reloadLyricAfterTap(self, lyricId):
+        """The tap window may have saved a take or edited the lyric's pause markers (it writes the lyrics file): pull
+        the lyric's text back into its box (so a later Tk save cannot overwrite the markers), then recompute timing."""
+        entries = self.lyricsEditor._loadAndMigrateLyricsJsonList()
+        entry = next((e for e in entries if e.get("lyricId") == lyricId), None)
+        box = self.lyrics.get(lyricId)
+        textChanged = False
+        if entry is not None and box is not None:
+            for attr, key in (("koreanLyric", "korean"), ("englishTrans", "english"), ("romanization", "romanization")):
+                value = entry.get(key, "")
+                if getattr(box, attr) != value:
+                    setattr(box, attr, value)
+                    textChanged = True
+        self.attachKaraokeTiming(entries)
+        if textChanged:
+            self.refreshLyricsLayout()
+        else:
+            self.renderLyrics(self.currentChunkIndex)
+
+    def toggleKaraoke(self, event=None):
+        """Turn the per-word karaoke highlight on/off. From the menu the checkbutton has already flipped karaokeVar; from the
+        K key (event is set) we flip it here so the menu's tick follows. Off = lyrics drawn as plain text with no
+        per-word items and no per-frame recolouring, which is what lags a music video."""
+        if event is not None:
+            self.karaokeVar.set(not self.karaokeVar.get())
+        self.karaokeEnabled = bool(self.karaokeVar.get())
+        for box in self.lyrics.values():
+            box.setKaraokeEnabled(self.karaokeEnabled)
+        self.renderLyrics(self.currentChunkIndex)
+        return "break" if event is not None else None
+
+    def attachKaraokeTiming(self, lyricsData):
+        """Cache each lyric box's resolved span and word timing (core.line_timing) for the karaoke highlight. Computed
+        once per song load from the saved labels + takes, never per frame or on resize. A failure only costs the
+        highlight, never the lyrics."""
+        try:
+            from core import line_timing
+            timings = line_timing.timeSong(self.selectedGroup, self.songName, lyricsData)
+        except Exception as exc:
+            print(f"Karaoke timing unavailable: {exc}")
+            timings = {}
+        for lyricId, box in self.lyrics.items():
+            found = timings.get(lyricId)
+            box.setKaraokeTiming(found["span"] if found else None, found["timing"] if found else None)
+
     def hideAllLyrics(self, lyricsSurpressed=True):
         """Hides all lyric box objects stored in self.lyrics."""
         self.lyricsSuppressed = lyricsSurpressed
@@ -3281,6 +3397,7 @@ class VoiceDetectionApp:
                     lb.setAdLibPosition(baseY)
                 else:
                     lb.setPosition(baseY)
+                    lb.updateKaraokeForChunk(chunkIndex)
             else:
                 lb.hide()
                 # If it's below screen for good, you can stop tracking it
@@ -3442,6 +3559,12 @@ class VoiceDetectionApp:
             if lb.startChunk <= chunkIndex:
                 self.activeLyricIds.add(lid)
       
+    def resetLyricsToChunkStart(self, chunkIndex: int):
+        """Video export's baseline reset (gui/VideoTrack.py _resetExportUiToChunk). The export called this name but it did
+        not exist, so every export died with an AttributeError before its first frame; it is the same reset as
+        resetLyricsToChunk (canvas items are kept)."""
+        self.resetLyricsToChunk(chunkIndex)
+
     def seekToChunk(self, newChunkIndex):
         # reset per-lyric cursors so getBaseYAt works from scratch at this chunk
         self.currentChunkIndex = newChunkIndex
