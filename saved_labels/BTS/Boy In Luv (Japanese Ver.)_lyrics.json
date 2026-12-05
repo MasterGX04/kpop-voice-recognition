@@ -1,0 +1,900 @@
+[
+    {
+        "lyricId": "8ce2c484-2cf5-408b-9702-b1c42595896e",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 65,
+            "endChunk": 97
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "会いたいんだ\n愛したいんだ\nその愛がもう今見たいんだ",
+        "romanization": "ai tainda\naishi tainda\nsono ai ga mō ima mi tainda",
+        "english": "I want to see you\nI want to love you\nI want to see that love now",
+        "startChunk": 54,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fae9f576-9e1d-433f-9e3f-1ddd8ece7703",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 212,
+            "endChunk": 241
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "会いたいんだ\n愛したいんだ\n今かっさらう SO WATCH OUT NOW!",
+        "romanization": "ai tai n da\naishi tai n da\nima kassarau SO WATCH OUT NOW!",
+        "english": "I want to see you\nI want to love you\nLet’s grab it now SO WATCH OUT NOW!",
+        "startChunk": 201,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1114fb42-4b97-4192-a909-e40c82a0eed5",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 338,
+            "endChunk": 365
+        },
+        "language": "English",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "F-Fire",
+        "startChunk": 327,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a69259f6-cbfd-415d-98a0-70adbc2fa734",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 375,
+            "endChunk": 442
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "BABY WHY YOU そんなにGO WAY?\nBABY WHY YOU そんなにGO WAY?\nBABY WHY YOU そんなにGO WAY?\nそんなにGO WAY そんなにGO WAY?",
+        "romanization": "BABY WHY YOU sonna ni GO WAY?\nBABY WHY YOU sonna ni GO WAY?\nBABY WHY YOU sonna ni GO WAY?\nsonna ni GO WAY sonna ni GO WAY?",
+        "english": "BABY WHY YOU do you GO WAY that much?\nBABY WHY YOU do you GO WAY that much?\nBABY WHY YOU do you GO WAY that much?\nDo you GO WAY that much? Do you GO WAY that much?",
+        "startChunk": 364,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7dee6a49-42f0-494d-8198-6a7d5887a32f",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 645,
+            "endChunk": 672
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM",
+            "Jungkook"
+        ],
+        "korean": "OH, DAD|| OH DAD は一体MOMに\nどうや||って愛伝えたの？",
+        "romanization": "OH, DAD OH DAD wa ittai MOM ni\ndō yatte ai tsutae ta no？",
+        "english": "OH, DAD||OH! DAD to mom\nHow|| did you confess your love?",
+        "startChunk": 634,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "018324a4-9960-4b54-a02e-8563ff20d40f",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 788,
+            "endChunk": 816
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "たの",
+        "romanization": "tano",
+        "english": "",
+        "startChunk": 777,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "eb23e455-cf97-4545-91b5-6840913589d8",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 812,
+            "endChunk": 869
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "分からなくなるもう\n気分はそう小さいBOY",
+        "romanization": "wakara naku naru mō\nkibun wa sō chīsai BOY",
+        "english": "I'm losing track of everything already\nI feel like a small BOY",
+        "startChunk": 801,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "807b7d7a-a91d-4cb1-995d-f3aa535a9ce2",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 861,
+            "endChunk": 889
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "なるもう",
+        "romanization": "naru mō",
+        "english": "I can't",
+        "startChunk": 850,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c9c0f9f7-e0cc-473b-a41f-158c44ac3fdb",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 934,
+            "endChunk": 1078
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "もう意味なく必死になって粋がってPLAY\n超マジになって意地はって一致しないSAME",
+        "romanization": "mō imi naku hisshi ni natte iki gatte PLAY\nchō maji ni natte iji wa tte itchi shi nai SAME",
+        "english": "Even if doesn’t mean anything anymore I desperately \nand cleverly PLAY\nI become super-serious and the SAME doesn’t match",
+        "startChunk": 923,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2815249c-5fc7-4450-a15e-1f78461e5f7c",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1078,
+            "endChunk": 1133
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "一体何なんだ、もう? ガキになったみたいだ\nひっくり返そうFROM “バラ”から MY “ラバー”！",
+        "romanization": "ittai nan na n da, mō? gaki ni natta mitai da\nhikkurikaesō FROM“ bara” kara MY“ rabā”!",
+        "english": "What the heck is this now? It feels like I’ve become a kid\nLet’s flip it FROM “rose” to MY “lover”!",
+        "startChunk": 1067,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "670056e7-08d3-4972-a41e-31bb1149d6ab",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 1223,
+            "endChunk": 1295
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "大学も悪くない君とならば\nABC、あかさたな、ハクナマタタ oh",
+        "romanization": "daigaku mo waruku nai kimi to nara ba\nABC, akasa ta na, hakunamatata oh",
+        "english": "If I'm with you, university doesn't seem so bad\nABC, a ka sa ta na, hakuna matata",
+        "startChunk": 1212,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f37c98d9-ab7e-4f00-889f-af11f3b2a96a",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 1380,
+            "endChunk": 1440
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "君を確認写真を見ながら Oh\nでも勘違いすんな\nそんな柔じゃない",
+        "romanization": "kimi o kakunin shashin o mi nagara oh\nde mo kanchigai sun na\nsonna yawa ja nai",
+        "english": "I check you out while looking at some photos of you\nBut don't misunderstand\nI'm not that soft",
+        "startChunk": 1369,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f40b0c10-6426-4270-935f-9bf8f4df923e",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 1503,
+            "endChunk": 1571
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "苛立つ、何かイラつく",
+        "romanization": "iradatsu, nani ka iratsuku",
+        "english": "Frustrated, I’m getting irritated",
+        "startChunk": 1492,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "038b59a4-d242-4cdf-95e9-9c96be79db9b",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1573,
+            "endChunk": 1606
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook",
+            "V"
+        ],
+        "korean": "それが何？|| TELL ME 今直ぐ",
+        "romanization": "sore ga nani？ TELL ME ima sugu",
+        "english": "What’s that?|| TELL ME now",
+        "startChunk": 1562,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "71dbc3a7-416b-4307-bfac-0345e3f61851",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 1646,
+            "endChunk": 1707
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "俺じゃ“NO” なのか？\n答えろ今 HOLD UP HOLD UP!",
+        "romanization": "ore ja “NO” na no ka？\nkotaero ima HOLD UP HOLD UP!",
+        "english": "So I’m a “NO”?\nAnswer me, HOLD UP now HOLD UP!",
+        "startChunk": 1635,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2711f175-505f-49bc-8cae-807887130eff",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1783,
+            "endChunk": 1937
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 1772,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f957f4d1-b023-4bb5-88a3-991424a507f1",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 1941,
+            "endChunk": 1971
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 1930,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b6c65cf3-0457-4d84-9fd4-d5ae9388e64f",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 2073,
+            "endChunk": 2225
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 2062,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "872f6a5c-81c0-4428-8abd-85dedcf2e98a",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 2229,
+            "endChunk": 2260
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 2218,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "35c23093-a90e-4f54-9f65-5cbfda1f3e8b",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 2362,
+            "endChunk": 2390
+        },
+        "language": "English",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "F-Fire",
+        "startChunk": 2351,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "35e21840-c6df-4d09-9e0b-17860d25c730",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 2398,
+            "endChunk": 2466
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "BABY WHY YOU そんなにGO WAY?\nBABY WHY YOU そんなにGO WAY?\nBABY WHY YOU そんなにGO WAY?\nそんなにGO WAY そんなにGO WAY?",
+        "romanization": "BABY WHY YOU sonna ni GO WAY?\nBABY WHY YOU sonna ni GO WAY?\nBABY WHY YOU sonna ni GO WAY?\nsonna ni GO WAY sonna ni GO WAY?",
+        "english": "BABY WHY YOU do you GO WAY that much?\nBABY WHY YOU do you GO WAY that much?\nBABY WHY YOU do you GO WAY that much?\nDo you GO WAY that much? Do you GO WAY that much?",
+        "startChunk": 2387,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dc102cab-0ac4-47de-ba9e-1bc472baaec7",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 2664,
+            "endChunk": 2810
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "見た目 BAD, BAD, GIRL\nBUT, もっと BAD, BAD, GIRL\nな中身で俺スルー？\n後悔したくなるぞ！",
+        "romanization": "mi ta me BAD, BAD, GIRL\nBUT, motto BAD, BAD, GIRL\nna nakami de ore surū？\nkōkai shi taku naru zo!",
+        "english": "You look like a BAD, BAD, GIRL\nBUT, you’re even more BAD, BAD, GIRL\nHey, when it comes to the interior it has to be me right?\nYou’ll regret it if you don’t!",
+        "startChunk": 2653,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b2a6d1f2-9887-49a9-81fb-92b694ba8006",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 2810,
+            "endChunk": 3005
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "メッセージ着信しても\n読むかどうかわかんないし\n「既読」になった瞬間落ち着かない\nナビゲーションでもゲットか？",
+        "romanization": "messēji chakushin shi te mo\nyomu ka dō ka wakan nai shi\n(ki yomi) ni natta shunkan ochitsuka nai\nnabigēshon de mo getto ka？",
+        "english": "Even if I sent a message to you,\nI don’t know if you read it or not\nWhen it’s marked as “read” I can’t calm down,\neven if you’re navigating did you get it?",
+        "startChunk": 2799,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "afc77e4c-79d0-4aba-b09a-2d327b02ff9f",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3004,
+            "endChunk": 3044
+        },
+        "language": "English",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "BROOON, BROOON, BROOON!",
+        "startChunk": 2993,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2dde70e5-137b-4aab-ba34-1a821ed84710",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3040,
+            "endChunk": 3077
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "何にしてもテンションが",
+        "romanization": "nani ni shi te mo tenshon ga",
+        "english": "No matter what you do, the tension",
+        "startChunk": 3029,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1364949e-dacf-4fcd-a1fd-ea2a53d4f673",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3077,
+            "endChunk": 3117
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "グラングラングラン",
+        "romanization": "guran guran guran",
+        "english": "GURAN GURAN GURAN",
+        "startChunk": 3066,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2a0c52e2-781d-42b5-8090-58827e92a4e3",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3112,
+            "endChunk": 3127
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga",
+            "J-Hope"
+        ],
+        "korean": "本気？|| I GOT 'EM\n本心？|| I GOT 'EM",
+        "romanization": "honki？ I GOT'EM\nhonshin？ I GOT'EM",
+        "english": "Are you serious?|| I GOT ‘EM\nAre your feelings true?|| I GOT ‘EM",
+        "startChunk": 3101,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "757b0160-419e-4e12-81f8-46f9330a11ea",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3176,
+            "endChunk": 3225
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "俺が唯一触れらんない位",
+        "romanization": "ore ga yuītsu fure ran nai kurai",
+        "english": "The only place I can’t touch",
+        "startChunk": 3165,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3f283a5f-98e5-4b3e-86e8-af0f1d0648ce",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3220,
+            "endChunk": 3258
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "バクンバクンバクン",
+        "romanization": "bakunbakunbakun",
+        "english": "BAKUN BAKUN BAKUN",
+        "startChunk": 3209,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f3afc87f-9b05-4022-95c5-175bded91123",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 3258,
+            "endChunk": 3329
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "話してみなどうして欲しい？ HOLD UP!\n駆け引きとかそんなのもう用ない！",
+        "romanization": "hanashi te mina dō shi te hoshī？ HOLD UP!\nkakehiki to ka sonna no mō yō nai!",
+        "english": "Try talking without touching, \nhow do you want me to do it? HOLD UP!\nWe don’t need such things as tactics!",
+        "startChunk": 3247,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "42fe0465-e7c9-4bd5-a08c-ae2e6a3cc594",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 3398,
+            "endChunk": 3549
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "遠回しゃなくて俺を CALL UP!\n直ぐ言う通りなんにでもなる\nマジいつだって FOR YA!",
+        "romanization": "tō mawasha naku te ore o CALL UP!\nsugu iu tōri nanni de mo naru\nmaji itsu da tte FOR YA!",
+        "english": "Don’t beat around the bush, just give me a call!\nI’ll do whatever you ask, right away.\nI’m always here for you, for real!",
+        "startChunk": 3387,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d6d89a9a-ee23-4d5c-904e-dc7bf2caf7a8",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 3527,
+            "endChunk": 3595
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "苛立つ、何かイラつく",
+        "romanization": "iradatsu, nani ka iratsuku",
+        "english": "Frustrated, I’m getting irritated",
+        "startChunk": 3516,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6850e9c9-9afd-4f40-992f-4b1353a112b9",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3597,
+            "endChunk": 3632
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook",
+            "Jin"
+        ],
+        "korean": "それが何？|| TELL ME 今直ぐ",
+        "romanization": "sore ga nani？ TELL ME ima sugu",
+        "english": "What’s that?|| TELL ME now",
+        "startChunk": 3586,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "844f443a-cc03-46b2-bdca-c7a4ceea8f97",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 3668,
+            "endChunk": 3732
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "俺じゃ“NO” なのか？\n答えろ今 HOLD UP HOLD UP!",
+        "romanization": "ore ja “NO” na no ka？\nkotaero ima HOLD UP HOLD UP!",
+        "english": "So I’m a “NO”?\nAnswer me, HOLD UP now HOLD UP!",
+        "startChunk": 3657,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "37ecb893-cc58-47eb-b9c5-25230e98e150",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3807,
+            "endChunk": 3962
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 3796,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8c6a8c46-fb70-4593-8fea-e99fdbbf6325",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3964,
+            "endChunk": 3997
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 3953,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ee53e9bb-ce09-44ee-b69b-f630d7bce331",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4102,
+            "endChunk": 4250
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 4091,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7cdf54c5-091f-4a08-9aa5-089cdeb01867",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4253,
+            "endChunk": 4286
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 4242,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9e050629-5bd0-4568-a665-247a432a9ef1",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4403,
+            "endChunk": 4472
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "会いたいんだ\n愛したいんだ\nこの気持ちを伝えたいんだ",
+        "romanization": "ai tainda\naishi tainda\nkono kimochi o tsutae tainda",
+        "english": "I want to see you\nI want to love you\nI want to tell you these feelings",
+        "startChunk": 4392,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "012ecd0d-a3ee-4958-840e-468e80d6c061",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4546,
+            "endChunk": 4633
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "目そらされても\nスルーされても",
+        "romanization": "me sorasa re te mo\nsurū sa re te mo",
+        "english": "Even if they look away\nEven if they ignore you",
+        "startChunk": 4535,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ab59b539-4fed-4b9d-b42a-9883ed2ca60c",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4628,
+            "endChunk": 4707
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "どうしても離せない",
+        "romanization": "dō shi te mo hanase nai",
+        "english": "I can’t let you go no matter what",
+        "startChunk": 4617,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a11dc090-a7f1-49d9-a420-20a3b2ddcf78",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4692,
+            "endChunk": 4723
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "会いたいんだ\n愛したいんだ\n真っ直ぐその瞳抱きたいんだ",
+        "romanization": "ai tainda\naishi tainda\nmassugu sono hitomi idaki tainda",
+        "english": "I want to see you\nI want to love you\nI want to hug those eyes right now",
+        "startChunk": 4681,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "94de1ca7-7907-4ef1-a19e-07b7d55c3137",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4835,
+            "endChunk": 5066
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin",
+            "Jungkook"
+        ],
+        "korean": "この愛を今全て\n君の為にYEAH YEAH YEAH!",
+        "romanization": "kono ai o ima subete\nkimi no tame ni YEAH YEAH YEAH!",
+        "english": "All this love is just\nfor you YEAH YEAH YEAH!",
+        "startChunk": 4824,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "59404bf8-cd87-4fa5-b876-f5bba6b7f344",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 5108,
+            "endChunk": 5263
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 5097,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a8f0dd2d-bea8-4bcf-b86c-4df0a629077c",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 5266,
+            "endChunk": 5297
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 5255,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b5223e58-4ad3-43b4-b9e0-935f966fd5c2",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 5399,
+            "endChunk": 5547
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "離さない無くなる前に\n逃がさない舞い散る前に",
+        "romanization": "hanasa nai nakunaru mae ni\nnigasa nai maichiru mae ni",
+        "english": "Don’t let me go, before you disappear\nDon’t go away, before fluttering",
+        "startChunk": 5388,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "eedafedc-a814-4891-bbb1-354adfb1f527",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 5553,
+            "endChunk": 5586
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\n君がここに望むなら",
+        "romanization": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nkimi ga koko ni nozomu nara",
+        "english": "SAY WHAT YOU WANT\nSAY WHAT YOU WANT\nIf you want to be here",
+        "startChunk": 5542,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

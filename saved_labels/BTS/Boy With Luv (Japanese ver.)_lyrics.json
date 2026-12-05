@@ -1,0 +1,765 @@
+[
+    {
+        "lyricId": "0d7de0b9-5bcc-4d47-b91b-2b44529a0e79",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 398,
+            "endChunk": 479
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "気になるのさ How’s your day\nOh tell me, oh yeah oh yeah, oh yeah oh yeah\n何が君の幸せ？ Oh text me\nOh yeah oh yeah, oh yeah oh yeah",
+        "romanization": "ki ni naru no sa How’s your day\nOh tell me, oh yeah oh yeah, oh yeah oh yeah\nnani ga kimi no shiawase？ Oh text me\nOh yeah oh yeah, oh yeah oh yeah",
+        "english": "I'm curious, how's your day?\nOh tell me, oh yeah oh yeah, oh yeah oh yeah\nWhat makes you happy? Oh text me\nOh yeah oh yeah, oh yeah oh yeah",
+        "startChunk": 387,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3b4c1f1c-b76a-4cc1-a911-275db587f4d3",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 813,
+            "endChunk": 860
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "Your every picture　近くに置さたくて\nOh, bae",
+        "romanization": "Your every picture chikaku ni oke sa tak te\nOh, bae",
+        "english": "I want to keep every one of your pictures close by\nOh, bae",
+        "startChunk": 802,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "eb0218c1-28ea-43a3-b979-138f94feacb5",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 1011,
+            "endChunk": 1055
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "Come be my teacher　教えて君のこと\nYour 1, your 2",
+        "romanization": "Come be my teacher oshie te kimi no koto\nYour one, your two",
+        "english": "Come be my teacher, tell me about yourself",
+        "startChunk": 1000,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d1781426-79e1-44ad-9ab2-b86a2efd15bf",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1205,
+            "endChunk": 1344
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "Listen my my baby \n僕は羽ばたくあの大空を",
+        "romanization": "Listen my my baby \nboku wa habataku ano ōzora o",
+        "english": "Listen, my baby\nI’m taking flight into that vast, open sky",
+        "startChunk": 1194,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0d6d1c93-c029-4a52-9e34-47dec4704f52",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 1350,
+            "endChunk": 1408
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope",
+            "Jungkook"
+        ],
+        "korean": "君がくれたこの翼で",
+        "romanization": "kimi ga kure ta kono tsubasa de",
+        "english": "With these wings you gave me",
+        "startChunk": 1339,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "87479e56-d050-4281-b05d-f085a6927e0b",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 1407,
+            "endChunk": 1543
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "ここは遠すぎて\n君と目を合わせたくて\nYeah you makin’ me a boy with luv",
+        "romanization": "koko wa tō sugi te\nkimi to me o awase taku te\nYeah you makin’ me a boy with luv",
+        "english": "This place is too far away\nI just want to meet your gaze\nYeah you makin' me a boy with love",
+        "startChunk": 1396,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b5dc4513-d50c-4eb1-83af-b15915379a3e",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 1625,
+            "endChunk": 1658
+        },
+        "language": "English",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my my my oh my my my",
+        "startChunk": 1614,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "35d194f9-81e9-4bdd-9d34-26b1364da24e",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 1688,
+            "endChunk": 1741
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "You got me high so fast\n共にしたい全てを",
+        "romanization": "You got me high so fast\ntomo ni shi tai subete o",
+        "english": "You got me high so fast\nEverything I want to share with you",
+        "startChunk": 1677,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "13149d82-f278-43ed-b6a8-07b4dca149ed",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 1825,
+            "endChunk": 1860
+        },
+        "language": "English",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my my my oh my my my",
+        "startChunk": 1814,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "21e55ddb-babb-4c46-8001-9ad102f94f7e",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 1888,
+            "endChunk": 1942
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "You got me fly so fast\n今ならそう、分かるんだ",
+        "romanization": "You got me fly so fast\nima nara sō, wakarunda",
+        "english": "You made me fly so fast\nNow, yes, I understand.",
+        "startChunk": 1877,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "881946a8-a123-453f-99f2-8273b9a3df9a",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 2055,
+            "endChunk": 2100
+        },
+        "language": "English",
+        "memberName": [
+            "V"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 2044,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "59ed5ea4-32c6-42af-8212-5b9384aaa465",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 2256,
+            "endChunk": 2301
+        },
+        "language": "English",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 2245,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "59b94aa2-f7f3-4329-9abe-cb999934f820",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 2416,
+            "endChunk": 2599
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "君と知り合って ya\n変わった人生が ya\n些細な事すら些細でなくさせてくれた ya",
+        "romanization": "kimi to shiriatte ya\nkawatta jinsē ga ya\nsasai na koto sura sasai de naku sa se te kure ta ya",
+        "english": "Since I met you\nmy life has changed\nYou’ve made even the most trivial things\nfeel like something more",
+        "startChunk": 2405,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1e5cca07-7696-4965-baa6-79daf0267b69",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 2619,
+            "endChunk": 2652
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "何から何まで特別な my babe\n君の姿君のしぐさ\n君の些細なところまで",
+        "romanization": "nani kara nani made tokubetsu na my babe\nkimi no sugata kimi no shigusa\nkimi no sasai na tokoro made",
+        "english": "Everything about you is special, my babe\nThe way you look, the way you move,\nDown to the smallest detail about you.",
+        "startChunk": 2608,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f95f7dbe-4483-481f-840f-3804800065a4",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 2788,
+            "endChunk": 2817
+        },
+        "language": "English",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "HOPE World",
+        "startChunk": 2777,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "458ff861-73c4-413d-b582-e27faf645cbb",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 2825,
+            "endChunk": 2848
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "みんなは言う\nあの少年が英雄になったと",
+        "romanization": "minna wa yū\nano shōnen ga ēyū ni natta to",
+        "english": "People say\nthat the boy became a hero",
+        "startChunk": 2814,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8ce087d4-0aa7-46c6-ab43-6d3f842bfafb",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2900,
+            "endChunk": 2929
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh no",
+        "startChunk": 2889,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b6ad55f6-f820-45aa-8ac6-b741508d5cd2",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 2925,
+            "endChunk": 2948
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "僕らは言う\n端から運命じゃなかったと",
+        "romanization": "boku ra wa yū\nhashi kara unmē ja nakatta to",
+        "english": "We say\nthat it was never fate to begin with",
+        "startChunk": 2914,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "66900231-50d9-45ff-a090-b4e9c877656c",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3000,
+            "endChunk": 3029
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh no",
+        "startChunk": 2989,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "df6a51f2-fac3-4841-9593-1a8947971375",
+        "linkedLabel": {
+            "member": "J-Hope",
+            "startChunk": 3017,
+            "endChunk": 3048
+        },
+        "language": "Japanese",
+        "memberName": [
+            "J-Hope"
+        ],
+        "korean": "世界の平和 世の秩序\nただ君を守るよ\nBoy with luv",
+        "romanization": "sekai no hēwa yo no chitsujo\ntada kimi o mamoru yo\nBoy with luv",
+        "english": "World peace, the order of the world\nI will only protect you\nBoy with luv",
+        "startChunk": 3006,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "20850584-b9dd-4f3a-be99-6d6caf9fa463",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3044,
+            "endChunk": 3081
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "No way",
+        "startChunk": 3033,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f339cbdb-ffe4-4919-8ed1-216b2b9fd37a",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3093,
+            "endChunk": 3130
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "No way",
+        "startChunk": 3082,
+        "isAdLib": true,
+        "adLibDuration": 60,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fb3a41f7-42f9-425a-b2a2-be97451e21c8",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3206,
+            "endChunk": 3346
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "Listen my my baby \n僕は羽ばたくあの大空を",
+        "romanization": "Listen my my baby \nboku wa habataku ano ōzora o",
+        "english": "Listen, my baby\nI’m taking flight into that vast, open sky",
+        "startChunk": 3195,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ca40ceb3-1411-4cab-9770-db10e4580f2e",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 3349,
+            "endChunk": 3407
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM",
+            "V"
+        ],
+        "korean": "君がくれたこの翼で",
+        "romanization": "kimi ga kure ta kono tsubasa de",
+        "english": "With these wings you gave me",
+        "startChunk": 3338,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d02f23f1-ad27-4362-96f2-442d0aaa5e73",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 3407,
+            "endChunk": 3543
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "ここは遠すぎて\n君と目を合わせたくて\nYeah you makin’ me a boy with luv",
+        "romanization": "koko wa tō sugi te\nkimi to me o awase taku te\nYeah you makin’ me a boy with luv",
+        "english": "This place is too far away\nI just want to meet your gaze\nYeah you makin' me a boy with love",
+        "startChunk": 3396,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b09b2003-7126-4eb7-9888-9340461a6a8b",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3624,
+            "endChunk": 3659
+        },
+        "language": "English",
+        "memberName": [
+            "V"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my my my oh my my my",
+        "startChunk": 3613,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f1fbffb3-526b-41e3-8bbb-1b838a474287",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3687,
+            "endChunk": 3742
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "You got me high so fast\n共にしたい全てを",
+        "romanization": "You got me high so fast\ntomo ni shi tai subete o",
+        "english": "You got me high so fast\nEverything I want to share with you",
+        "startChunk": 3676,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1f7ed095-ab48-4288-9509-b0c9bf592f99",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 3824,
+            "endChunk": 3859
+        },
+        "language": "English",
+        "memberName": [
+            "V"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my my my oh my my my",
+        "startChunk": 3813,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cc02652c-9e9b-4f12-a099-e88629c3e544",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 3887,
+            "endChunk": 4013
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "You got me fly so fast\n今ならそう、分かるんだ",
+        "romanization": "You got me fly so fast\nima nara sō, wakarunda",
+        "english": "You made me fly so fast\nNow, yes, I understand.",
+        "startChunk": 3876,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "97731b30-311b-4ecb-8798-8681abe67a44",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4055,
+            "endChunk": 4101
+        },
+        "language": "English",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 4044,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b633925c-26d8-46cb-b4ac-3b3a56cdee05",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 4254,
+            "endChunk": 4300
+        },
+        "language": "English",
+        "memberName": [
+            "V"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 4243,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "be1064f1-b26c-4a03-a8de-0ec5d316b062",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 4409,
+            "endChunk": 4445
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "正直言うといつの間にか力み過ぎていた\n高まった sky, 広がった hall\n時に逃がして欲しいと近っていた",
+        "romanization": "shōjiki yū to itsu no aida ni ka rikimi sugi te i ta\ntakamatta sky, hirogatta hall\ntoki ni nigashi te hoshī to kin tte i ta",
+        "english": "To be honest, I found that, before I knew it, \nI had become too tense.\nThe sky stretched high, the hall opened wide\nAt times, I prayed for a way to let it all go.",
+        "startChunk": 4398,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "05b127ef-0c5a-49fd-9e3c-f13a9df945d5",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 4612,
+            "endChunk": 4699
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "But your 傷は僕の傷\n気付いたんだ誓うこの想い",
+        "romanization": "But your kizu wa boku no kizu\nkizui ta n da chikau kono omoi",
+        "english": "But your wounds are my own\nI’ve realized this, and I make this vow.",
+        "startChunk": 4601,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c3a9ba56-d469-448f-be60-72928529461e",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 4700,
+            "endChunk": 4748
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "君のイカルスの翼で\n太陽じゃなく君へ\nLet me fly",
+        "romanization": "kimi no ikarusu no tsubasa de\ntaiyō ja naku kimi e\nLet me fly",
+        "english": "On your Icarus wings\nNot to the sun, but to you\nLet me fly",
+        "startChunk": 4689,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c7d650c8-d1cb-4d62-beff-fc81c0f18579",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 4825,
+            "endChunk": 4859
+        },
+        "language": "English",
+        "memberName": [
+            "Jimin",
+            "Jin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my |my my oh my my my",
+        "startChunk": 4814,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f8a6ba15-6417-4593-8121-a5262d1b7e5b",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4887,
+            "endChunk": 4941
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "You got me high so fast\n共にしたい全てを",
+        "romanization": "You got me high so fast\ntomo ni shi tai subete o",
+        "english": "You got me high so fast\nEverything I want to share with you",
+        "startChunk": 4876,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "102c3268-e402-4b82-9df7-f483365fcdf8",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 5024,
+            "endChunk": 5059
+        },
+        "language": "English",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh my my my oh my my my",
+        "startChunk": 5013,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d710b34b-2103-4d31-86ed-cc6c60328378",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 5089,
+            "endChunk": 5142
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "You got me fly so fast\n今ならそう、分かるんだ",
+        "romanization": "You got me fly so fast\nima nara sō, wakarunda",
+        "english": "You made me fly so fast\nNow, yes, I understand.",
+        "startChunk": 5078,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8eb143ac-6292-4e0a-8d59-886660522c74",
+        "linkedLabel": {
+            "member": "Jimin",
+            "startChunk": 5254,
+            "endChunk": 5302
+        },
+        "language": "English",
+        "memberName": [
+            "Jimin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 5243,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "655298ed-3d04-4d95-98ea-79389eb30a9e",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 5454,
+            "endChunk": 5501
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Love is nothing stronger\nThan a boy with luv",
+        "startChunk": 5443,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

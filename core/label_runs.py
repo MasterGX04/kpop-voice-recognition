@@ -38,6 +38,7 @@ A run-scan across every saved_labels/*_labels.json + *_lyrics.json pair in this 
   an ambiguous one shared by multiple members) is left broken.
 """
 
+from core.lyric_text import VOICE_SPLIT
 from core.util_functions import findLabelIndexBySpan
 
 
@@ -124,16 +125,45 @@ def resolveLyricSpans(labels: list, lyrics: list) -> dict:
                     contiguousEnd = max(contiguousEnd, row[2])
             j += 1
 
+        if _hasVoiceSplit(lyric):
+            voiceBound = next((labels[r[0]][1] for r in resolvable[i + 1:] if not r[4].get("isAdLib") and r[0] > rowIndex
+                               and any(_carriesOn(m, r[4]) for m in _asMemberList(lyric.get("memberName")))), None)
+            contiguousEnd = _extendOverVoices(labels, _asMemberList(lyric.get("memberName")), start, contiguousEnd, voiceBound)
+            end = max(end, contiguousEnd)
+
         if override is not None:
             end = override
         elif nextRowIndex is None:
             # Cap only the merged-forward extension; never cut the lyric's own anchor row. Rows that run on with
             # only line-break gaps are one continuous part (Heavy Serenade Sullyoon: four lines, 14 s, the song's
             # last card at the time and cut at 10 s), so they are never cut: the span runs as long as the singer's rows do.
-            end = min(end, max(labels[rowIndex][2], start + MAX_UNBOUNDED_CLIP_CHUNKS, contiguousEnd))
+            # A parallel-voices card knows where its singers' rows end, so it ends exactly there (no 10 s floor).
+            end = contiguousEnd if _hasVoiceSplit(lyric) else min(end, max(labels[rowIndex][2], start + MAX_UNBOUNDED_CLIP_CHUNKS, contiguousEnd))
         spans[lyricId] = (start, end)
 
     return spans
+
+
+def _hasVoiceSplit(lyric) -> bool:
+    return VOICE_SPLIT in ((lyric.get("korean") or "") + (lyric.get("english") or ""))
+
+
+def _extendOverVoices(labels: list, members: list, start: int, end: int, bound) -> int:
+    """End of a parallel-voices card (`||` in its text, core.lyric_text): the singers trade lines so fast that their
+    rows overlap, and the card's anchor row only walks the FIRST singer's rows (Strawberry Moon: Jeongyeon's rows end
+    before Momo's last row does). Follows every listed member's rows that begin inside the span so far (or within
+    the usual line-break gap of its end), each possibly pushing the end out, until nothing more joins. `bound`
+    (a later card that carries a member on) is never crossed."""
+    changed = True
+    while changed:
+        changed = False
+        for row in labels:
+            if _isAdLibRow(row) or row[0] not in members or row[2] <= end or row[2] <= start:
+                continue
+            if row[1] > end + _MAX_MERGE_GAP_CHUNKS or (bound is not None and row[1] >= bound):
+                continue
+            end, changed = row[2], True
+    return end
 
 
 def findBrokenLinks(labels: list, lyrics: list) -> list:

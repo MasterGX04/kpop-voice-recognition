@@ -225,19 +225,23 @@
         "linkedLabel": null
     },
     {
+        "lyricId": "f2d737ef-1e95-4b3c-ba63-d16cd0a1e188",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 2179,
+            "endChunk": 2243
+        },
         "language": "Japanese",
         "memberName": [
             "Mina"
         ],
-        "korean": "寂しくしないで \nいつもそばにいて　\n気になるの？",
+        "korean": "寂しくしないで \nいつも側にいて　\n気になるの？",
         "romanization": "sumishiku shinaide\nitsumo soba ni ite \nki ni naru no?",
         "english": "Don't let me feel lonely\nAlways be by my side\nAre you not curious?",
         "startChunk": 2168,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk",
-        "lyricId": "f2d737ef-1e95-4b3c-ba63-d16cd0a1e188",
-        "linkedLabel": null
+        "anchorMode": "startChunk"
     },
     {
         "language": "English",
@@ -481,19 +485,23 @@
         "linkedLabel": null
     },
     {
+        "lyricId": "4f87b49b-3a19-439b-ade7-cf02a30a2705",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 3634,
+            "endChunk": 3695
+        },
         "language": "Japanese",
         "memberName": [
             "Momo"
         ],
-        "korean": "I just want you to hold me tight\n私を抱きしめて",
+        "korean": "I just want you to hold me tight\n私を抱き締めて",
         "romanization": "I just want you to hold me tight\nwatashi wo dakishimete",
         "english": "I just want you to hold me tight (Oh, yeah)\nEmbrace me",
         "startChunk": 3623,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk",
-        "lyricId": "4f87b49b-3a19-439b-ade7-cf02a30a2705",
-        "linkedLabel": null
+        "anchorMode": "startChunk"
     },
     {
         "language": "English",

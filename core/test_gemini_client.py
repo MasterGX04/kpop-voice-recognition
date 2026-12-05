@@ -130,6 +130,22 @@ class GradeTranslationTests(_Base):
         self.assertIn("valid alternative reading", prompt)
         self.assertIn("never list it under `missed`", prompt)
 
+    def test_reading_material_prompt_talks_about_a_source_not_a_song(self):
+        context = {"group": "Reading", "song": "Manga: Test vol 1", "singers": []}
+        prompt = gemini_client.buildGradePrompt("おい、待てよ！", "Japanese", [], "Hey, wait!", context)
+        self.assertIn('Source: "Manga: Test vol 1"', prompt)
+        self.assertIn("reading material", prompt)
+        self.assertIn("NEVER deduct for adding a pronoun", prompt)      # the generous pronoun rules still apply
+        for word in ("lyric", "Song context"):
+            self.assertNotIn(word, prompt)
+        self.assertNotIn("this song", prompt)
+
+    def test_lyric_prompt_is_unchanged_by_the_reading_variant(self):
+        context = {"group": "TWICE", "song": "Doughnut", "singers": []}
+        prompt = gemini_client.buildGradePrompt("食べる", "Japanese", [], "eat", context)
+        self.assertIn("song lyric line", prompt)
+        self.assertIn('Song context: "Doughnut" by TWICE.', prompt)
+
     def test_prompt_penalizes_correct_but_unnatural_wording_without_a_cap(self):
         prompt = gemini_client.buildGradePrompt("이미 넌 불러본 멜로디", "Korean", [], "x")
         self.assertIn("natural sense", prompt)

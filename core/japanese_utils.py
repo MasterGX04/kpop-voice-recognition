@@ -105,6 +105,12 @@ _READING_OVERRIDES = {
     # "ima kun", 僕君 "boku kun"), and a real suffix -くん is far rarer than キミ in songs, so the bare token is always キミ.
     # (Compounds such as 君臨 are their own tokens and are unaffected.)
     "君": "キミ",
+    # Bare 世 is the kun'yomi よ "the world / this life" (世の秩序, 世を去る); UniDic reads the lone token セー. Compounds
+    # (世界, 世代, 来世, この世, 世の中) fuse into their own tokens with the right reading, so only the bare character hits this.
+    "世": "ヨ",
+    # Fused by UniDic as the feudal-retainer words かちゅう / こくちゅう; in lyrics they are "all over the house / country".
+    "家中": "イエジュウ",
+    "国中": "クニジュウ",
 }
 
 
@@ -117,12 +123,26 @@ _VARIANT_KANJI = str.maketrans({
     "戰": "戦", "對": "対", "傳": "伝", "經": "経", "點": "点", "國": "国",
     "學": "学", "驗": "験", "樂": "楽", "區": "区", "讀": "読", "舊": "旧", "會": "会",
     "壞": "壊", "寫": "写", "聲": "声", "歸": "帰", "應": "応", "眞": "真", "實": "実",
+    # Chinese 晚 (U+665A) vs Japanese 晩 (U+6669): near-identical glyphs, but UniDic only knows 晩 - typing the Chinese
+    # form (e.g. when unsure of the Japanese reading) gave an unknown token with no lemma or reading.
+    "晚": "晩",
 })
 
 
 def normalizeVariantKanji(text: str) -> str:
     """Map old-form kanji to the modern forms UniDic recognizes (1:1, length-preserving)."""
     return text.translate(_VARIANT_KANJI)
+
+
+def isHonorificKun(word, prevWord) -> bool:
+    """True for the honorific 君 (くん, "田中君") as opposed to the pronoun 君 (きみ). UniDic tags 君 as the suffix after ANY
+    noun (明日君, 僕君), so its tag is useless here; the one reliable signal is the previous token being a personal name
+    (tagger 固有名詞/人名), directly attached. Lyrics never hit this (no 君 in the saved library follows a name token),
+    so 君 stays きみ there; magazine text like 田中君 gets くん."""
+    if word.surface != "君" or prevWord is None or getattr(word, "white_space", ""):
+        return False
+    f = prevWord.feature
+    return getattr(f, "pos2", None) == "固有名詞" and getattr(f, "pos3", None) == "人名"
 
 
 def overrideReading(surface: str):
@@ -154,7 +174,25 @@ def _nanOrNani(nextWord) -> str:
     return "ナニ"
 
 
+# 中 after one of these is the suffix じゅう "throughout / all over" (体中 からだじゅう, 世界中, 一日中), not UniDic's
+# チュウ "during" (会議中). 会議中 / 午前中 / 夢中 stay ちゅう: they are action nouns or fused dictionary words.
+_JUU_PREVIOUS = frozenset({
+    "体", "世界", "日本", "全国", "国", "街", "町", "村", "家", "部屋", "学校", "会社", "地球", "宇宙", "日", "年", "今日",
+})
+
+
+_SOBA_FOLLOWERS = frozenset({"に", "で", "を", "へ", "から", "まで", "は", "も", "さえ", "だけ"})
+
+
 def _wordReading(word, prevWord=None, nextWord=None):
+    nextSurface = getattr(nextWord, "surface", None) if nextWord is not None and not getattr(nextWord, "white_space", "") else None
+    # 体中 is からだじゅう: the 体 keeps its kun'yomi (UniDic reads the bare token タイ), only the 中 is on'yomi.
+    # 今日中 is きょうじゅう "by the end of today" (UniDic reads 今日 コンニチ).
+    if nextSurface == "中" and word.surface in ("体", "今日"):
+        return "カラダ" if word.surface == "体" else "キョウ"
+    if word.surface == "中" and prevWord is not None and prevWord.surface in _JUU_PREVIOUS and not getattr(word, "white_space", ""):
+        return "ジュウ"
+
     # 何 is なん before a counter or a t/d/n sound (何人, 何度, 何だ, 何で, 何て, 何の) and なに everywhere else (何を, 何が,
     # 何も, 何か, 何から, 何に, 何より, 何してる, and 何 on its own). UniDic reads it ナン in nearly every context.
     if word.surface == "何":
@@ -163,6 +201,20 @@ def _wordReading(word, prevWord=None, nextWord=None):
     # 下 right after の is した ("under": 太陽の下で), not UniDic's もと ("under the guidance of").
     if word.surface == "下" and prevWord is not None and prevWord.surface == "の":
         return "シタ"
+
+    # 側 is UniDic's ガワ "-side" (the bare token reads ガワ even in 側にいて). In lyrics a 側 that opens a phrase or follows の and
+    # takes a case particle is そば "beside / near" (君の側で, 側にいて); compounds (右側, 向こう側) are other tokens or follow a noun.
+    if (
+        word.surface == "側"
+        and nextSurface in _SOBA_FOLLOWERS
+        and (prevWord is None or getattr(word, "white_space", "") or prevWord.surface == "の")
+    ):
+        return "ソバ"
+
+    # A bare 開け with nothing attached (ITZY "RINGO" 開け On my own) is the imperative / noun ひらけ "open up (the path)", not
+    # UniDic's あけ. When a conjugation follows (開けて, 開けた, 開けない) it is the ordinary あける verb and keeps あけ.
+    if word.surface == "開け" and getattr(word.feature, "lemma", None) == "開ける" and nextSurface is None:
+        return "ヒラケ"
 
     # 心 as a bound suffix (接尾辞, "-spirit/-mindset") is genuinely ambiguous between on'yomi
     # シン (a real Sino-Japanese compound, e.g. 好奇心 kōkishin) and kun'yomi ゴコロ (rendaku'd
@@ -183,7 +235,9 @@ def _wordReading(word, prevWord=None, nextWord=None):
     ):
         return "ゴコロ"
 
-    # 君 is always キミ: see _READING_OVERRIDES (it used to apply only after whitespace or a line break).
+    # 君 is キミ (see _READING_OVERRIDES) except the honorific directly after a personal name: 田中君 is たなかくん.
+    if isHonorificKun(word, prevWord):
+        return "クン"
     override = _READING_OVERRIDES.get(word.surface)
     if override:
         return override
@@ -252,6 +306,15 @@ def _collapseChouonpuToMacron(romaji: str) -> str:
     return _DOUBLED_VOWEL_PATTERN.sub(lambda m: _MACRON_BY_DOUBLED_VOWEL[m.group(0)], romaji)
 
 
+_SPLIT_CONTRACTION = re.compile(r"([A-Za-z][’'‘`]) +(t|s|m|ll|re|ve|d)\b")
+
+
+def joinContractions(text: str) -> str:
+    """"How’ s" -> "How’s", "don' t" -> "don't": the tagger splits an English contraction at its apostrophe, and a space
+    can end up there. A dropped-g word ("Goin’ too") is untouched: its next word is not one of the contraction endings."""
+    return _SPLIT_CONTRACTION.sub(r"\1\2", text)
+
+
 def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
     """
     Convert one line of Japanese text (Kanji/kana) into a reading line.
@@ -291,9 +354,9 @@ def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
         # An apostrophe inside an English word (don't, it's) is tokenized as its own symbol between two
         # letter tokens - keep the word whole instead of "don' t".
         isContraction = (
-            word.surface == "'" and prevReading[-1:].isascii() and prevReading[-1:].isalpha()
+            word.surface in ("'", "’") and prevReading[-1:].isascii() and prevReading[-1:].isalpha()
         ) or (
-            prevWord is not None and prevWord.surface == "'" and len(parts) >= 2
+            prevWord is not None and prevWord.surface in ("'", "’") and len(parts) >= 2
             and parts[-2:-1] and parts[-2][-1:].isascii() and parts[-2][-1:].isalpha()
             and reading[:1].isascii() and reading[:1].isalpha()
         )
@@ -306,7 +369,7 @@ def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
     joined = _katakanaToHiragana("".join(parts))
 
     if outputFormat == "hiragana":
-        return joined
+        return joinContractions(joined)
 
     kks = _getKakasi()
     parts = []
@@ -320,7 +383,7 @@ def kanjiLineToReading(line: str, outputFormat: str = "romaji") -> str:
         if _containsJapaneseScript(item["orig"]):
             hepburn = _collapseChouonpuToMacron(hepburn)
         parts.append(hepburn)
-    return "".join(parts)
+    return joinContractions("".join(parts))
 
 
 def kanjiTextToReading(text: str, outputFormat: str = "romaji") -> str:

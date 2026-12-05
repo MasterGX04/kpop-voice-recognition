@@ -22,6 +22,7 @@ import random
 from core import ja_inflect
 
 _GODAN_ROWS = ja_inflect._GODAN_ROWS
+_U_ONBIN_LEMMAS = {"問う", "乞う", "請う", "厭う"}   # historical う-onbin: て/た are 問うて/問うた, not 問って/問った
 
 
 def classify(posTags, lemma: str):
@@ -40,7 +41,7 @@ def classify(posTags, lemma: str):
         return ("v5", "る", "aru")
     if "Godan verb - -aru special class" in tags and lemma.endswith("る"):
         return ("v5", "る", "hon")                              # くださる, おっしゃる: ます-stem ends in い (くださいます)
-    if "Godan verb with 'u' ending (special class)" in tags and lemma.endswith("う"):
+    if lemma in _U_ONBIN_LEMMAS or ("Godan verb with 'u' ending (special class)" in tags and lemma.endswith("う")):
         return ("v5", "う", "usp")                              # 問う: て-form is 問うて, not 問って
     if "adjectival nouns or quasi-adjectives (keiyodoshi)" in tags and not any("noun or participle" in t for t in tags):
         return None if lemma.endswith(("な", "の")) or lemma in _NOT_NA else ("adj-na",)
@@ -173,7 +174,7 @@ OP_NOTES = {
 TERMINAL_LABELS = {
     "dict": "plain dictionary form",
     "past": "did it / it was (〜た)",
-    "te": "linking form: and / please (〜て)",
+    "te": "て-form (〜て): 'and ...' / casual 'please'",
     "conditional": "if it happens (〜ば)",
     "volitional": "let's / I'll do it (〜よう)",
     "imperative": "command: do it! (〜ろ / 〜え)",
@@ -194,7 +195,7 @@ TERMINAL_LABELS = {
 TERMINAL_NOTES = {
     "dict": "the plain dictionary form.",
     "past": "た (だ after ん or ぐ-verbs) attaches to the same changed stem as て.",
-    "te": "う, つ, る verbs take って; ぬ, ぶ, む take んで; く takes いて; ぐ takes いで; す takes して.",
+    "te": "Mid-sentence it means 'and' (食べて、寝る = eat, and then sleep). Ending a sentence it is a casual request (食べて = please eat; polite is 食べてください). Same form, context decides. う, つ, る verbs take って; ぬ, ぶ, む take んで; く takes いて; ぐ takes いで; す takes して.",
     "conditional": "Change the last kana to its え-sound and add ば; い-adjectives use ければ.",
     "volitional": "Ichidan: stem + よう. Godan: the お-sound + う.",
     "imperative": "Godan: the え-sound. Ichidan: stem + ろ.",
@@ -414,6 +415,11 @@ def build(lemma: str, cls, ops: tuple, terminal: str):
     alts = _colloquialVariants(morphs, surface)
     if len(cls) > 1 and cls[0] == "v1" and cls[1] == "eru" and not askedOps and terminal == "dict":
         alts += [lemma[:-2] + "うる", lemma[:-2] + "える"]    # 得る is read うる after a verb stem (あり得る = ありうる), える alone
+    if terminal in ("masen", "masendeshita") and askedOps and askedOps[-1] == "polite":
+        # ません / ませんでした can also be said as the plain negative + です (行かないです, 行かなかったです): same meaning
+        plain = build(lemma, cls, tuple(askedOps[:-1]) + ("negative",), "dict" if terminal == "masen" else "past")
+        if plain is not None:
+            alts.append(plain.surface + "です")
     labels = [OP_LABELS[k] for k in opKeys] if terminal not in _POLITE else [OP_LABELS[k] for k in opKeys[:-1]]
     if terminal in _POLITE:
         labels.append(TERMINAL_LABELS[terminal])
@@ -521,6 +527,34 @@ _NA_PIECES = {
 }
 
 
+# A な-adjective's polite negative is not "〜ない + でした": the polite 'not' is a different word, and ない only appears in the
+# plain forms. The default label (〜ない) would send the learner to the い-adjective pattern.
+NA_NEGATIVE_LABELS = {
+    "desu": "not, polite (では/じゃ + the polite 'not' word, not ない)",
+    "deshita": "not, polite (では/じゃ + the polite 'not' word, not ない)",
+}
+for _t in ("dict", "past", "te", "conditional", "adverbial"):
+    NA_NEGATIVE_LABELS[_t] = "not (では/じゃ + ない family)"
+
+# Nouns that are also い-adjectives (真っ白 / 真っ白い): the い-adjective spelling is accepted as well as the noun one.
+NA_AND_I_STEMS = ("真っ白", "真っ黒", "真っ赤", "真っ青", "真っ暗", "真ん丸", "黄色", "茶色")
+
+
+def _iAdjectiveSpellings(stem: str, neg: bool, terminal: str) -> list:
+    """The い-adjective spelling(s) of the same form for a noun that is also an い-adjective (真っ白: 真っ白くなかったです)."""
+    i = stem + "い"
+    if neg:
+        table = {"dict": [stem + "くない"], "past": [stem + "くなかった"], "te": [stem + "くなくて"],
+                 "conditional": [stem + "くなければ"], "adverbial": [stem + "くなく"],
+                 "desu": [stem + "くないです", stem + "くありません"],
+                 "deshita": [stem + "くなかったです", stem + "くありませんでした"]}
+    else:
+        table = {"dict": [i], "past": [stem + "かった"], "te": [stem + "くて"], "conditional": [stem + "ければ"],
+                 "adverbial": [stem + "く"], "desu": [i + "です"], "deshita": [stem + "かったです"],
+                 "attributive": [i], "darou": [i + "だろう"]}
+    return table.get(terminal, [])
+
+
 def _buildNa(lemma: str, cls, ops: tuple, terminal: str):
     """A な-adjective (静か, 有名): the word plus a changing だ. Written by table, not by the tagger-checked machinery, because
     the pieces are fixed and few. The negative has two spellings (ではない / じゃない); じゃ is accepted as an alternative."""
@@ -537,8 +571,15 @@ def _buildNa(lemma: str, cls, ops: tuple, terminal: str):
         alts.append(surface.replace("では", "じゃ", 1))
     if neg and terminal == "conditional":
         alts += [lemma + "ではなければ", lemma + "じゃなければ"]
-    labels = ([OP_LABELS["negative"]] if neg else []) + ([TERMINAL_LABELS[terminal]] if terminal != "dict" else [])
-    shown = [(t, b, OP_LABELS.get(k) if k == "negative" else TERMINAL_LABELS.get(k) or ("verb" if k == "verb" else k))
+    if neg and terminal in ("desu", "deshita"):
+        # ありません can also be said as ない + です (孤独じゃないです, 孤独じゃなかったです)
+        tail = "ないです" if terminal == "desu" else "なかったです"
+        alts += [lemma + "では" + tail, lemma + "じゃ" + tail]
+    if lemma in NA_AND_I_STEMS:
+        alts += _iAdjectiveSpellings(lemma, neg, terminal)
+    negLabel = NA_NEGATIVE_LABELS.get(terminal, OP_LABELS["negative"])
+    labels = ([negLabel] if neg else []) + ([TERMINAL_LABELS[terminal]] if terminal != "dict" else [])
+    shown =[(t, b, OP_LABELS.get(k) if k == "negative" else TERMINAL_LABELS.get(k) or ("verb" if k == "verb" else k))
              for t, b, k in morphs]
     return Chain(lemma, cls, ops, terminal, surface, shown, labels, alts)
 
@@ -589,7 +630,55 @@ def allChains(lemma: str, cls) -> list:
     return out
 
 
-def buildQuestion(lemma: str, cls, direction: str = None, level: int = None, rng=None, tagger=None, tries: int = 40):
+# --- tiers: how likely you are to meet a form, and in which register ---
+# A form's tier is the HIGHEST tier among its parts (a helper ending or the terminal form), plus one when it stacks three or
+# more endings (long chains are rarer and harder). Edit these tables to re-rank; anything not listed counts as tier 2.
+TIER_NAMES = {1: "Everyday", 2: "Conversational", 3: "Formal & dramatic", 4: "Literary & lyrics"}
+# Share of questions each tier gets (see weightedOrder). A tier's share is split across its forms, so a crowded tier does
+# not drown a small one: tier 1 has ~22 forms and tier 2 ~100, yet tier 1 still gets the larger share.
+TIER_SHARES = {1: 0.40, 2: 0.38, 3: 0.16, 4: 0.06}
+OP_TIERS = {
+    "negative": 1, "polite": 1, "teiru": 1, "desiderative": 1,                       # ない / ます / ている / たい
+    "potential": 2, "passive": 2, "teshimau": 2, "teoku": 2, "temiru": 2, "teageru": 2, "tekureru": 2, "temorau": 2,
+    "must": 2, "mustnt": 2,                                                          # なきゃ and ちゃだめ are daily speech
+    "causative": 3,                                                                  # させる: bosses, parents, anime
+}
+TERMINAL_TIERS = {
+    "dict": 1, "past": 1, "te": 1, "masu": 1, "masen": 1, "mashita": 1, "mashou": 1, "desu": 1, "deshita": 1, "attributive": 1,
+    "volitional": 2, "conditional": 2, "masendeshita": 2, "adverbial": 2, "darou": 2,
+    "imperative": 3,                                                                 # rough / anime: 食べろ, 行け
+    "zuni": 3, "zu": 4, "nu": 4,                                                     # lyrics and writing: 知らず, 変わらぬ
+}
+
+
+def formTier(ops, terminal: str) -> int:
+    ops = tuple(ops or ())
+    tier = max([OP_TIERS.get(o, 2) for o in ops] + [TERMINAL_TIERS.get(terminal, 2)])
+    if "causative" in ops and "passive" in ops:
+        tier = max(tier, 4)                                    # 待たされた: 'made to', mostly complaints and anime
+    if len(ops) >= 3:
+        tier += 1
+    return min(tier, 4)
+
+
+def weightedOrder(items, weightOf, rng):
+    """`items` in a random order where heavier items tend to come first (Efraimidis-Spirakis: key = u ** (1 / weight))."""
+    return sorted(items, key=lambda it: rng.random() ** (1.0 / max(weightOf(it), 1e-9)), reverse=True)
+
+
+def formKey(ops, terminal: str) -> str:
+    """Stable id of a form regardless of the word: ('negative',), 'conditional' -> 'negative|conditional'. Used for starring."""
+    return "+".join(ops) + "|" + terminal
+
+
+def formLabel(ops, terminal: str) -> str:
+    """Word-independent label of a form for lists: 'not (〜ない) → if it happens (〜ば)'."""
+    labels = [OP_LABELS[o] for o in ops if o in OP_LABELS] + ([TERMINAL_LABELS[terminal]] if terminal != "dict" else [])
+    return " → ".join(labels) if labels else TERMINAL_LABELS["dict"]
+
+
+def buildQuestion(lemma: str, cls, direction: str = None, level: int = None, rng=None, tagger=None, tries: int = 40,
+                  starred=None, starredMode: str = "favour"):
     """
     One "Parse it" question about `lemma`:
       direction "parse": the word is shown, pick its breakdown ("causative -> passive -> negative -> past").
@@ -604,7 +693,21 @@ def buildQuestion(lemma: str, cls, direction: str = None, level: int = None, rng
     direction = direction or rng.choice(("parse", "build"))
     maxOps = level if level else rng.choice((1, 1, 2, 2, 3))
     targets = [c for c in pool if 1 <= len(c.ops) + (1 if c.terminal != "dict" else 0) <= maxOps + 1]
-    rng.shuffle(targets)
+    perTier = {}
+    for c in targets:
+        t = formTier(c.ops, c.terminal)
+        perTier[t] = perTier.get(t, 0) + 1
+    targets = weightedOrder(targets, lambda c: TIER_SHARES[formTier(c.ops, c.terminal)] / perTier[formTier(c.ops, c.terminal)], rng)
+    if starred and starredMode in ("favour", "only"):
+        # Starred forms ignore the difficulty cap: starring one is asking for exactly that form.
+        hit = [c for c in pool if formKey(c.ops, c.terminal) in starred]
+        rng.shuffle(hit)
+        if starredMode == "only":
+            targets = hit
+        elif hit and rng.random() < 0.6:
+            targets = hit + [c for c in targets if c not in hit]
+    elif starredMode == "only":
+        return None
     for target in targets[:tries]:
         if not verifyChain(target, tagger=tagger):
             continue
@@ -635,7 +738,9 @@ def buildQuestion(lemma: str, cls, direction: str = None, level: int = None, rng
         notes = [NA_NOTE] if target.cls[0] == "adj-na" else [OP_NOTES[o] for o in target.ops if o in OP_NOTES]
         if target.terminal in TERMINAL_NOTES and target.terminal != "dict":
             notes.append(TERMINAL_NOTES[target.terminal])
+        tier = formTier(target.ops, target.terminal)
         return {"type": direction, "label": label, "prompt": prompt, "choices": choices,
+                "tier": tier, "tierName": TIER_NAMES[tier],
                 "answerIndex": next(i for i, c in enumerate(choices) if c["correct"]),
                 "points": target.points, "surface": target.surface, "lemma": lemma,
                 "ops": list(target.ops), "terminal": target.terminal,

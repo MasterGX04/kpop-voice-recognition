@@ -1,0 +1,477 @@
+[
+    {
+        "lyricId": "e31663e1-ff11-4934-a331-c9e62e7c49a2",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 124,
+            "endChunk": 189
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We've been working hard\nStill feeling like a Monday",
+        "startChunk": 113,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d74891a6-f921-4240-bf37-6f7623dd778d",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 243,
+            "endChunk": 311
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Blowing up my phone\nWe don't need another party",
+        "startChunk": 232,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "458d9bac-6569-4e08-8f29-23a8bf9aecba",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 326,
+            "endChunk": 356
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ah",
+        "startChunk": 315,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5aa22df0-1d2d-4dbe-b21a-a675c7d97646",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 364,
+            "endChunk": 432
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "네 모습을 봐\n시간 여행 온 것 같아",
+        "romanization": "ne moseubeul bwa\nshigan yeohaeng on geot gata",
+        "english": "Look at yourself\nit’s like you’ve traveled through time.",
+        "startChunk": 353,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "80c221e9-fd01-4e3a-9e7c-84501371ecf9",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 480,
+            "endChunk": 554
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "But 신경 쓰지 마\n이건 우리만의 축제",
+        "romanization": "But shingyeong sseuji ma\nigeon urimane chukje",
+        "english": "But don’t worry about it\nThis is a celebration just for us",
+        "startChunk": 469,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7f81c22a-d321-4fb5-aa5a-dd7ffc44e5ed",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 552,
+            "endChunk": 592
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Nobody else",
+        "startChunk": 541,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "77016a9f-8935-4482-876e-b11b0a4cba67",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 599,
+            "endChunk": 657
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "G is for girls gone wild tonight\nI is for independent time\nR is for rolling up in six\nL is for (Ah), what a life",
+        "startChunk": 588,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9e8ac836-1267-4498-be64-865f0f537bd4",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 826,
+            "endChunk": 864
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We only want dance on the beach\nAnd hotel balconies\nMe and my girls, some tea\nAnd a little sand on our cheeks",
+        "startChunk": 815,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c12a8e7e-4bed-4294-be6a-8705d35d0d1e",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1066,
+            "endChunk": 1102
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We never say no, if it's free\nMake it six pink martinis\nMe and my girls, you'll see\nNo, we're not that hard to please",
+        "startChunk": 1055,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0e2aa2a4-eb32-4304-9c74-12e86fd50467",
+        "linkedLabel": {
+            "member": "Gang Vocal",
+            "startChunk": 1324,
+            "endChunk": 1346
+        },
+        "language": "English",
+        "memberName": [
+            "All"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Girls\nGirls, girls, girls",
+        "startChunk": 1313,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d0e6810c-b44f-4bf2-bee6-1c40bc8670f7",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1564,
+            "endChunk": 1630
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "빠짐없이\n모두 주인공인 drama",
+        "romanization": "ppajimeopshi\nmodu juingongin drama",
+        "english": "A drama where everyone\nis a protagonist",
+        "startChunk": 1553,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "92d8b829-7afc-4150-b08b-afaaa3c23c24",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1645,
+            "endChunk": 1671
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Drama",
+        "startChunk": 1634,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "95a2ee01-e79f-4afe-b78a-0f7230b4a744",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1680,
+            "endChunk": 1763
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "그 멜빵바지와\n땋은 양갈래도 좋아",
+        "romanization": "geu melppangbajiwa\nttaeun yanggallaedo joa",
+        "english": "I also like those overalls\nand the pigtail braids",
+        "startChunk": 1669,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "97bb862e-c875-4dc1-bfa1-6694569bab12",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1800,
+            "endChunk": 1857
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "G is for girls gone wild tonight\nI is for independent time\nR is for rolling up in six\nL is for (Ah), what a life",
+        "startChunk": 1789,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d7ff9b77-31e8-4ead-95bf-72cdded29948",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 2025,
+            "endChunk": 2064
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We only want dance on the beach\nAnd hotel balconies\nMe and my girls, some tea\nAnd a little sand on our cheeks",
+        "startChunk": 2014,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b0b97a77-dc53-4421-8a50-7e3bab9f88e2",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2270,
+            "endChunk": 2303
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We never say no, if it's free\nMake it six pink martinis\nMe and my girls, you'll see\nNo, we're not that hard to please",
+        "startChunk": 2259,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cdfae942-0d3c-44b6-a1de-dbc3caa422e7",
+        "linkedLabel": {
+            "member": "Gang Vocal",
+            "startChunk": 2525,
+            "endChunk": 2544
+        },
+        "language": "English",
+        "memberName": [
+            "All"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Girls\nGirls, girls, girls",
+        "startChunk": 2514,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7be41d21-d9f2-43a7-9ae2-e7170735ab43",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2695,
+            "endChunk": 2724
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "My girls",
+        "startChunk": 2684,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "134f52e4-72ea-417c-93e6-a45431d6a5de",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2733,
+            "endChunk": 2785
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Me and my, me and my girls",
+        "startChunk": 2722,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d48eedff-f5a3-4e16-8cc9-0196cfddc55a",
+        "linkedLabel": {
+            "member": "Gang Vocal",
+            "startChunk": 2855,
+            "endChunk": 2905
+        },
+        "language": "English",
+        "memberName": [
+            "All"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Girls girls girls",
+        "startChunk": 2844,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3d8c0cb9-522d-4eb1-bd95-81bbcc082a41",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3004,
+            "endChunk": 3025
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "Thank you for the music\n이렇게 하나가 된 ourselves\nAll the sweet union 우린 feel free",
+        "romanization": "Thank you for the music\nireoke hanaga dwen ourselves\nAll the sweet union urin feel free",
+        "english": "Thank you for the music\nBecoming one, just like this ourselves\nIn this sweet union, we feel free",
+        "startChunk": 2993,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f2557810-7e13-47f2-b018-86a66116ae94",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3225,
+            "endChunk": 3264
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We only want dance on the beach\nAnd hotel balconies\nMe and my girls, some tea\nAnd a little sand on our cheeks",
+        "startChunk": 3214,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e4d9f688-5ea6-49a0-8d20-e6fb62637d22",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 3468,
+            "endChunk": 3503
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We never say no, if it's free\nMake it six pink martinis\nMe and my girls, you'll see\nNo, we're not that hard to please",
+        "startChunk": 3457,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "eb2b19c8-956e-42b8-9ce2-c0c8e9225434",
+        "linkedLabel": {
+            "member": "Gang Vocal",
+            "startChunk": 3724,
+            "endChunk": 3745
+        },
+        "language": "English",
+        "memberName": [
+            "All"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Girls\nGirls, girls, girls",
+        "startChunk": 3713,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5234685b-f3c1-445b-81b8-29e98d2ac9b3",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3934,
+            "endChunk": 3989
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Me and my, me and my girls",
+        "startChunk": 3923,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

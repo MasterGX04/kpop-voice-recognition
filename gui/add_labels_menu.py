@@ -361,13 +361,19 @@ class AddLabelsMenu:
                 editWin.destroy()
                 return
 
+            # A label with lyrics on it asks what to do with them first (cancel leaves everything as it was)
+            choice = self.app.askLabelDeleteChoice(self.app.labels[labelIndex], parent=editWin)
+            if choice is None:
+                return
+
             # --- HISTORY PUSH ---
             unsaved_starts, unsaved_ends = self.app.getUnsavedPoints()
             self.app.history_manager.pushUndoState(
                 labels=copy.deepcopy(self.app.labels),
                 unsaved_starts=copy.deepcopy(unsaved_starts),
                 unsaved_ends=copy.deepcopy(unsaved_ends),
-                description=f"Menu Delete: {startPoint}-{endPoint}"
+                description=f"Menu Delete: {startPoint}-{endPoint}",
+                lyrics=self.app.lyricsForLabelDeleteUndo(choice),
             )
             # --------------------
 
@@ -387,6 +393,7 @@ class AddLabelsMenu:
 
             self.app.saveLabels(self.app.selectedGroup, True)
             self.app.onLabelsChanged() 
+            self.app.deleteLyricsWithLabel(choice)
             editWin.destroy()
 
         btnFrame = tk.Frame(editWin)
@@ -481,6 +488,11 @@ class AddLabelsMenu:
         self.close_menu()
     
     def close_menu(self):
+        # Save + spammed 'e'/Enter/window-close can call this twice; the second
+        # call would decrement the keybind-disable depth again and unbalance it.
+        if getattr(self, "_closed", False):
+            return
+        self._closed = True
         try:
             self.window.grab_release()
         except Exception: pass
@@ -496,4 +508,3 @@ class AddLabelsMenu:
         ModalGuard.close("labels_menu")
         self.app.enableRootKeybinds()
         self.app.videoTrackItem.setUiBusy(False)
-        self.app.enableRootKeybinds()

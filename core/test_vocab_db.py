@@ -43,7 +43,7 @@ class SchemaCreationTests(unittest.TestCase):
         try:
             with self.assertRaises(Exception):
                 conn.execute(
-                    "INSERT INTO srs_card_ja (vocab_ja_id, meaning_due_ts, reading_due_ts) VALUES (999, 0, 0)"
+                    "INSERT INTO srs_card_ja (vocab_ja_id, reading_due_ts, cloze_due_ts) VALUES (999, 0, 0)"
                 )
         finally:
             conn.close()
@@ -284,7 +284,7 @@ class SchemaMigrationTests(unittest.TestCase):
             q = ("SELECT {t}_state, {t}_stability, {t}_difficulty, {t}_reps, {t}_due_ts "
                  "FROM srs_card_ja WHERE vocab_ja_id = ?")
             # never reviewed -> New everywhere, old 'known' flag wiped
-            for track in ("meaning", "reading", "cloze"):
+            for track in ("reading", "cloze"):
                 self.assertEqual(conn.execute(q.format(t=track), (1,)).fetchone()[:4], (0, None, None, 0))
             # reviewed -> Review, stability from box interval scaled by ease, difficulty from ease
             state, stability, difficulty, reps, due = conn.execute(q.format(t="reading"), (2,)).fetchone()
@@ -292,9 +292,30 @@ class SchemaMigrationTests(unittest.TestCase):
             self.assertAlmostEqual(stability, 7 * 1.3 / 2.5)
             self.assertAlmostEqual(difficulty, 9.0)
             self.assertEqual(due, 5000)  # due_ts untouched
-            self.assertEqual(conn.execute(q.format(t="meaning"), (2,)).fetchone()[0], 0)
+            self.assertEqual(conn.execute(q.format(t="cloze"), (2,)).fetchone()[0], 0)
         finally:
             conn.close()
+
+    def test_japanese_meaning_track_is_dropped_with_a_backup_and_korean_keeps_it(self):
+        self._makeLeitnerDb()
+        conn = getConnection()
+        try:
+            jaCols = {r[1] for r in conn.execute("PRAGMA table_info(srs_card_ja)")}
+            koCols = {r[1] for r in conn.execute("PRAGMA table_info(srs_card_ko)")}
+            self.assertEqual({c for c in jaCols if c.startswith("meaning_")}, set())
+            self.assertTrue({"reading_state", "cloze_state", "reading_due_ts", "cloze_stability"} <= jaCols)
+            self.assertTrue({"meaning_state", "meaning_due_ts", "meaning_stability"} <= koCols)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM vocab_ja").fetchone()[0], 2)   # the words survive
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE name = 'idx_srs_ja_meaning_due'")
+                             .fetchone()[0], 0)
+        finally:
+            conn.close()
+        import sqlite3
+        backup = sqlite3.connect("data/vocab_srs.db.before-meaning-drop.bak")     # full pre-drop copy, old columns intact
+        try:
+            self.assertIn("meaning_due_ts", {r[1] for r in backup.execute("PRAGMA table_info(srs_card_ja)")})
+        finally:
+            backup.close()
 
     def test_fsrs_migration_is_a_no_op_on_reconnect(self):
         self._makeLeitnerDb()

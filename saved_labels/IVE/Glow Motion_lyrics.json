@@ -1,0 +1,708 @@
+[
+    {
+        "lyricId": "93e1335e-b993-473f-b79f-f8a6a47ccb84",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 89,
+            "endChunk": 113
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "My heart like ocean, we can go slow\nWe can go slow",
+        "startChunk": 78,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "de2112c1-19e4-4dee-8783-4dd3becedcca",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 319,
+            "endChunk": 350
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "And we can so glow",
+        "startChunk": 308,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8e10179e-f288-41f8-b1ad-ae99968185b1",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 412,
+            "endChunk": 574
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "수면 위의 sunset, like dance, one look, say less\n눈을 맞춰 비춰 넌",
+        "romanization": "sumyeon wiye sunset, like dance, one look, say less\nnuneul matchweo bichweo neon",
+        "english": "A sunset over the water like dance, one look, say less\nYou meet my gaze, and in it, you are reflected",
+        "startChunk": 401,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cf7b3fcb-32f5-469d-a19b-9204f6101e0a",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 586,
+            "endChunk": 749
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "아른댄 물 빛과 결 사이 all time, it's mine\n반짝임을 따라 dive",
+        "romanization": "areundaen mul bitgwa gyeol sai all time, it's mine\nbanjjagimeul ttara dive",
+        "english": "Amidst the shimmering light and the ripples, \nall time, it’s mine.\nFollowing the sparkle, I dive in.",
+        "startChunk": 575,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "51696c6e-a6cb-46de-aa0a-84fb5af24212",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 755,
+            "endChunk": 838
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "잔잔한 내 맘에\n다가와 넌 make it slow wave",
+        "romanization": "janjanhan nae mame\ndagawa neon make it slow wave",
+        "english": "Into my calm heart,\nyou draw near, make it a slow wave.",
+        "startChunk": 744,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "29ef6520-13f6-41e9-a015-f17f0c472491",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 929,
+            "endChunk": 1009
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "일렁이게 만들 때\nAnd we can so glow",
+        "romanization": "illeong ige mandeul ttae\nAnd we can so glow",
+        "english": "When we make it ripple \nAnd we can so glow",
+        "startChunk": 918,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5006742f-16c8-4927-b617-fbb54fe0daf9",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1113,
+            "endChunk": 1147
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can go slow motion",
+        "startChunk": 1102,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1a500e3a-6084-42d8-892a-a289645a7906",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1220,
+            "endChunk": 1282
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Slow",
+        "startChunk": 1209,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9761d2e1-c7b9-465e-a37a-6eff0f1593e7",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1286,
+            "endChunk": 1319
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can so glow motion",
+        "startChunk": 1275,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3f91c158-a827-4127-a411-9733226d8c66",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1392,
+            "endChunk": 1453
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Glow",
+        "startChunk": 1381,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "83cdc967-650d-4535-ada1-dac8e4be78ee",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1476,
+            "endChunk": 1554
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "스며드는 빛의 sym⁣pho⁣ny\n유혹해 이 꿈속 더 깊게",
+        "romanization": "sumyeodeuneun biche symphony\nyuhokhae i kkumsok deo gipge",
+        "english": "A symphony of permeating light\nLuring you deeper into this dream.",
+        "startChunk": 1465,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "082a1d63-5e39-43ba-8f8d-5c65ce455db9",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1649,
+            "endChunk": 1731
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "어떤 조명도 필요 없이\nI'm good with your fantasy",
+        "romanization": "eotteon jomyeongdo piryo eopseo\nI'm good with your fantasy",
+        "english": "Without needing any lighting\nI'm good with your fantasy",
+        "startChunk": 1638,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "24343232-65bd-4605-909e-ff3d9c9a4a4d",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1811,
+            "endChunk": 1824
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin",
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Right now ||I just want the moment to last",
+        "startChunk": 1800,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bd8bc665-c035-4d33-b823-7ffb5100433e",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1911,
+            "endChunk": 1924
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "For⁣ever",
+        "startChunk": 1900,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6852de7f-88e6-4d48-a71f-4a2322d7bd71",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1962,
+            "endChunk": 2042
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "우린 분명 솔직해\n원한다면 make it all sway",
+        "romanization": "urin bumyeong soljikhae\nweonhandamyeon make it all away",
+        "english": "We’re definitely being honest\nIf you want, let’s make it all sway",
+        "startChunk": 1951,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "75900c4a-5fe6-420c-a407-2dbc3b60fe39",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2132,
+            "endChunk": 2211
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "커져가는 파동에\n맡길수록 반짝일 waves",
+        "romanization": "keojyeoganeun padonge\nmatgilsurok banjjagil waves",
+        "english": "As you surrender to the swelling ripples,\nthe waves will begin to shimmer.",
+        "startChunk": 2121,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e328fd67-13a6-4b44-9830-69fefae7c9a1",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2292,
+            "endChunk": 2381
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "'Cause the good times can go so fast\n본능대로 춤추면 돼",
+        "romanization": "'Cause the good times can go so fast\nbonneungdaero chumchumyeon dwae",
+        "english": "'Cause the good times can go so fast\nJust dance according to your instincts",
+        "startChunk": 2281,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7f146f3b-a967-418b-910f-cdac2fa8a98c",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2473,
+            "endChunk": 2553
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "시선을 다 뺏긴 채\nAnd we can so glow",
+        "romanization": "shiseoneul da ppaetgin chae\nAnd we can go glow",
+        "english": "With my gaze completely captured\nAnd we can go glow",
+        "startChunk": 2462,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e6013fb9-a75c-4f56-9d81-712b9b9041ef",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2657,
+            "endChunk": 2757
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can go slow motion",
+        "startChunk": 2646,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3278c37c-59d0-4567-8f46-4008f8069e66",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2763,
+            "endChunk": 2826
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Slow",
+        "startChunk": 2752,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "50bdb246-2f3d-4bc9-9072-5eb43555683c",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2828,
+            "endChunk": 2930
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can so glow motion",
+        "startChunk": 2817,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b92a828f-6175-4a93-b975-c8108a361414",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2936,
+            "endChunk": 2996
+        },
+        "language": "English",
+        "memberName": [
+            "Liz",
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Glow|| Motion",
+        "startChunk": 2925,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a0f4f381-788e-4819-8da2-41b5bdef41c7",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3038,
+            "endChunk": 3085
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "깊이 더 홀린\n이 느낌이 좋아 난",
+        "romanization": "gipi deo hollin\ni neukkimi joa nan",
+        "english": "I like this feeling \nof being even more deeply captivated",
+        "startChunk": 3027,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ac3eb895-29b6-4db5-8c1f-1163e7202cb4",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3328,
+            "endChunk": 3383
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "꿈을 깨도 계속 돼\nWe just wanna make it all last",
+        "romanization": "kkumeul kkaedo gyeosok dwae\nWe just wanna make it all last",
+        "english": "Even if I wake up, it continues\nWe just wanna make it all last",
+        "startChunk": 3317,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "21f6ed0f-5c3d-473e-b5a8-ab39600a2138",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3503,
+            "endChunk": 3584
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "영원 같은 찰나에\nAnd we can so glow",
+        "romanization": "yeongweon gateun channae\nAnd we can so glow",
+        "english": "In a fleeting moment like eternity \nAnd we can so glow",
+        "startChunk": 3492,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fc02abb3-53fd-4c5a-bac6-5530d932d174",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3686,
+            "endChunk": 3719
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can go slow motion",
+        "startChunk": 3675,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f2841805-9cb5-408d-996c-7212e1407a31",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3742,
+            "endChunk": 3792
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We can go slow ah",
+        "startChunk": 3731,
+        "isAdLib": true,
+        "adLibDuration": 75,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f58dc8e5-c046-4a31-9f83-f8ccedaa3a3d",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3791,
+            "endChunk": 3854
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Slow",
+        "startChunk": 3780,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b2b9ec7b-0114-4c98-9ff5-40a383e3f895",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3824,
+            "endChunk": 3889
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We can go we can go ah ah",
+        "startChunk": 3813,
+        "isAdLib": true,
+        "adLibDuration": 80,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "3434316f-8bd5-43b9-9a1c-aca43c06d149",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3858,
+            "endChunk": 3891
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can so glow motion",
+        "startChunk": 3847,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bc4dc0b3-5a82-424d-9eba-48ad3b277faf",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3909,
+            "endChunk": 3963
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We can still go slow-mo",
+        "startChunk": 3898,
+        "isAdLib": true,
+        "adLibDuration": 75,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0c222d78-975c-41a8-89b8-0556e6b18d88",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3964,
+            "endChunk": 4025
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Glow",
+        "startChunk": 3953,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7ac4466d-2390-4de6-b7f9-4b89c1380da5",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4030,
+            "endChunk": 4131
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can so glow motion",
+        "startChunk": 4019,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "95adb3fe-97de-4674-ae92-9233594a66a6",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4081,
+            "endChunk": 4138
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "We can go slow motion",
+        "startChunk": 4070,
+        "isAdLib": true,
+        "adLibDuration": 75,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b0f5bfa4-44c7-46b7-86c2-a45d14d038a8",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 4134,
+            "endChunk": 4197
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Slow",
+        "startChunk": 4123,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "375b9822-a61e-444e-af09-6e077d818ab4",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4201,
+            "endChunk": 4235
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Motion\nMy heart like ocean, we can so glow motion",
+        "startChunk": 4190,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8b22edce-a4c0-48eb-a88b-ea73176f6fb8",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 4308,
+            "endChunk": 4369
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Glow",
+        "startChunk": 4297,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

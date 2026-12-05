@@ -35,3 +35,6 @@ google-genai
 
 # --- Flashcard scheduling (.claude/FLASHCARD_FSRS_PLAN.md) ---
 fsrs
+
+# Spoken example sentences (scripts/tts_test.py): unofficial Microsoft online TTS; if it starts failing with 403, upgrade this package
+edge-tts

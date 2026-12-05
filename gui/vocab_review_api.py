@@ -10,6 +10,8 @@ exception cross the JS bridge silently (it would otherwise vanish into a browser
 user never sees) - see FLASHCARD_WEB_UPGRADE_PLAN.md's "Error surfacing" note.
 """
 
+import atexit
+import random
 import threading
 import time
 import traceback
@@ -18,15 +20,17 @@ import pygame
 
 from core import vocab_store_ja, vocab_store_ko, vocab_link, gemini_client, translation_log, jlpt_levels
 from core import distractors
+from core.occurrence_pick import pickVariant, SCAN_LIMIT
 from core.reading_quiz import buildReadingChoices
 from core.word_quiz import buildQuestion
-from core import grammar_quiz, grammar_tally
+from core import grammar_quiz, grammar_starred, grammar_tally, katakana_drill, connect_quiz, connect_corpus, connect_gemini, furigana
+from core import cloze
 from core.cloze import buildClozeCard, buildClozeChoiceCard, orderOccurrencesForCloze
 from core.group_registry import GroupRegistry
 from core.karaoke_timing import timeLine, calibrateLag, rowCheck, nudgeAnchor
 from core import tap_store, line_timing
 from core import lyric_file
-from core.lyric_text import findRawLyricText, stripAll, toEditorText, fromEditorText
+from core.lyric_text import dropColourBars, findRawLyricEntry, findRawLyricText, stripAll, toEditorText, fromEditorText
 from core.song_stats import loadRawLabels
 from core.srs_fsrs import formatInterval
 from core.util_functions import (makeSlowClip, pickBestAudioForStem, ensureAudioForPlayback, chunkToMs, clipStartOffsetMs,
@@ -66,6 +70,51 @@ def _songOccurrences(store, vocabId, limit, song):
     return store.getOccurrences(vocabId, limit=limit)
 
 
+def _lineTranslation(occurrence):
+    """The English translation the author saved with this lyric (saved_labels/<group>/<song>_lyrics.json), or None. Lets the
+    cloze show what the whole line means so the blank is not a blind guess."""
+    try:
+        entries, _ = lyric_file._load(lyric_file.lyricsPath(occurrence["group"], occurrence["song"]))
+        entry = findRawLyricEntry(entries, occurrence.get("lyricId"), occurrence["lyricLine"])
+        text = stripAll((entry or {}).get("english") or "").replace("\n", " ").strip()
+        if text:
+            return text
+    except Exception:
+        pass
+    try:                                    # Tatoeba / own sentences keep their English in the DB (core/sentence_matcher.py)
+        from core import sentence_matcher
+        return sentence_matcher.getTranslation(occurrence.get("lyricId"))
+    except Exception:
+        return None
+
+
+def _clozeRuby(card):
+    """Furigana for everything a cloze card shows in Japanese: the (windowed) blanked line, each option, and the whole line with
+    the answer filled in (shown after answering). The blank itself has no kana, so the answer is never given away."""
+    try:
+        blanked = card["blankedLine"]
+        whole = furigana.rubySegments(blanked)           # readings are worked out on the whole line, then the window is cut out
+        focus = card.get("focusLine") or blanked
+        core = focus.strip("…")
+        at = blanked.find(core)
+        if focus == blanked or at < 0 or "".join(s["text"] for s in whole) != blanked:
+            line = whole if focus == blanked else furigana.rubySegments(focus)
+        else:
+            line = furigana.sliceSegments(whole, at, at + len(core))
+            if focus.startswith("…"):
+                line.insert(0, {"text": "…", "ruby": None})
+            if focus.endswith("…"):
+                line.append({"text": "…", "ruby": None})
+        card["ruby"] = {
+            "line": line,
+            "full": furigana.rubySegments(blanked.replace(cloze.BLANK_MARKER, card["answerSurface"])),
+            "choices": [furigana.rubySegments(c["text"]) for c in card.get("choices") or []],
+        }
+    except Exception:
+        traceback.print_exc()        # the card still works without kana
+    return card
+
+
 def _localChunks(text, language):
     """The local tagger's split of a line as head+tail chunks - the ground truth handed to Gemini."""
     if language == "Japanese":
@@ -82,6 +131,8 @@ class VocabReviewApi:
         # VoiceDetectionApp does - init the mixer lazily on first playback request instead.
         self._mixerReady = False
         self._stopTimer = None
+        # Whatever way this process ends, never leave a clip running (a clip is the whole song file with a stop timer).
+        atexit.register(self.shutdown)
         # The multiple-choice cloze needs the distractor word pool (~3 s to build) and the tagger; build both off the
         # UI thread now so the first question doesn't stall.
         threading.Thread(target=self._warmQuizData, daemon=True).start()
@@ -141,8 +192,8 @@ class VocabReviewApi:
         currently displayed card, not prefetched for the whole queue (mirrors _formatBody())."""
         try:
             store = _STORES[language]
-            occurrences = _songOccurrences(store, vocabId, 1, song)
-            occurrence = occurrences[0] if occurrences else None
+            # Scans every occurrence so a line repeated by several singers can be re-rolled (core/occurrence_pick.py).
+            occurrence = pickVariant(_songOccurrences(store, vocabId, SCAN_LIMIT, song))
             linked = vocab_link.getLinkedWords(_LINK_LANGUAGE[language], vocabId)
             return _ok({"occurrence": occurrence, "linked": linked})
         except Exception as exc:
@@ -170,24 +221,109 @@ class VocabReviewApi:
         except Exception as exc:
             return _err(exc)
 
-    def getQuizQuestion(self, language, lemma, lemmaReading, gloss):
+    def getQuizQuestion(self, language, lemma, lemmaReading, gloss, katakanaChance=0.0):
         """One multiple-choice question for a Reading card (.claude/QUIZ_SUITE_PLAN.md, M3 + M4): randomly "reading"
         (pick the reading), "word" (kana + meaning -> pick the kanji word) or, for words on the false-friend list,
         "falseFriend" (pick the real Japanese meaning). Returns {type, label, prompt, choices, answerIndex}, or ok(None)
         when no good question exists so the page shows the plain card. `prompt` is the text to show in place of the
         word (None = keep showing the word). Everything comes from the queue card the page already holds."""
         try:
-            return _ok(buildQuestion(language, lemma, lemmaReading, gloss or []))
+            question = buildQuestion(language, lemma, lemmaReading, gloss or [])
+            # Now and then the readings are shown in katakana instead of hiragana, so katakana gets seen in a place
+            # that already makes you read kana. Only "pick the reading" questions: that is the kanji-pronunciation quiz.
+            if question and question.get("type") == "reading" and random.random() < float(katakanaChance or 0):
+                question = katakana_drill.toKatakanaChoices(question)
+            return _ok(question)
         except Exception as exc:
             return _err(exc)
 
-    def getGrammarQuestion(self, level=None):
+    def getKatakanaQuestion(self, mode="mix"):
+        """One typed-romaji katakana question (core/katakana_drill.py): {type "char"|"word", prompt (katakana), answer
+        (romaji), lookalikes, note, lemma}. Words come from the learner's own vocabulary (readings, transliterated)."""
+        try:
+            words = [{"lemma": c["lemma"], "reading": c.get("lemmaReading") or ""}
+                     for c in vocab_store_ja.listAllVocab(limit=100000)]
+            return _ok(katakana_drill.buildQuestion(words, mode))
+        except Exception as exc:
+            return _err(exc)
+
+    def checkKatakanaAnswer(self, expected, typed):
+        """True when the typed romaji matches (loose about shi/si, tsu/tu and long vowels)."""
+        try:
+            return _ok(katakana_drill.isCorrect(expected, typed))
+        except Exception as exc:
+            return _err(exc)
+
+    def getConnectQuestion(self, mode="mix", source="mix", maxLevel="N3", link=None):
+        """One Connect question (core/connect_quiz.py): {type "pick"|"join", label, prompt, english, ...}. "pick" carries
+        `choices` / `answerIndex`; "join" carries the `accepted` sentences for checkConnectAnswer. `source`: "mix" | "hand" |
+        "corpus" (real Tatoeba sentences, core/connect_corpus.py); `maxLevel`: hardest JLPT level of a corpus sentence. `link`: a retry after a miss:
+        a different sentence with the same particle / connector (the question's own `link` field)."""
+        try:
+            if source == "gemini" and not connect_corpus.geminiBank():
+                return {"ok": False, "error": "No Gemini sentences yet. Press 'Write sentences from my words' first."}
+            question = connect_quiz.buildQuestion(mode, source=source or "mix", maxLevel=maxLevel or "N3",
+                                                    link=link or None)
+            # Furigana for every Japanese string the page shows, so the toggle is instant (no round trip per click).
+            parts = {"a": question["a"], "b": question["b"]}
+            if question["type"] == "join":
+                parts["answer"] = question["answer"]
+            question["ruby"] = {key: furigana.rubySegments(text) for key, text in parts.items()}
+            return _ok(question)
+        except Exception as exc:
+            return _err(exc)
+
+    def makeConnectSentences(self):
+        """Ask Gemini for fresh Connect sentences written from the learner's own not-yet-known words (core/connect_gemini.py).
+        Only sentences the local tagger confirms are kept. Returns {added, rejected, total, byLink, links}."""
+        try:
+            result = connect_gemini.generate(vocab_store_ja.listAllVocab(limit=100000))
+            connect_corpus.reload()
+            return _ok(result)
+        except gemini_client.GeminiError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def checkConnectAnswer(self, accepted, typed):
+        """True when the typed joined sentence reads the same as an accepted one (kanji / kana / punctuation ignored)."""
+        try:
+            return _ok(connect_quiz.isCorrect(accepted or [], typed))
+        except Exception as exc:
+            return _err(exc)
+
+    def checkReadingAnswer(self, expected, typed):
+        """True when the typed reading (romaji, hiragana or katakana) equals the word's reading; the long-vowel mark
+        and spaces are ignored (core/romaji.toHiraganaQuery normalises both sides)."""
+        try:
+            from core.romaji import toHiraganaQuery
+            return _ok(bool(typed and typed.strip()) and toHiraganaQuery(expected) == toHiraganaQuery(typed))
+        except Exception as exc:
+            return _err(exc)
+
+    def getGrammarQuestion(self, level=None, focus="favour"):
         """One Grammar ("Parse it") question about one of the learner's own verbs or i-adjectives (core/grammar_quiz.py,
         core/verb_chain.py). Japanese only. {type, label, prompt, choices, answerIndex, points, surface, lemma, breakdown,
-        notes}, or ok(None) when no word can be quizzed. `level` 1-3 caps how many helper endings the form has."""
+        notes, formKey, starred}, or ok(None) when no word can be quizzed. `level` 1-3 caps how many helper endings the form
+        has. `focus`: "favour" (starred forms more often), "only" (starred forms only), "off" (ignore stars)."""
         try:
             lemmas = [c["lemma"] for c in vocab_store_ja.listAllVocab(limit=100000)]
-            return _ok(grammar_quiz.buildGrammarQuestion(lemmas, level=int(level) if level else None))
+            return _ok(grammar_quiz.buildGrammarQuestion(lemmas, level=int(level) if level else None, focus=focus or "favour"))
+        except Exception as exc:
+            return _err(exc)
+
+    def getStarredForms(self):
+        """{starred: [{key, ops, terminal, label}], choices: {helpers, endings}} for the Grammar quiz's starred-forms list."""
+        try:
+            return _ok({"starred": grammar_starred.listStarred(), "choices": grammar_starred.formChoices()})
+        except Exception as exc:
+            return _err(exc)
+
+    def setFormStarred(self, ops, terminal, starred):
+        """Star / unstar a form (ops list + terminal key) so the Grammar quiz asks it more often."""
+        try:
+            grammar_starred.setStarred(list(ops or []), terminal, bool(starred))
+            return _ok()
         except Exception as exc:
             return _err(exc)
 
@@ -268,16 +404,18 @@ class VocabReviewApi:
                     if card:
                         card["group"] = occurrence["group"]
                         card["song"] = occurrence["song"]
-                        return _ok(card)
+                        card["translation"] = _lineTranslation(occurrence)
+                        return _ok(_clozeRuby(card))
                 if typed is None or not choice:
                     card = buildClozeCard(language, lemma, occurrence["lyricLine"])
                     if card:
                         card["group"] = occurrence["group"]
                         card["song"] = occurrence["song"]
+                        card["translation"] = _lineTranslation(occurrence)
                         if not choice:
-                            return _ok(card)
+                            return _ok(_clozeRuby(card) if language == "Japanese" else card)
                         typed = card
-            return _ok(typed)
+            return _ok(_clozeRuby(typed) if typed and language == "Japanese" else typed)
         except Exception as exc:
             return _err(exc)
 
@@ -304,6 +442,172 @@ class VocabReviewApi:
                 return _ok({"language": language, "entries": entries,
                             "chunks": korean_grammar_breakdown.groupIntoChunks(entries, text)})
             return _ok({"language": language, "entries": [], "chunks": None})
+        except Exception as exc:
+            return _err(exc)
+
+    def parseText(self, text, extraNames=None):
+        """Add-text mode (.claude/TEXT_INTAKE_PLAN.md, M3): parse pasted Japanese reading material (a magazine sentence,
+        a manga bubble) via core.text_intake.parseSentence. Returns {normalized, changes, warnings, chunks, words} where
+        each word is {surface, lemma, reading, category, meaning, kind, status, count}: kind "word" | "name" | "proper" |
+        "suffix", status "new" | "queued" | "learning" | "known". `names` lists the personal names / handles found (their tokens
+        are not in `words`): {surface, reading, status "saved" | "guess", source, note, count}. `extraNames` ([{surface,
+        reading, note}]) are names the learner typed in but has not saved yet: treated as saved for this parse only. Nothing is
+        written."""
+        try:
+            from core import names, text_intake
+            known = dict(names.loadNames())
+            known.update({(n.get("surface") or "").strip(): {"reading": (n.get("reading") or "").strip(), "note": n.get("note") or ""}
+                          for n in (extraNames or []) if (n.get("surface") or "").strip() and (n.get("reading") or "").strip()})
+            parsed = text_intake.parseSentence(text or "", names=known)
+            words = [{k: v for k, v in w.items() if k not in ("analysis", "cognate", "pinyin")} for w in parsed["words"]]
+            return _ok({"normalized": parsed["normalized"], "changes": parsed["changes"],
+                        "warnings": parsed["warnings"], "chunks": parsed["chunks"], "words": words,
+                        "names": parsed["names"]})
+        except Exception as exc:
+            return _err(exc)
+
+    def addText(self, text, source, skip=None, alreadyKnown=None, names=None):
+        """Save a pasted sentence (core.text_store.addSentence): every ordinary word becomes a card (or gains this
+        sentence as an occurrence if it has one), listed in `skip` -> created suspended, in `alreadyKnown` -> seeded
+        known. `names` = [{surface, reading, note, card}] the learner confirmed: saved to the names list (and optionally given a
+        reading-only card). Returns the addSentence summary."""
+        try:
+            from core import text_store
+            return _ok(text_store.addSentence(text or "", source or "", skip=skip or (), alreadyKnown=alreadyKnown or (),
+                                              names=names or ()))
+        except Exception as exc:
+            return _err(exc)
+
+    def lookupName(self, surface, parts=None, taggerSplit=None):
+        """Ranked readings for one written name (core.name_readings, JMnedict), for the Names rows of Add text. `surface` may be a full
+        name: every surname | given cut is tried and returned best first, each with ranked candidate readings and the reasons
+        ({available, options}; options may be empty). `parts` = [{surface, reading}] are the tagger's tokens, used as hints
+        (UniDic agreeing with a reading is a small bonus, never trusted alone); `taggerSplit` is where it cut surname | given."""
+        try:
+            from core import name_readings
+            hints = {p.get("surface"): p.get("reading") or "" for p in (parts or []) if p.get("surface")}
+            return _ok({"available": name_readings.isAvailable(),
+                        "options": name_readings.splits(surface or "", taggerSplit=taggerSplit, hints=hints)})
+        except Exception as exc:
+            return _err(exc)
+
+    def searchNames(self, query):
+        """The name lookup box. Romaji, hiragana or katakana ("myoui", "みょうい") -> {kind: "reading", hiragana, results: the written
+        names read that way}; anything with kanji -> {kind: "written", options: the ranked readings / splits of that written name}."""
+        try:
+            from core import name_readings
+            query = (query or "").strip()
+            if any(0x4E00 <= ord(ch) <= 0x9FFF for ch in query):
+                return _ok({"kind": "written", "available": name_readings.isAvailable(),
+                            "options": name_readings.splits(query)})
+            found = name_readings.searchByReading(query)
+            return _ok({"kind": "reading", "available": name_readings.isAvailable(), **found})
+        except Exception as exc:
+            return _err(exc)
+
+    def kanaFromRomaji(self, text):
+        """Romaji -> hiragana for a typed reading ("myoui" -> "みょうい"); other characters pass through."""
+        try:
+            from core.romaji import romajiToHiragana
+            return _ok(romajiToHiragana(text or ""))
+        except Exception as exc:
+            return _err(exc)
+
+    def listNames(self):
+        """The learner's saved names: [{surface, reading, note}], most recently changed first."""
+        try:
+            from core import names
+            return _ok(names.listNames())
+        except Exception as exc:
+            return _err(exc)
+
+    def saveName(self, surface, reading, note="", split=None):
+        """Save or correct one name's reading (core.names.saveName); `split` = where it cuts surname | given name."""
+        try:
+            from core import names
+            return _ok({"isNew": names.saveName(surface, reading, note, split=split)})
+        except ValueError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def deleteName(self, surface):
+        try:
+            from core import names
+            return _ok({"deleted": names.deleteName(surface)})
+        except Exception as exc:
+            return _err(exc)
+
+    def levelLoad(self, level, apply=False):
+        """JLPT level loader (core.level_loader): a card for every word of `level` ("N5".."N1") that has none. apply=False is a
+        preview that writes nothing. Returns {level, total, added, existing, unresolved} with counts plus the `unresolved` words."""
+        try:
+            from core import level_loader
+            r = level_loader.loadLevel(level, apply=bool(apply))
+            return _ok({"level": r["level"], "total": r["total"], "added": len(r["added"]),
+                        "existing": len(r["existing"]), "unresolved": r["unresolved"]})
+        except Exception as exc:
+            return _err(exc)
+
+    def listLemmaOverrides(self):
+        """The learner's "use kana" rules: [{lemma, kana}], newest first (core.lemma_overrides)."""
+        try:
+            from core import lemma_overrides
+            return _ok(lemma_overrides.listOverrides())
+        except Exception as exc:
+            return _err(exc)
+
+    def lemmaOptions(self, lemma, reading):
+        """The "spelling..." picker of Add text: every way to write `reading` (the word's dictionary reading in hiragana), kana first,
+        each with its own meaning - [{lemma, gloss, kana, everyday, current}] (core.expressions.spellingOptions). `lemma` marks the
+        current one."""
+        try:
+            from core import expressions
+            return _ok(expressions.spellingOptions(reading or "", current=lemma))
+        except Exception as exc:
+            return _err(exc)
+
+    def saveLemmaOverride(self, lemma, kana):
+        """Replace the lemma the tagger produced (とうとう -> 蕩々, つき -> 突き) by `kana`: the kana word ("use kana") or another
+        spelling picked from lemmaOptions. Applies only to text typed in kana, and only to that exact lemma."""
+        try:
+            from core import lemma_overrides
+            return _ok({"isNew": lemma_overrides.saveOverride(lemma, kana)})
+        except ValueError as exc:
+            return {"ok": False, "error": str(exc)}
+        except Exception as exc:
+            return _err(exc)
+
+    def deleteLemmaOverride(self, lemma):
+        try:
+            from core import lemma_overrides
+            return _ok({"deleted": lemma_overrides.deleteOverride(lemma)})
+        except Exception as exc:
+            return _err(exc)
+
+    @staticmethod
+    def _textKey(text, source):
+        """(normalized text, source, lyricId) exactly as addText stores a sentence, so attempts graded here line up with the
+        saved occurrence (same group "Reading", same source, same line text)."""
+        from core import text_intake, text_store
+        normalized = text_intake.normalizeText(text or "")[0]
+        return normalized, (source or "").strip() or text_store.DEFAULT_SOURCE, text_store.sentenceId(normalized)
+
+    def gradeText(self, text, answer, source=""):
+        """Translation quiz for pasted reading material (.claude/TEXT_INTAKE_PLAN.md, M4): the same Gemini grader and
+        translation_attempt log as a lyric line, filed under group "Reading" with `source` as the "song". Works whether or not
+        the sentence has been saved as cards. Returns gradeTranslation's result."""
+        try:
+            normalized, source, lyricId = self._textKey(text, source)
+            return self.gradeTranslation(normalized, "Japanese", answer, vocab_store_ja.READING_GROUP, source, [], lyricId)
+        except Exception as exc:
+            return _err(exc)
+
+    def getTextTranslationHistory(self, text, source=""):
+        """Earlier translation attempts at this pasted text under this source: {history, summary}."""
+        try:
+            normalized, source, _ = self._textKey(text, source)
+            return self.getTranslationHistory(normalized, "Japanese", vocab_store_ja.READING_GROUP, source)
         except Exception as exc:
             return _err(exc)
 
@@ -475,6 +779,35 @@ class VocabReviewApi:
         except Exception as exc:
             return _err(exc)
 
+    def speakSentence(self, text, slow=False):
+        """Reads an example sentence aloud (a line with no song clip) with a neural voice (core.sentence_audio). The clip is made the
+        first time (needs internet, ~1-2 s) and kept on disk, so later plays are instant and offline. Returns {"cached": whether it
+        was already on disk}; if the clip cannot be made the error says why (offline, service refused)."""
+        try:
+            from core import sentence_audio
+            speed = "slow" if slow else "normal"
+            wasCached = sentence_audio.isCached(text, speed)
+            path = sentence_audio.ensureAudio(text, speed)
+            if self._stopTimer is not None:
+                self._stopTimer.cancel()
+                self._stopTimer = None
+            self._ensureMixer()
+            pygame.mixer.music.load(path)
+            pygame.mixer.music.play()
+            return _ok({"cached": wasCached})
+        except Exception as exc:
+            return _err(exc)
+
+    def prefetchSentenceAudio(self, text):
+        """Makes the normal-speed clip for a sentence in the background-friendly way (no playback), so its Speak button is instant.
+        Never an error for the page: offline just means it is made on the first click instead."""
+        try:
+            from core import sentence_audio
+            sentence_audio.ensureAudio(text, "normal")
+            return _ok(True)
+        except Exception:
+            return _ok(False)
+
     def stopAudio(self):
         """Stops any occurrence clip currently playing (called when the flashcard changes)."""
         try:
@@ -552,19 +885,29 @@ class VocabReviewApi:
             durationSec = (clipMs - offsetMs) / 1000
 
             rate = float(rate or 1.0)
-            if rate < 1.0:
-                pygame.mixer.music.load(makeSlowClip(cachedPath, startSec, durationSec, rate))
-                pygame.mixer.music.play()
-                durationSec = durationSec / rate
-            else:
-                rate = 1.0
-                pygame.mixer.music.load(cachedPath)
-                pygame.mixer.music.play(start=startSec)
+            try:
+                if rate < 1.0:
+                    pygame.mixer.music.load(makeSlowClip(cachedPath, startSec, durationSec, rate))
+                    pygame.mixer.music.play()
+                    durationSec = durationSec / rate
+                else:
+                    rate = 1.0
+                    pygame.mixer.music.load(cachedPath)
+                    pygame.mixer.music.play(start=startSec)
 
-            startedAtMs = time.time() * 1000           # the moment play() returned: audio is running from here
-            self._stopTimer = threading.Timer(durationSec, pygame.mixer.music.stop)
-            self._stopTimer.daemon = True
-            self._stopTimer.start()
+                startedAtMs = time.time() * 1000           # the moment play() returned: audio is running from here
+                timer = threading.Timer(durationSec, pygame.mixer.music.stop)
+                timer.daemon = True
+                timer.start()                              # can raise (e.g. while the interpreter is shutting down)
+                self._stopTimer = timer
+            except Exception:
+                # The player runs the WHOLE song file; only this timer ends the clip. No timer -> no playback, never a song that
+                # plays on to its end.
+                try:
+                    pygame.mixer.music.stop()
+                except Exception:
+                    pass
+                raise
             # What the page needs to run its own karaoke clock (the audio lives in this process, JS cannot read
             # its position): the clip's absolute start chunk, how far into the clip playback actually began, and
             # the clip length. chunk now = clipStartChunk + (offsetMs + (elapsed ms - latencyMs) * rate) / CHUNK_MS.
@@ -609,6 +952,15 @@ class VocabReviewApi:
                 if member.get("name") == first and member.get("color"):
                     return _ok(member["color"])
             return _ok(None)
+        except Exception as exc:
+            return _err(exc)
+
+    def getMemberColors(self, group, singers):
+        """Colour (or None) for each name in `singers`, in order - one per voice of a "||" parallel-voice line."""
+        try:
+            members = (_groupRegistry.groups.get(group) or {}).get("members", [])
+            byName = {m.get("name"): m.get("color") for m in members if m.get("color")}
+            return _ok([byName.get(name) for name in (singers or [])])
         except Exception as exc:
             return _err(exc)
 
@@ -681,7 +1033,8 @@ class VocabReviewApi:
         if not measured:
             lag = TAP_LAG_MS * float(rate or 1.0) / CHUNK_DURATION_MS
         corrected = {i: max(float(startChunk), chunk - lag) for i, chunk in raw.items()}
-        return {"text": timingText, "id": resolvedId, "rows": rows, "base": base, "corrected": corrected, "raw": raw,
+        anchors = corrected
+        return {"text": timingText, "id": resolvedId, "rows": rows, "base": base, "corrected": corrected, "anchors": anchors, "raw": raw,
                 "lag": lag, "spread": spread, "measured": measured}
 
     def saveTaps(self, group, song, startChunk, endChunk, lyricLine, singers, language, lyricId, taps,
@@ -695,7 +1048,7 @@ class VocabReviewApi:
         try:
             t = self._prepareTaps(group, song, startChunk, endChunk, lyricLine, singers, language, lyricId, taps,
                                   unit, rate)
-            tap_store.saveTake(group, song, self._tapKey(t["id"], unit), t["base"]["words"], t["corrected"],
+            tap_store.saveTake(group, song, self._tapKey(t["id"], unit), t["base"]["words"], t["anchors"],
                                lag=round(t["lag"], 2), raw=t["raw"], rate=float(rate or 1.0))
             timing = self._timed(group, song, startChunk, endChunk, t["text"], t["id"], t["rows"], singers, language, unit)
             return _ok({"lag": round(t["lag"], 2), "spread": t["spread"], "measured": t["measured"], "timing": timing,
@@ -714,9 +1067,9 @@ class VocabReviewApi:
             t = self._prepareTaps(group, song, startChunk, endChunk, lyricLine, singers, language, lyricId, taps,
                                   unit, rate)
             timing = timeLine(t["text"], language, startChunk, endChunk, t["rows"], singers,
-                              anchors=t["corrected"], unit=unit)
+                              anchors=t["anchors"], unit=unit)
             return _ok({"lag": round(t["lag"], 2), "spread": t["spread"], "measured": t["measured"],
-                        "timing": timing, "estimate": t["base"], "anchors": t["corrected"],
+                        "timing": timing, "estimate": t["base"], "anchors": t["anchors"],
                         "rowCheck": rowCheck(t["corrected"], t["base"]["stretchStarts"])})
         except Exception as exc:
             return _err(exc)
@@ -782,7 +1135,7 @@ class VocabReviewApi:
         try:
             if startChunk is None or endChunk is None or endChunk <= startChunk:
                 return _ok(None)
-            text = fromEditorText(editorText).replace("|", "")
+            text = dropColourBars(fromEditorText(editorText))
             result = timeLine(text, language, startChunk, endChunk, loadRawLabels(group, song), singers)
             rows = [{"start": a, "end": b, "seconds": round((b - a) * CHUNK_DURATION_MS / 1000, 1), "words": " ".join(words)}
                     for a, b, words in result["rows"]]

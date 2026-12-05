@@ -1,3 +1,4 @@
+import math
 from PIL import ImageTk, Image, ImageDraw
 import tkinter.font as tkFont
 
@@ -400,7 +401,8 @@ class TrackItem:
         safeIndex = min(chunkIndex, len(self.timeline) - 1)
         value = self.timeline[safeIndex]
         
-        timerText = f"{value:.1f}" if value > 0.0 else ''
+        # floor to the tenth (f"{:.1f}" rounds); epsilon guards float error like 0.3 -> 0.2999
+        timerText = f"{math.floor(value * 10 + 1e-9) / 10:.1f}" if value > 0.0 else ''
         # print(f"Timer text: {timerText}")
         
         x, y = self.parent.canvas.coords(self.imageId)

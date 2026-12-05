@@ -137,6 +137,12 @@ def _posClass(posTags: list) -> str:
         return "na-adj"
     if "adverb" in joined:
         return "adverb"
+    # Function words are not nouns: a conjunction (何故なら) among nouns is a giveaway, and the reverse. Each gets its own bucket.
+    for tag, name in (("conjunction", "conjunction"), ("particle", "particle"), ("interjection", "interjection"),
+                      ("pronoun", "pronoun"), ("counter", "counter"), ("prefix", "affix"), ("suffix", "affix"),
+                      ("expressions", "expression"), ("pre-noun adjectival", "adnominal")):
+        if tag in joined:
+            return name
     return "noun"
 
 

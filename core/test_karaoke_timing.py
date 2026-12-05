@@ -596,6 +596,18 @@ class TapsDecideTheRowTests(unittest.TestCase):
         self.assertEqual(segmentLine("Moon night", "Japanese")[0]["text"], "Moon")
         self.assertEqual(len([p for p in segmentLine("Moon night", "Japanese") if p["isWord"]]), 2)
 
+    def test_unsteady_by_unit_gaps_fall_back_to_the_steadier_by_time_lag(self):
+        """Real takes: IVE SNAKESKIN 4052 (by-unit gaps 5.3/25.9/21.7 -> a 21.7 lag) and ITZY RINGO 2825 (3.4/28.5 -> 16)
+        - the text put a word in the wrong row, but the first tap after each row start is a steady ~5-7 / ~3.5."""
+        lag, spread = calibrateLag({0: 4057.28, 1: 4062.4, 2: 4077.18, 3: 4082.0, 4: 4095.95, 5: 4100.44, 6: 4110.66},
+                                   {0: 4052, 4: 4070, 6: 4089}, [4052, 4070, 4089])
+        self.assertEqual(round(lag, 1), 6.9)
+        lag, spread = calibrateLag({0: 2828.39, 1: 2840.78, 2: 2853.6, 3: 2858.99, 4: 2865.72, 5: 2878.54},
+                                   {0: 2825, 5: 2850}, [2825, 2850], minLag=1.5)
+        self.assertEqual(round(lag, 1), 3.5)
+        # without a by-time reading the by-unit lag is all there is
+        self.assertEqual(calibrateLag({0: 4057, 4: 4096}, {0: 4052, 4: 4070})[0], 15.5)
+
     def test_lag_by_unit_is_still_used_when_the_text_got_the_rows_right(self):
         base = timeLine("가나 다라", "Korean", 100, 310, [["A", 100, 200, False, False], ["A", 210, 310, False, False]], ["A"])
         self.assertEqual(calibrateLag({0: 112, 1: 222}, base["rowStarts"], base["stretchStarts"]), (12, 0))

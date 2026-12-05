@@ -1,0 +1,458 @@
+[
+    {
+        "lyricId": "c81e1669-b7c8-43d0-959a-9aefe4ebe1c3",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 387,
+            "endChunk": 438
+        },
+        "language": "English",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Like a bulldozer, like a tank, like a soldier",
+        "startChunk": 376,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "27e7ba66-a70a-4ae6-9de8-e36a64cd853c",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 560,
+            "endChunk": 640
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "壊すよ君の心のガード\n一つ残らず奪うよ ハート",
+        "romanization": "kowasu yo kimi no kokoro no gādo\nhito tsu nokora zu ubau yo hāto",
+        "english": "I'm gonna strike down your guard\nI'm gonna steal every bit of your heart",
+        "startChunk": 549,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "355c2eea-2764-4528-b79b-1fd223fcca92",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 748,
+            "endChunk": 783
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "こんな気持ちは初めて大事件だよ",
+        "romanization": "konna kimochi wa hajimete dai jiken da yo",
+        "english": "I’ve never felt this way before! A major thing!",
+        "startChunk": 737,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "afb9f7ed-7856-4968-9f7f-46da5a913791",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 923,
+            "endChunk": 957
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "君に出逢った途端に\nドキドキ止まらない Oh no",
+        "romanization": "kimi ni deatta totan ni\ndokidoki tomara nai Oh no",
+        "english": "Ever since I met you\nmy heart won’t stop pounding",
+        "startChunk": 912,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "44b2482a-6085-454d-969b-0e70381af9a2",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 1096,
+            "endChunk": 1136
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "鼓動は 4 beat スピードアップ 8 beat\nたちまち速くなる",
+        "romanization": "kodō wa four beat supīdoappu eight beat\ntachimachi hayaku naru",
+        "english": "The heart beats in four, but it’s doubled up to eight\nSpeeding up so fast",
+        "startChunk": 1085,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "68b8fb1f-83ec-46b0-bf6e-0b023691cc01",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 1270,
+            "endChunk": 1416
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "ドキドキってドキドキって\nあれれ? これは初めてって\nどうしよう My love woo",
+        "romanization": "dokidoki tte dokidoki tte\narere? kore wa hajimete tte\ndō shiyō My love woo",
+        "english": "Like, thump thump, thump thump\nOMG, this is all new to me\nWhat am I supposed to do? My love woo",
+        "startChunk": 1259,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c31d170e-0aa8-400f-a1b9-c8e985cb6f4f",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 1432,
+            "endChunk": 1482
+        },
+        "language": "English",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Like a bulldozer, like a tank, like a soldier",
+        "startChunk": 1421,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7fdf7087-5761-4d08-9ce8-07ea00e1a128",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 1603,
+            "endChunk": 1684
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "壊すよ君の心のガード\n一つ残らず奪うよ ハート",
+        "romanization": "kowasu yo kimi no kokoro no gādo\nhito tsu nokora zu ubau yo hāto",
+        "english": "I'm gonna strike down your guard\nI'm gonna steal every bit of your heart",
+        "startChunk": 1592,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "625f0ec9-4617-4d8a-86b7-28bc903cf657",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 1781,
+            "endChunk": 1828
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "君が好きよ絶対本命よ",
+        "romanization": "kimi ga suki yo zettai honmē yo",
+        "english": "I like you for real, you are the one",
+        "startChunk": 1770,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4f3a6066-5d5c-403a-88a2-ee27bf0c1103",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 1951,
+            "endChunk": 2033
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "はち切れそうな想い全て\n打ち明けたいの願い込めて",
+        "romanization": "hachikire sō na omoi subete\nuchiake tai no negai kome te",
+        "english": "My heart is about to explode, all of it\nI want to tell you with all my heart",
+        "startChunk": 1940,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "10a7fea0-9cfd-43ae-ba68-1e4c0f774778",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 2185,
+            "endChunk": 2219
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "どうやって伝えよう\nメイルや手紙じゃ No no",
+        "romanization": "dō yatte tsutaeyō\nmēru ya tegami ja No no",
+        "english": "How can I tell you?\nMail or letters won’t do, no no",
+        "startChunk": 2174,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7b8eab0a-6121-494b-9e6c-b19ccc56fad4",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 2358,
+            "endChunk": 2393
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "Face to face 向き合って\n言葉と笑顔で Alright oh oh",
+        "romanization": "Face to face mukiatte\nkotoba to egao de Alright oh oh",
+        "english": "Face to face with you \nI’ll put into words with a smile, alright!",
+        "startChunk": 2347,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9cdce8f5-edb6-41f2-98a2-eb859fcc5557",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 2533,
+            "endChunk": 2570
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "「あのね、私、大事な話…」\nそこまで言えたけど",
+        "romanization": "( ano ne, watashi, daiji na hanashi…)\nsoko made ie ta kedo",
+        "english": "“Um, I have something I need to tell you…”\nOk, I got that far",
+        "startChunk": 2522,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8663c316-9ff1-42e0-8931-a8402e05a391",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 2705,
+            "endChunk": 2851
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "ドキドキってドキドキって\nやばば! 何も言えなくて\n覚悟決めて Woo",
+        "romanization": "dokidoki tte dokidoki tte\nya baba! nani mo ie naku te\nkakugo kime te Woo",
+        "english": "Like, thump thump, thump thump\nOMG, I’m completely tongue-tied\nI need to pull myself together, woo",
+        "startChunk": 2694,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "19113614-08c8-4725-81c3-bb2c20ec6d9a",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 2867,
+            "endChunk": 2916
+        },
+        "language": "English",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Like a bulldozer, like a tank, like a soldier",
+        "startChunk": 2856,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "79945304-ab6a-45cb-977c-189603bd8f28",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 3038,
+            "endChunk": 3119
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "壊すよ君の心のガード\n一つ残らず奪うよ ハート",
+        "romanization": "kowasu yo kimi no kokoro no gādo\nhito tsu nokora zu ubau yo hāto",
+        "english": "I'm gonna strike down your guard\nI'm gonna steal every bit of your heart",
+        "startChunk": 3027,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "998e8cb3-db48-49f0-b579-ec2a97bec50b",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 3216,
+            "endChunk": 3263
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "君が好きよ絶対本命よ",
+        "romanization": "kimi ga suki yo zettai honmē yo",
+        "english": "I like you for real, you are the one",
+        "startChunk": 3205,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4b76b292-f5a1-4dc1-b95d-d586a776d2f2",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 3385,
+            "endChunk": 3468
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "はち切れそうな想い全て\n打ち明けたいの願い込めて",
+        "romanization": "hachikire sō na omoi subete\nuchiake tai no negai kome te",
+        "english": "My heart is about to explode, all of it\nI want to tell you with all my heart",
+        "startChunk": 3374,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d16f7196-8e23-4173-a54d-180c64792387",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 3614,
+            "endChunk": 3679
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "乗り込め Boom boom boom\n君の心へと Zoom zoom zoom",
+        "romanization": "norikome Boom boom boom\nkimi no kokoro e to Zoom zoom zoom",
+        "english": "Gonna ride it, boom boom boom\nTo your heart, zoom zoom zoom",
+        "startChunk": 3603,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "18d14f14-ec7d-4a96-8151-ac87a14b34d6",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 3770,
+            "endChunk": 3851
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "ガードはガチガチの It’s like a steel\n強引に Going straight, make it real",
+        "romanization": "gādo wa gachigachi no It’s like a steel\ngōin ni Going straight, make it real",
+        "english": "You have your guard up, it’s like a steel\nGonna strike it down, going straight, make it real",
+        "startChunk": 3759,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "92db98ef-ee76-487a-9ebb-02cc7ea2e295",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 3952,
+            "endChunk": 4003
+        },
+        "language": "English",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Like a bulldozer, like a tank, like a soldier",
+        "startChunk": 3941,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "124bec6a-9f1a-42e5-93c6-8a1c278a499d",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 4126,
+            "endChunk": 4206
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "イチカバチカで戦闘モード\n二人きりで張り詰めたムード",
+        "romanization": "ichikabachika de sentō mōdo\nfutari kiri de haritsume ta mūdo",
+        "english": "I’m taking my chances going into attack mode\nJust the two of us in this tense mood",
+        "startChunk": 4115,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7807a0ce-6296-4e71-a65b-30b47530d70f",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 4302,
+            "endChunk": 4354
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "やっと逢えたよきっとね運命よ",
+        "romanization": "yatto ae ta yo kitto ne unmē yo",
+        "english": "We meet at last, there’s no doubt, it’s fate",
+        "startChunk": 4291,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1305cf41-4828-4687-9f3d-22c27fec4369",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 4474,
+            "endChunk": 4554
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "後悔先に立たないなら\n今こそ本気ぶつけるから",
+        "romanization": "I don’t want to regret later\nIt’s now or never, gonna give you my all",
+        "english": "",
+        "startChunk": 4463,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

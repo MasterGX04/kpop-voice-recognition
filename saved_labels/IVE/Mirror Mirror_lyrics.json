@@ -1,0 +1,479 @@
+[
+    {
+        "lyricId": "c11bf5cd-b5c4-4da1-8f39-208afdb709a4",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 564,
+            "endChunk": 663
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "This is not a dream, 어젯밤에 긴\n잠에 들었는데",
+        "romanization": "This is not a dream, eojetbame gin\njame deureonneunde",
+        "english": "This is not a dream, last night\nI fell into a deep long sleep",
+        "startChunk": 553,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4b65a776-32cb-4233-a967-9ec88e4ef774",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 688,
+            "endChunk": 793
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "걷힌 이불이 까만 두 발이\n뭔가 좀 수상해",
+        "romanization": "geochin iburi kkaman du bari\nmweonga jom susanghae",
+        "english": "My bare feet peeking out from under the blanket\nThere's something a bit suspicious",
+        "startChunk": 677,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5557f49c-d24d-40ff-a971-1f03f3b01a5b",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 799,
+            "endChunk": 928
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "의식을 재운 내 본능은\n너를 향하고",
+        "romanization": "uishigeul jaeun nae bonneungeun\nneoreul hyanghage",
+        "english": "Lulling my mind to sleep, my instincts \nTurn to you",
+        "startChunk": 788,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4d53d278-2481-43d9-ab60-1967d7325c1c",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 934,
+            "endChunk": 964
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "찢긴 기억의 한쪽 모서리를\n혼자 추리를 해",
+        "romanization": "jjitgin gieoke hanjjok moseorireul\nhonja churireul hae",
+        "english": "Piecing together a torn corner of my memories\nBy myself",
+        "startChunk": 923,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b1678dc0-92fd-42c4-9fb6-f4bea768f0fe",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1050,
+            "endChunk": 1230
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Mirror, mirror on the wall\n방금 본 건 비밀로\n새벽이슬을 밟고\n돌아온 나의 모습",
+        "romanization": "Mirror, mirror on the wall\nbanggeum bon geon bimillo\nsaebyeogiseureul balpgo\ndoraon naye moseup",
+        "english": "Mirror, mirror on the wall\nKeep what you just saw a secret\nThe sight of me returning\nwalking upon the early morning dew",
+        "startChunk": 1039,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a098d591-7903-4d70-a72d-58328c92e5bb",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1298,
+            "endChunk": 1475
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Mirror, mirror on the wall\n넌 평소처럼 날 비춰줘\n흐트러짐이란 없는\n완벽히 완벽한 모습",
+        "romanization": "Mirror, mirror on the wall\nneon pyeongsocheoreom nal bichweojweo\nheuteureojimiran eomneun\nwanbyeokhi wanbyeokhan moseup",
+        "english": "Mirror, mirror on the wall\nReflect me just as you always do\nWithout a single flaw\nIn a state of absolute perfection",
+        "startChunk": 1287,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "32f502f7-3a47-46b1-af44-9364156704f6",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1632,
+            "endChunk": 1671
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, I know, I know, I know\nOh, I know, I know, I know",
+        "startChunk": 1621,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e69c7bc7-35ed-442d-aefc-41260d51f190",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 1795,
+            "endChunk": 1914
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "반쯤 열린 저 문틈 사이로\n따라온 바깥공기",
+        "romanization": "banjjeum yeollin jeo munteum sairo\nttaraon bakkatgonggi",
+        "english": "Through the gap in that half-open door\nthe outside air followed in",
+        "startChunk": 1784,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f0e685a9-de73-4e60-ae1a-6291df06fcf0",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 1914,
+            "endChunk": 1975
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "어둠은 deep, 시간은 late\n내 맘은 참았던 기침을 해",
+        "romanization": "eodumeun deep, shiganeun late\nnae mameun chamatteon gichimeul hae",
+        "english": "The darkness is deep, the time is late\nMy heart coughs the cough it has been holding back",
+        "startChunk": 1903,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c1f399ba-3b87-49d7-b327-944408c4fe97",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2038,
+            "endChunk": 2162
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "그림자를 잃어버린\n기분이 들어",
+        "romanization": "geurimjareul ireobeorin\ngibuni deureo",
+        "english": "I feel like I've\nlost my shadow",
+        "startChunk": 2027,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6b3189bb-7252-41b1-bc64-9395ff976cca",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2167,
+            "endChunk": 2196
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "너는 분명히 나와 이어진\n거기 있었는데",
+        "romanization": "neoneun bunmyeonghi nawa ieojin\ngeogi isseonneunde",
+        "english": "You were clearly there\nconnected to me",
+        "startChunk": 2156,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8045a199-a2f2-4490-9dff-23d80e35c94a",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2284,
+            "endChunk": 2345
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Mirror, mirror on the wall\n방금 본 건 비밀로\n새벽이슬을 밟고\n돌아온 나의 모습",
+        "romanization": "Mirror, mirror on the wall\nbanggeum bon geon bimillo\nsaebyeogiseureul balpgo\ndoraon naye moseup",
+        "english": "Mirror, mirror on the wall\nKeep what you just saw a secret\nThe sight of me returning\nwalking upon the early morning dew",
+        "startChunk": 2273,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7c4b6c2a-d661-469a-9e9b-31f9871e6779",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2530,
+            "endChunk": 2710
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Mirror, mirror on the wall\n넌 평소처럼 날 비춰줘\n흐트러짐이란 없는\n완벽히 완벽한 모습",
+        "romanization": "Mirror, mirror on the wall\nneon pyeongsocheoreom nal bichweojweo\nheuteureojimiran eomneun\nwanbyeokhi wanbyeokhan moseup",
+        "english": "Mirror, mirror on the wall\nReflect me just as you always do\nWithout a single flaw\nIn a state of absolute perfection",
+        "startChunk": 2519,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "85f8254b-4648-447c-88c6-a64f3d1672ae",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2865,
+            "endChunk": 2905
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, I know, I know, I know\nOh, I know, I know, I know",
+        "startChunk": 2854,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8dc21874-f847-4dbd-a56c-6f3aaffa3790",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 3111,
+            "endChunk": 3151
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, I know, I know, I know\nOh, I know, I know, I know",
+        "startChunk": 3100,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cea703cb-0387-4fa5-ac04-39192f661e73",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3265,
+            "endChunk": 3389
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "널 가지고 싶어, 부수고 싶어\n그리움, 미움, 증오",
+        "romanization": "neol gajigo shipeo, busugo shipeo\ngeurimum, mium, jeungo",
+        "english": "I want to possess you, I want to break you\nLonging, hatred, loathing",
+        "startChunk": 3254,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "76be8700-fb5d-48b3-81d1-3f4eff157f05",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3393,
+            "endChunk": 3512
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "어떻게 그래? Why'd you disappear?\n마치 투명 인간처럼",
+        "romanization": "eotteoke geurae? Why'd you disappear?\nmachi tumyeong ingancheoreom",
+        "english": "How could you do that? Why’d you disappear?\nAs if you were an invisible person.",
+        "startChunk": 3382,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e49eeb90-9e84-4699-a804-fae8e9c45d69",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3510,
+            "endChunk": 3584
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "식탁엔 poison apple, baby\n살짝 베어 문 한 입",
+        "romanization": "shiktagen poison apple, baby\nsaljjak beeo mun han ip",
+        "english": "A poison apple on the table, baby\njust one small, bitten-into mouthful.",
+        "startChunk": 3499,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "20cc7c7a-0c13-4259-aac7-5e082136444a",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3641,
+            "endChunk": 3701
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Mirror, mirror on the wall\n방금 본 건 비밀로",
+        "romanization": "Mirror, mirror on the wall\nbanggeum bon geon bimillo",
+        "english": "Mirror, mirror on the wall\nKeep what you just saw a secret",
+        "startChunk": 3630,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "334f94a4-4c55-4693-ac5b-ddf4c5c7f3ff",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3764,
+            "endChunk": 3817
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz",
+            "Yujin"
+        ],
+        "korean": "평정|을 잠시 잃은\n망가|진 나의 모습",
+        "romanization": "pyeongjeongeul jamshi ireun\nmanggajin naye moseup",
+        "english": "Havi|ng briefly lost my composure,\na br|oken version of myself",
+        "startChunk": 3753,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6d4b19f1-b52b-4018-a4aa-54563fb22cc6",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3886,
+            "endChunk": 4010
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Mirror, mirror on the wall\nI'm happily ever after all",
+        "startChunk": 3875,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "737fa0ec-0061-416a-8f6f-200cff8412ba",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4010,
+            "endChunk": 4067
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung",
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Out of a |ten, I'm eleven",
+        "startChunk": 3999,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "32b987f3-ebd7-449d-9c06-e16e98f1b50c",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4067,
+            "endChunk": 4124
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "완벽히 완벽한 모습",
+        "romanization": "wanbyeokhi wanbyeokhan moseup",
+        "english": "A perfectly perfect appearance",
+        "startChunk": 4056,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "adc592ea-bf59-4d52-896b-5ce635ef2987",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 4221,
+            "endChunk": 4261
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, I know, I know, I know\nOh, I know, I know, I know",
+        "startChunk": 4210,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dd89bad0-f8c2-490f-a8bb-cce3e22551cc",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 4468,
+            "endChunk": 4508
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, I know, I know, I know\nOh, I know, I know, I know",
+        "startChunk": 4457,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

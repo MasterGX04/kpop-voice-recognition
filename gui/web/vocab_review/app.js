@@ -34,6 +34,8 @@ const state = {
   readingQuiz: null,
   // Grammar track ("Parse it", core/verb_chain.py): the question on screen and the session's score. No due queue.
   drill: { question: null, right: 0, total: 0, graded: false },
+  kata: { question: null, right: 0, total: 0, graded: false, missed: [], misses: {} },
+  conn: { question: null, right: 0, total: 0, graded: false, retryLink: null },
   // Selected {group, song} (null = all songs). Per language - songs differ between Japanese and
   // Korean, so switching language clears it. songs = the picker's data for the current language.
   song: null,
@@ -211,11 +213,24 @@ async function render() {
   const cards = state.cards;
   stopAudioIfCardChanged(cards[state.index] || null);
   updateChoiceToggle();
+  el("connPanel").hidden = state.filters.track !== "connect";
+  if (state.filters.track === "connect") {
+    el("kataPanel").hidden = true;
+    el("drillPanel").hidden = true;
+    await renderConnect();
+    return;
+  }
   if (state.filters.track === "grammar") {
+    el("kataPanel").hidden = true;
     await renderDrill();
     return;
   }
   el("drillPanel").hidden = true;
+  if (state.filters.track === "katakana") {
+    await renderKata();
+    return;
+  }
+  el("kataPanel").hidden = true;
   const prevBtn = el("prevBtn");
   const nextBtn = el("nextBtn");
   const randomBtn = el("randomCardBtn");
@@ -261,9 +276,14 @@ async function render() {
     setRatingRowVisible(!readingQuiz);
     if (readingQuiz) el("prompt").textContent = "…";   // never flash the word before we know the question type
     // The question and the card body load in parallel; the body stays hidden (data-pending) until a choice is made.
+    // Toggle off on a Japanese Reading card: type the reading instead of picking it.
+    const typedReading = state.filters.track === "reading" && state.filters.language === "Japanese"
+      && !state.clozeChoiceOn && !!card.lemmaReading;
+    resetReadingTyped(typedReading);
     const gloss = (card.meaning && card.meaning.gloss) || [];
     const choices = readingQuiz
-      ? callApi("getQuizQuestion", state.filters.language, card.lemma, card.lemmaReading || "", gloss)
+      ? callApi("getQuizQuestion", state.filters.language, card.lemma, card.lemmaReading || "", gloss,
+          el("sometimesKatakana").checked ? 0.3 : 0)
           .catch(() => null)
           .then((question) => showReadingQuiz(card, question))
       : null;
@@ -286,7 +306,15 @@ function showReadingQuiz(card, question) {
     // Hear-first: a "word" question plays the song line the word comes from (its text is hidden), so the answer can
     // be recognised by ear as well as by meaning. Replay / slow buttons stay until the question is answered.
     el("questionAudio").hidden = question.type !== "word";
-    if (question.type === "word" && el("questionAutoplay").checked) playQuestionClip(card, 1);
+    if (question.type === "word") {
+      // A line pasted from a magazine / manga has no audio: no replay buttons, no autoplay.
+      currentOccurrenceDetail().then((detail) => {
+        const occ = detail && detail.occurrence;
+        if (currentCard() !== card) return;
+        if (occ && occ.startChunk == null) el("questionAudio").hidden = true;
+        else if (el("questionAutoplay").checked) playQuestionClip(card, 1);
+      });
+    }
     return;
   }
   // No believable question for this word: show the plain card.
@@ -430,7 +458,9 @@ async function renderCloze(card) {
     el("revealBtn").hidden = true;
     return;
   }
-  el("clozeLine").textContent = clozeCard.blankedLine;
+  el("clozeLine").textContent = "";
+  appendRuby(el("clozeLine"), clozeCard.ruby && clozeCard.ruby.line, clozeCard.focusLine || clozeCard.blankedLine);
+  paintClozeHints(clozeCard);
   if (clozeCard.choices) {
     el("revealBtn").hidden = true;
     renderChoices(clozeCard, el("choiceList"));
@@ -438,6 +468,15 @@ async function renderCloze(card) {
   }
   el("clozeFallbackNote").hidden = !wantChoice;
   el("revealBtn").hidden = false;
+}
+
+// Clues so the blank is not a blind guess: what the whole line means, and what the missing word means.
+function paintClozeHints(card) {
+  const on = el("clozeHintToggle").checked;
+  el("clozeTranslation").hidden = !(on && card && card.translation);
+  el("clozeTranslation").textContent = card && card.translation ? `Line: ${card.translation}` : "";
+  el("clozeMeaning").hidden = !(on && card && card.gloss);
+  el("clozeMeaning").textContent = card && card.gloss ? `Missing word means: ${card.gloss}` : "";
 }
 
 function renderChoices(quiz, list) {
@@ -450,7 +489,9 @@ function renderChoices(quiz, list) {
     key.className = "choice-key";
     key.textContent = String(index + 1);
     btn.appendChild(key);
-    btn.appendChild(document.createTextNode(choice.text));
+    const kanaSegments = quiz.ruby && quiz.ruby.choices && quiz.ruby.choices[index];   // cloze options carry furigana
+    if (kanaSegments) appendRuby(btn, kanaSegments, choice.text);
+    else btn.appendChild(document.createTextNode(choice.text));
     btn.addEventListener("click", () => pickChoice(quiz, index));
     list.appendChild(btn);
   });
@@ -509,6 +550,48 @@ function revealReading() {
   setRatingRowVisible(true);
 }
 
+// Typed-reading mode: the answer stays hidden until a reading is submitted, then the card is revealed and the
+// suggested rating follows the result (same as a multiple-choice pick).
+function resetReadingTyped(on) {
+  state.readingTyped = on ? { graded: false } : null;
+  el("readingTyped").hidden = !on;
+  el("readingResult").hidden = true;
+  el("readingInput").value = "";
+  el("readingInput").readOnly = false;
+  el("readingCheck").disabled = false;
+  if (on) {
+    el("standardView").dataset.pending = "reading";
+    setRatingRowVisible(false);
+    el("readingInput").focus();
+  }
+}
+
+async function submitReadingTyped() {
+  const t = state.readingTyped;
+  const card = currentCard();
+  const typed = el("readingInput").value.trim();
+  if (!t || t.graded || !card || !typed) return;
+  t.graded = true;
+  el("readingInput").readOnly = true;
+  el("readingCheck").disabled = true;
+  let correct;
+  try {
+    correct = await callApi("checkReadingAnswer", card.lemmaReading, typed);
+  } catch (e) {
+    t.graded = false;                       // the banner shows the error; let the learner retry
+    el("readingInput").readOnly = false;
+    el("readingCheck").disabled = false;
+    return;
+  }
+  if (currentCard() !== card) return;       // Prev/Next while grading
+  const result = el("readingResult");
+  result.hidden = false;
+  result.className = `drill-grade ${correct ? "good" : "bad"}`;
+  result.textContent = correct ? `Correct - ${card.lemmaReading}` : `Not quite - it is ${card.lemmaReading} (you typed ${typed})`;
+  revealReading();
+  setSuggestedRating(correct ? "good" : "again");
+}
+
 // Set up (or tear down) the Reading card's quiz state before its content is filled in.
 function resetReadingQuiz(pending) {
   state.readingQuiz = null;
@@ -524,6 +607,259 @@ function resetReadingQuiz(pending) {
 }
 
 // ---- Grammar quiz ("Parse it"): conjugation questions about the learner's own verbs and adjectives ----
+// ---- Connect: pick the connector / join two sentences (core/connect_quiz.py). No queue, session score only ----
+
+// Append a Japanese string to `node` with small kana over its kanji. `segments` is core/furigana.rubySegments (or missing:
+// the plain text is used). The kana are always in the page; the toggle only hides them (CSS), so it never reloads.
+function appendRuby(node, segments, fallbackText) {
+  if (!segments || !segments.length) {
+    node.append(fallbackText || "");
+    return;
+  }
+  segments.forEach((seg) => {
+    if (!seg.ruby) {
+      node.append(seg.text);
+      return;
+    }
+    const ruby = document.createElement("ruby");
+    ruby.append(seg.text);
+    const rt = document.createElement("rt");
+    rt.textContent = seg.ruby;
+    ruby.appendChild(rt);
+    node.appendChild(ruby);
+  });
+}
+
+// One furigana setting for the Connect and Cloze tracks: both panels and both checkboxes follow it.
+function setFurigana(on) {
+  ["connPanel", "clozePanel"].forEach((id) => el(id).classList.toggle("furigana-off", !on));
+  ["connFuriganaToggle", "clozeFuriganaToggle"].forEach((id) => { el(id).checked = on; });
+}
+async function renderConnect() {
+  el("standardView").hidden = true;
+  el("clozePanel").hidden = true;
+  setRatingRowVisible(false);
+  el("positionLabel").textContent = "";
+  const japanese = state.filters.language === "Japanese";
+  el("connEmpty").hidden = japanese;
+  if (!japanese) {
+    el("connPrompt").textContent = "";
+    el("connLabel").textContent = "";
+    el("connEnglish").textContent = "";
+    el("connChoices").hidden = true;
+    el("connTyped").hidden = true;
+    return;
+  }
+  if (!state.conn.question) await loadConnectQuestion();
+}
+
+async function loadConnectQuestion() {
+  const c = state.conn;
+  c.question = null;
+  c.graded = false;
+  el("connResult").hidden = true;
+  el("connNote").textContent = "";
+  el("connNext").hidden = true;
+  el("connChoices").hidden = true;
+  el("connChoices").innerHTML = "";
+  el("connTyped").hidden = true;
+  el("connPrompt").textContent = "…";
+  el("connLabel").textContent = "";
+  el("connEnglish").textContent = "";
+  // After a miss the next question is a DIFFERENT sentence with the same particle, so the lesson gets a second look in new clothes.
+  const retryLink = c.retryLink;
+  c.retryLink = null;
+  const question = await callApi("getConnectQuestion", el("connMode").value, el("connSource").value, el("connLevel").value, retryLink);
+  if (state.filters.track !== "connect") return;
+  c.question = question;
+  el("connLabel").textContent = question.label;
+  const prompt = el("connPrompt");
+  prompt.textContent = "";
+  appendRuby(prompt, question.ruby && question.ruby.a, question.a);
+  prompt.append(question.type === "pick" ? "　＿＿＿　" : document.createElement("br"));
+  appendRuby(prompt, question.ruby && question.ruby.b, question.b);
+  el("connEnglish").textContent = question.english;
+  if (question.type === "pick") {
+    const list = el("connChoices");
+    question.choices.forEach((choice, index) => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.dataset.index = String(index);
+      const key = document.createElement("span");
+      key.className = "choice-key";
+      key.textContent = String(index + 1);
+      btn.append(key, document.createTextNode(choice.text));
+      const gloss = document.createElement("span");          // what the option means, hideable once it is learned
+      gloss.className = "choice-gloss";
+      gloss.textContent = choice.gloss;
+      btn.appendChild(gloss);
+      btn.addEventListener("click", () => pickConnector(index));
+      list.appendChild(btn);
+    });
+    list.hidden = false;
+  } else {
+    el("connTyped").hidden = false;
+    el("connInput").value = "";
+    el("connInput").readOnly = false;
+    el("connCheck").disabled = false;
+    el("connInput").focus();
+  }
+}
+
+// Gemini writes sentences from the learner's own not-yet-known words; the local tagger keeps only the ones it can confirm.
+async function makeConnectSentences() {
+  const btn = el("connMake");
+  const status = el("connMakeStatus");
+  btn.disabled = true;
+  status.textContent = " Asking Gemini… (a few seconds)";
+  try {
+    const r = await callApi("makeConnectSentences");
+    const parts = Object.entries(r.byLink).map(([link, n]) => `${link} ${n}`).join(", ");
+    status.textContent = ` Added ${r.added} (${r.rejected} dropped by the checker${parts ? "; " + parts : ""}). ${r.total} stored. Pick "My words (Gemini)" in Sentences to use them.`;
+  } catch (e) {
+    status.textContent = "";              // callApi already put the reason in the banner (no key, rate limit...)
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function finishConnect(correct, resultText) {
+  const c = state.conn;
+  c.graded = true;
+  c.total += 1;
+  if (correct) c.right += 1;
+  else c.retryLink = c.question.link || null;
+  const result = el("connResult");
+  result.hidden = false;
+  result.className = `drill-grade ${correct ? "good" : "bad"}`;
+  result.textContent = resultText;
+  el("connScore").textContent = `Session: ${c.right} / ${c.total}`;
+  el("connNext").hidden = false;
+  el("connNext").textContent = !correct && c.retryLink ? `Another with ${c.retryLink} (Enter)` : "Next (Enter)";
+  el("connNext").focus();
+}
+
+function pickConnector(index) {
+  const c = state.conn;
+  const q = c.question;
+  if (!q || c.graded || q.type !== "pick") return;
+  const buttons = el("connChoices").querySelectorAll(".choice-btn");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    btn.classList.toggle("correct", i === q.answerIndex);
+    btn.classList.toggle("wrong", i === index && i !== q.answerIndex);
+    const note = document.createElement("span");
+    note.className = "choice-note";
+    note.textContent = q.choices[i].why;                   // the meaning line is already on the button (if shown)
+    btn.appendChild(note);
+  });
+  const right = q.choices[q.answerIndex];
+  finishConnect(index === q.answerIndex, index === q.answerIndex ? `Correct - ${right.text}` : `Not quite - it is ${right.text}`);
+  el("connNote").textContent = q.note || "";
+}
+
+async function submitConnectAnswer() {
+  const c = state.conn;
+  const q = c.question;
+  if (!q || c.graded || q.type !== "join") return;
+  const typed = el("connInput").value.trim();
+  if (!typed) return;
+  el("connInput").readOnly = true;
+  el("connCheck").disabled = true;
+  let correct;
+  try {
+    correct = await callApi("checkConnectAnswer", q.accepted, typed);
+  } catch (e) {
+    el("connInput").readOnly = false;           // the banner shows the error; let the learner retry
+    el("connCheck").disabled = false;
+    return;
+  }
+  finishConnect(correct, correct ? "Correct - " : "Not quite - ");
+  appendRuby(el("connResult"), q.ruby && q.ruby.answer, q.answer);
+  if (!correct) el("connResult").append(` (you typed ${typed})`);
+  el("connNote").textContent = q.note || "";
+}
+
+// ---- Katakana drill: type the romaji (core/katakana_drill.py). Look-alike characters and lyric words, no multiple choice ----
+async function renderKata() {
+  el("standardView").hidden = true;
+  el("clozePanel").hidden = true;
+  el("drillPanel").hidden = true;
+  el("kataPanel").hidden = false;
+  setRatingRowVisible(false);
+  el("positionLabel").textContent = "";
+  const japanese = state.filters.language === "Japanese";
+  el("kataEmpty").hidden = japanese;
+  if (!japanese) {
+    el("kataPrompt").textContent = "";
+    el("kataLabel").textContent = "";
+    return;
+  }
+  if (!state.kata.question) await loadKataQuestion();
+}
+
+async function loadKataQuestion() {
+  const k = state.kata;
+  k.question = null;
+  k.graded = false;
+  el("kataResult").hidden = true;
+  el("kataNote").textContent = "";
+  el("kataNext").hidden = true;
+  el("kataPrompt").textContent = "…";
+  el("kataLabel").textContent = "";
+  let question = null;
+  // A missed character or word comes back (not straight away, and not every time).
+  if (k.missed.length > 1 && Math.random() < 0.35) question = k.missed.shift();
+  if (!question) question = await callApi("getKatakanaQuestion", el("kataMode").value);
+  if (state.filters.track !== "katakana") return;
+  k.question = question;
+  el("kataLabel").textContent = question.type === "char" ? "Which sound is this character?" : "Type the romaji";
+  el("kataPrompt").textContent = question.prompt;
+  const input = el("kataInput");
+  input.value = "";
+  input.readOnly = false;
+  el("kataCheck").disabled = false;
+  input.focus();
+}
+
+async function submitKataAnswer() {
+  const k = state.kata;
+  const question = k.question;
+  if (!question || k.graded) return;
+  const typed = el("kataInput").value.trim();
+  if (!typed) return;
+  k.graded = true;
+  el("kataInput").readOnly = true;
+  el("kataCheck").disabled = true;
+  let correct;
+  try {
+    correct = await callApi("checkKatakanaAnswer", question.answer, typed);
+  } catch (e) {
+    k.graded = false;                       // the banner shows the error; let the learner retry
+    el("kataInput").readOnly = false;
+    el("kataCheck").disabled = false;
+    return;
+  }
+  k.total += 1;
+  if (correct) {
+    k.right += 1;
+    k.missed = k.missed.filter((q) => q.prompt !== question.prompt);
+  } else {
+    k.misses[question.prompt] = (k.misses[question.prompt] || 0) + 1;
+    if (!k.missed.some((q) => q.prompt === question.prompt)) k.missed.push(question);
+  }
+  const result = el("kataResult");
+  result.hidden = false;
+  result.className = `drill-grade ${correct ? "good" : "bad"}`;
+  result.textContent = correct ? `Correct - ${question.answer}` : `Not quite - ${question.prompt} is ${question.answer} (you typed ${typed})`;
+  el("kataNote").textContent = [question.lemma && `Word: ${question.lemma}`, question.note].filter(Boolean).join("   ");
+  el("kataScore").textContent = `Session: ${k.right} / ${k.total}`;
+  const trouble = Object.entries(k.misses).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, n]) => `${c} \u00d7${n}`).join("   ");
+  el("kataTrouble").textContent = trouble ? `Missed this session: ${trouble}` : "";
+  el("kataNext").hidden = false;
+  el("kataNext").focus();
+}
+
 async function renderDrill() {
   el("standardView").hidden = true;
   el("clozePanel").hidden = true;
@@ -560,19 +896,29 @@ async function loadDrillQuestion() {
   el("drillTyped").hidden = true;
   el("drillSteps").hidden = true;
   el("drillGloss").textContent = "";
+  el("drillVerbHint").hidden = true;
+  el("drillMeaning").hidden = true;
   el("drillLabel").textContent = "";
+  el("drillTier").textContent = "";
   el("drillPrompt").textContent = "…";
-  const question = await callApi("getGrammarQuestion", level ? Number(level) : null);
+  el("drillStar").hidden = true;
+  const question = await callApi("getGrammarQuestion", level ? Number(level) : null, el("drillFocus").value);
   if (state.filters.track !== "grammar") return;           // moved to another track while it loaded
   state.drill.question = question;
+  if (question) renderDrillStar(question);
   if (!question) {
     el("drillPrompt").textContent = "";
     el("drillEmpty").hidden = false;
     return;
   }
   el("drillLabel").textContent = question.label;
+  el("drillTier").textContent = question.tier ? `Tier ${question.tier} · ${question.tierName}` : "";
   el("drillPrompt").textContent = question.prompt;
   el("drillGloss").textContent = question.gloss || "";
+  renderVerbHint(question);
+  const meaning = el("drillMeaning");
+  meaning.hidden = !question.meaning;
+  meaning.textContent = question.meaning ? `Means: ${question.meaning}` : "";
   if (question.choices) {
     renderChoices(question, el("drillChoices"));
     return;
@@ -585,13 +931,91 @@ async function loadDrillQuestion() {
     li.textContent = label;
     steps.appendChild(li);
   });
-  steps.hidden = false;
+  renderDrillSteps(question);
   const input = el("drillInput");
   input.value = "";
   input.readOnly = false;
   el("drillCheck").disabled = false;
   el("drillTyped").hidden = false;
   input.focus();
+}
+
+// "English only": hide the step list while a typed question is open, so the "Means: ..." line is all you get. Only when
+// the question has that English line (some forms have none) - otherwise hiding the steps would leave nothing to go on.
+function renderDrillSteps(question) {
+  const hide = el("drillEnglishOnlyToggle").checked && !!question.meaning && !state.drill.graded;
+  el("drillSteps").hidden = hide;
+}
+
+// The star next to the form name: starred forms come up more often (or alone, per the "Starred forms" setting).
+function renderDrillStar(question) {
+  const btn = el("drillStar");
+  btn.hidden = false;
+  btn.textContent = question.starred ? "★ Starred" : "☆ Star this form";
+  btn.classList.toggle("on", !!question.starred);
+}
+
+async function toggleDrillStar() {
+  const q = state.drill.question;
+  if (!q) return;
+  const want = !q.starred;
+  await callApi("setFormStarred", q.ops, q.terminal, want);
+  q.starred = want;
+  renderDrillStar(q);
+  if (el("drillStarred").open) loadStarredForms();
+}
+
+async function loadStarredForms() {
+  const data = await callApi("getStarredForms");
+  const body = el("drillStarredBody");
+  body.innerHTML = "";
+  if (!data.starred.length) {
+    body.textContent = "None yet - star a form while answering, or add one below.";
+  }
+  data.starred.forEach((f) => {
+    const row = document.createElement("div");
+    row.className = "drill-stats-row";
+    const name = document.createElement("span");
+    name.textContent = f.label;
+    const rm = document.createElement("button");
+    rm.textContent = "Unstar";
+    rm.addEventListener("click", async () => {
+      await callApi("setFormStarred", f.ops, f.terminal, false);
+      const q = state.drill.question;
+      if (q && q.formKey === f.key) { q.starred = false; renderDrillStar(q); }
+      loadStarredForms();
+    });
+    row.append(name, rm);
+    body.appendChild(row);
+  });
+  const fill = (id, items, first) => {
+    const sel = el(id);
+    if (sel.options.length) return;                         // filled once
+    if (first) sel.add(new Option(first, ""));
+    items.forEach((it) => sel.add(new Option(it.label, it.key)));
+  };
+  fill("starHelper", data.choices.helpers, "(no helper ending)");
+  fill("starEnding", data.choices.endings);
+}
+
+async function addStarredForm() {
+  const helper = el("starHelper").value;
+  const ops = helper ? [helper] : [];
+  if (el("starNegative").checked && !["must", "mustnt"].includes(helper)) ops.push("negative");
+  await callApi("setFormStarred", ops, el("starEnding").value, true);
+  loadStarredForms();
+}
+
+// Optional note on the verb's type (godan / ichidan / irregular), hidden unless "Show verb type" is ticked.
+function renderVerbHint(question) {
+  const box = el("drillVerbHint");
+  const hint = question && question.verbHint;
+  box.hidden = !(hint && el("drillVerbHintToggle").checked);
+  if (box.hidden) return;
+  box.innerHTML = "";
+  const label = document.createElement("strong");
+  label.textContent = hint.label;
+  box.append(label, " - " + hint.detail);
 }
 
 // Typed answer: the backend scores it (sound slips forgiven, a changed grammar point costs points) and tallies each point.
@@ -614,6 +1038,7 @@ async function submitDrillAnswer() {
   }
   if (state.drill.question !== question) return;
   showDrillGrade(question, grade);
+  renderDrillSteps(question);                   // graded now: show the steps that were hidden
   revealDrill(question, grade.score >= 90, true);
 }
 
@@ -784,9 +1209,16 @@ function revealCloze() {
     ? ` (${card.lemmaReading})`
     : "";
   const parts = [`Answer: ${c.answerSurface}${reading}`];
+  if (c.translation && !el("clozeHintToggle").checked) parts.push(c.translation);
   if (c.gloss) parts.push(c.gloss);
   if (c.group && c.song) parts.push(`From ${c.group} — ${c.song}`);
   el("clozeAnswer").innerHTML = parts.map((p) => `<div>${p}</div>`).join("");
+  if (c.blankedLine) {                                 // the whole line again, filled in (with furigana)
+    const full = document.createElement("div");
+    full.className = "cloze-full-line";
+    appendRuby(full, c.ruby && c.ruby.full, c.blankedLine.replace("＿＿＿＿", c.answerSurface));
+    el("clozeAnswer").insertBefore(full, el("clozeAnswer").children[1] || null);
+  }
   el("clozeAnswer").hidden = false;
 
   setRatingRowVisible(true);
@@ -890,8 +1322,8 @@ function grammarPartEl(entry) {
   return row;
 }
 
-function renderGrammarBody(data) {
-  const body = el("grammarBody");
+function renderGrammarBody(data, target) {
+  const body = target || el("grammarBody");
   body.textContent = "";
   if (!data || !data.entries.length) {
     body.textContent = "Nothing to break down for this line.";
@@ -1020,8 +1452,8 @@ function openQuizFromBadge() {
   el("quizInput").focus();
 }
 
-function renderQuizHistory(history) {
-  const box = el("quizHistory");
+function renderQuizHistory(history, target) {
+  const box = target || el("quizHistory");
   box.textContent = "";
   if (!history || !history.length) return;
   const trend = document.createElement("div");
@@ -1128,8 +1560,8 @@ function listEl(className, items) {
   return ul;
 }
 
-function renderQuizResult(r) {
-  const box = el("quizResult");
+function renderQuizResult(r, target) {
+  const box = target || el("quizResult");
   box.textContent = "";
   const score = document.createElement("div");
   score.className = "quiz-score " + (r.score >= 8 ? "high" : r.score >= 5 ? "mid" : "low");
@@ -1201,9 +1633,19 @@ function renderOccurrenceRow(detail) {
     return;
   }
   row.hidden = false;
+  // Example sentences from Tatoeba / the learner's own file carry their English with them (lyrics do not).
+  el("occurrenceTranslation").textContent = occ.translation || "";
+  el("occurrenceTranslation").hidden = !occ.translation;
   // English lyrics have no breakdown; Japanese and Korean do.
   el("grammarPanel").hidden = state.filters.language === "English";
-  el("occurrenceSource").textContent = `From ${occ.group} — ${occ.song}`;
+  const hasAudio = occ.startChunk != null;
+  el("occurrenceSource").textContent = hasAudio ? `From ${occ.group} — ${occ.song}` : `Read in ${occ.song} (no audio)`;
+  ["playAudioBtn", "playLastWordBtn", "tapAlongBtn", "editPausesBtn"].forEach((id) => { el(id).hidden = !hasAudio; });
+  // A line with no song clip (Tatoeba / own sentence / pasted text) is read aloud by a neural voice instead (core/sentence_audio.py).
+  const speakable = !hasAudio && state.filters.language === "Japanese";
+  ["speakBtn", "speakSlowBtn"].forEach((id) => { el(id).hidden = !speakable; });
+  el("speakStatus").textContent = "";
+  if (speakable) window.pywebview.api.prefetchSentenceAudio(occ.lyricLine);   // so the first click is instant; never shows an error
 
   // Full lyric as clickable words. Drawn at once from the plain character-count estimate
   // (karaoke.js), then redrawn from the pause-aware timing (core/karaoke_timing.py: label-row
@@ -1248,6 +1690,12 @@ function renderOccurrenceRow(detail) {
 
   // Lit words take the first singer's colour from groups.json (the CSS default blue when unknown).
   el("occurrenceLine").style.removeProperty("--singer-color");
+  voiceColors = [];
+  callApi("getMemberColors", occ.group, occ.singers || []).then((colors) => {
+    if (requested !== lastShownOccurrence) return;
+    voiceColors = colors || [];
+    applyVoiceColors();
+  }).catch(() => {});
   callApi("getMemberColor", occ.group, occ.singers || []).then((color) => {
     if (color && requested === lastShownOccurrence) el("occurrenceLine").style.setProperty("--singer-color", color);
   }).catch(() => {});
@@ -1277,6 +1725,16 @@ function makeSyllableSpan(label, startChunk, className, endChunk) {
   return syl;
 }
 
+// Parallel voices ("||"): voice N is the Nth singer of the card, so its words light in that singer's colour. The colours
+// arrive from groups.json after the line is drawn (or the line is redrawn after they arrive): both paths end here.
+let voiceColors = [];
+function applyVoiceColors() {
+  el("occurrenceLine").querySelectorAll(".tok[data-voice]").forEach((span) => {
+    const color = voiceColors[Number(span.dataset.voice)];
+    if (color) span.style.setProperty("--singer-color", color); else span.style.removeProperty("--singer-color");
+  });
+}
+
 function drawLyricLine(pieces, estimated = false) {
   const line = el("occurrenceLine");
   line.title = estimated ? "Syllable times are an estimate - tap along to fix them" : "";
@@ -1287,14 +1745,21 @@ function drawLyricLine(pieces, estimated = false) {
   karaokeWords = [];
   let lastFraction = 0;
   let lastExact = false;
+  let lastVoice = null;                         // parallel voices (core.lyric_text "||") sit side by side on a line, set apart
   for (const seg of pieces) {
     if (!seg.isWord) {
       line.appendChild(document.createTextNode(seg.text));
+      if (seg.text.includes("\n")) lastVoice = null;
       continue;
+    }
+    if (typeof seg.voice === "number") {
+      if (lastVoice !== null && seg.voice !== lastVoice) line.appendChild(document.createTextNode("\u3000"));
+      lastVoice = seg.voice;
     }
     const span = document.createElement("span");
     span.className = "tok";
     span.title = "Play from here (estimated position)";
+    if (typeof seg.voice === "number") span.dataset.voice = String(seg.voice);
     // Syllables: from a syllable view of the timing (each lights on its own time), or the labels of the same word taken
     // from it while a word take rules the times (they then light together with the word).
     const syls = seg.syllables && seg.syllables.length ? seg.syllables
@@ -1340,6 +1805,7 @@ function drawLyricLine(pieces, estimated = false) {
   }
   el("playLastWordBtn").dataset.fraction = String(lastFraction);
   el("playLastWordBtn").dataset.exact = lastExact ? "1" : "";
+  applyVoiceColors();
   if (karaokePlay) paintKaraoke(currentKaraokeChunk());   // a redraw mid-clip (timing arrived late) keeps the lit state
 }
 
@@ -2191,12 +2657,23 @@ async function savePauseEditor() {
 async function playOccurrenceAudio(startFraction = 0, exact = false, rate = 1) {
   const detail = await currentOccurrenceDetail();
   const occ = detail && detail.occurrence;
-  if (!occ) return;
+  if (!occ || occ.startChunk == null) return;   // a line pasted from a magazine / manga has no audio
   stopKaraoke();
   const sent = performance.now();
   const play = await callApi("playOccurrenceAudio", occ.group, occ.song, occ.startChunk, occ.endChunk,
     startFraction, exact, rate);
   if (play) startKaraoke(play, performance.now() - sent);
+}
+
+async function speakOccurrence(slow) {
+  const detail = await currentOccurrenceDetail();
+  const occ = detail && detail.occurrence;
+  if (!occ || occ.startChunk != null) return;
+  el("speakStatus").textContent = "Making the audio...";
+  try {
+    await callApi("speakSentence", occ.lyricLine, slow);
+    el("speakStatus").textContent = "";
+  } catch (e) { el("speakStatus").textContent = ""; }   // callApi already showed the banner
 }
 
 async function loadNextStudyCard() {
@@ -2211,16 +2688,18 @@ async function loadNextStudyCard() {
 function applyModeVisibility() {
   const browse = state.mode === "browse";
   const triage = state.mode === "triage";
-  const drill = state.filters.track === "grammar";     // the Grammar quiz has no queue, so none of the queue chrome applies
+  const addText = state.mode === "addtext";
+  const drill = ["grammar", "katakana", "connect"].includes(state.filters.track);     // these quizzes have no queue, so none of the queue chrome applies
   el("browseFilters").hidden = !browse || drill;
   el("browseNav").hidden = !browse || drill;
   el("reshuffleBtn").hidden = !browse || drill;
   if (!browse || drill) el("songWords").hidden = true;
   el("triagePanel").hidden = !triage || drill;
-  // The study-card chrome is meaningless on the triage list and on the Grammar quiz.
-  el("queueBadge").hidden = triage || drill;
-  el("studyActions").hidden = triage || drill;
-  if (triage || drill) {
+  el("addTextPanel").hidden = !addText || drill;
+  // The study-card chrome is meaningless on the triage list, the add-text form and the Grammar quiz.
+  el("queueBadge").hidden = triage || addText || drill;
+  el("studyActions").hidden = triage || addText || drill;
+  if (triage || addText || drill) {
     el("standardView").hidden = true;
     el("clozePanel").hidden = true;
     setRatingRowVisible(false);
@@ -2249,6 +2728,657 @@ async function loadTriage() {
     list.appendChild(row);
   }
   el("triageCount").textContent = rows.length ? `${rows.length} words` : "Nothing left to triage.";
+}
+
+// ---- Add text: paste magazine / manga / book Japanese, parse it, add the new words as audio-less cards ----
+// (.claude/TEXT_INTAKE_PLAN.md M3). Parsing and saving are core.text_intake / core.text_store behind parseText/addText.
+let addTextParsed = null;   // the last parseText result for the text now in the box
+let addTextManualNames = [];   // names typed in by hand for the text now in the box (not saved until "Save")
+let addTextLastText = "";
+
+function initAddText() {
+  const jp = state.filters.language === "Japanese";
+  el("addTextStatus").textContent = jp ? "" : "Add text is Japanese only - switch Language to Japanese.";
+  el("addTextParseBtn").disabled = !jp;
+  try { el("addTextSource").value = el("addTextSource").value || localStorage.getItem("addTextSource") || ""; } catch (e) { /* storage unavailable */ }
+  if (jp) { loadMyNames(); loadKanaRules(); }
+}
+
+function addTextSection(title, count) {
+  const h = document.createElement("h3");
+  h.textContent = count == null ? title : `${title} (${count})`;
+  return h;
+}
+
+function addTextChoiceSelect() {
+  const select = document.createElement("select");
+  for (const [value, label] of [["add", "Add"], ["skip", "Skip card"], ["known", "I know it"]]) {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = label;
+    select.appendChild(o);
+  }
+  return select;
+}
+
+// Spelling rules (core/lemma_overrides.py). The tagger wrote a kana word under the wrong lemma (とうとう -> 蕩々, つき -> 突き). "use kana"
+// keeps the kana; "spelling..." lists every way to write the sound, each with its own meaning, and the learner picks the one the text
+// means. A rule belongs to the lemma the TAGGER produced and only applies to text typed in kana, so homophones are untouched.
+// Offered only when that can change anything: the text itself was typed in kana.
+function kanaRuleButton(w) {
+  const hasKanji = (t) => /[㐀-鿿]/.test(t || "");
+  const box = document.createElement("span");
+  box.className = "kana-actions";
+  if (!w.reading || hasKanji(w.surface)) return box;
+  const key = w.overriddenFrom || w.lemma;          // what the tagger produced: the rule's key
+  const rerun = async () => { await parseAddText(); loadKanaRules(); };
+  const mk = (text, title, onClick) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kana-btn";
+    b.textContent = text;
+    b.title = title;
+    b.addEventListener("click", async () => { try { await onClick(b); } catch (e) { /* banner shown */ } });
+    box.appendChild(b);
+    return b;
+  };
+  if (w.overriddenFrom) {
+    mk(`back to ${w.overriddenFrom}`, "Remove the spelling rule for this word", async () => { await callApi("deleteLemmaOverride", key); await rerun(); });
+  } else if (hasKanji(w.lemma)) {
+    mk("use kana", `Keep ${w.reading} as the card instead of ${w.lemma}. Only affects ${w.lemma}, only when typed in kana.`,
+       async () => { await callApi("saveLemmaOverride", key, w.reading); await rerun(); });
+  }
+  mk("spelling...", "Pick which word this sound means", async (btn) => {
+    const row = btn.closest(".add-text-row");
+    const open = row.nextElementSibling;
+    if (open && open.classList.contains("spelling-options")) { open.remove(); return; }
+    const options = await callApi("lemmaOptions", w.lemma, w.reading);
+    const panel = document.createElement("div");
+    panel.className = "spelling-options";
+    panel.appendChild(spanEl("control-label", `Ways to write ${w.reading} (the rule only affects ${key}):`));
+    for (const o of options) {
+      const opt = document.createElement("button");
+      opt.type = "button";
+      opt.className = "spelling-opt" + (o.current ? " current" : "") + (o.everyday ? "" : " rare");
+      opt.append(spanEl("lemma", o.kana ? `${o.lemma} (kana)` : o.lemma), spanEl("gloss", o.gloss.length ? o.gloss.join("; ") : "(no single meaning)"));
+      opt.addEventListener("click", async () => {
+        try {
+          if (o.current) { panel.remove(); return; }
+          if (o.lemma === key) await callApi("deleteLemmaOverride", key); else await callApi("saveLemmaOverride", key, o.lemma);
+          await rerun();
+        } catch (e) { /* banner shown */ }
+      });
+      panel.appendChild(opt);
+    }
+    row.after(panel);
+  });
+  return box;
+}
+
+// "Load a JLPT level": Preview (writes nothing) then Load. Load is only enabled for the level just previewed.
+let levelLoadPreviewed = null;
+function describeLevelLoad(r, done) {
+  const head = done ? `Loaded ${r.added} new ${r.level} cards.` : `${r.level}: ${r.total} words - ${r.added} new, ${r.existing} already have a card.`;
+  const miss = r.unresolved.length ? ` Not found in the dictionary (add them with Add text): ${r.unresolved.join(" ")}` : "";
+  return head + miss;
+}
+async function levelLoadRun(apply) {
+  const level = el("levelLoadSelect").value;
+  el("levelLoadStatus").textContent = apply ? "Loading..." : "Checking...";
+  let r;
+  try { r = await callApi("levelLoad", level, apply); } catch (e) { el("levelLoadStatus").textContent = ""; return; }
+  levelLoadPreviewed = apply ? null : level;
+  el("levelLoadApplyBtn").disabled = apply || r.added === 0;
+  el("levelLoadStatus").textContent = describeLevelLoad(r, apply);
+  if (apply) { try { await loadQueue(); } catch (e) { /* banner shown */ } }
+}
+
+async function loadKanaRules() {
+  const list = el("addTextKanaRulesList");
+  let rows;
+  try { rows = await callApi("listLemmaOverrides"); } catch (e) { return; }
+  el("addTextKanaRulesSummary").textContent = `Kana rules (${rows.length})`;
+  list.textContent = "";
+  for (const r of rows) {
+    const row = document.createElement("div");
+    row.className = "add-text-name-row";
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.addEventListener("click", async () => {
+      try { await callApi("deleteLemmaOverride", r.lemma); await loadKanaRules(); } catch (e) { /* banner shown */ }
+    });
+    row.append(spanEl("lemma", `${r.kana}  (not ${r.lemma})`), del);
+    list.appendChild(row);
+  }
+  if (!rows.length) list.appendChild(spanEl("control-label", "No kana rules yet."));
+}
+
+async function parseAddText() {
+  const text = el("addTextInput").value;
+  el("addTextResult").textContent = "";
+  addTextParsed = null;
+  if (!text.trim()) { el("addTextStatus").textContent = "Paste some text first."; return; }
+  if (text !== addTextLastText) addTextManualNames = [];       // typed-in names belong to one text
+  addTextLastText = text;
+  el("addTextStatus").textContent = "Parsing...";
+  let data;
+  try { data = await callApi("parseText", text, addTextManualNames); } catch (e) { el("addTextStatus").textContent = ""; return; }
+  addTextParsed = data;
+  el("addTextStatus").textContent = "";
+  renderAddTextResult(data);
+}
+
+function renderAddTextResult(data) {
+  const result = el("addTextResult");
+  result.textContent = "";
+  for (const c of data.changes) {
+    const note = document.createElement("div");
+    note.className = "add-text-note";
+    const hex = (ch) => "U+" + ch.codePointAt(0).toString(16).toUpperCase();
+    note.textContent = `Changed ${c.from} (${hex(c.from)}) to ${c.to} (${hex(c.to)}): the Chinese-only form to the Japanese form, so it can be read. They look almost the same but are different characters.`;
+    result.appendChild(note);
+  }
+  result.appendChild(buildAddTextNames(data));
+
+  const words = data.words.filter((w) => w.kind === "word");
+  const fresh = words.filter((w) => w.status === "new");
+  const inDeck = words.filter((w) => w.status !== "new");
+  const others = data.words.filter((w) => w.kind !== "word");
+
+  result.appendChild(addTextSection("New words", fresh.length));
+  const list = document.createElement("div");
+  list.className = "add-text-list";
+  list.id = "addTextNewList";
+  for (const w of fresh) {
+    const row = document.createElement("div");
+    row.className = "add-text-row";
+    row.dataset.lemma = w.lemma;
+    const lemma = spanEl("lemma", w.lemma + (w.surface !== w.lemma ? ` (${w.surface})` : ""));
+    const reading = spanEl("reading", w.reading || "");
+    const choice = addTextChoiceSelect();
+    const gloss = spanEl(w.meaning ? "gloss" : "gloss missing", w.meaning ? w.meaning.slice(0, 3).join("; ") : "no meaning found");
+    const cat = spanEl("cat", w.category || "");
+    row.append(lemma, reading, choice, gloss, cat, kanaRuleButton(w));
+    list.appendChild(row);
+  }
+  if (!fresh.length) list.appendChild(spanEl("control-label", words.length ? "Every word is already in your deck." : "No words found."));
+  result.appendChild(list);
+
+  if (inDeck.length) {
+    result.appendChild(addTextSection("Already in your deck", inDeck.length));
+    const box = document.createElement("div");
+    for (const w of inDeck) box.appendChild(spanEl(`add-text-chip ${w.status}`, `${w.lemma} ${w.reading || ""} - ${w.status}`));
+    result.appendChild(box);
+  }
+  if (others.length) {
+    result.appendChild(addTextSection("Suffixes and other proper nouns (not added)", others.length));
+    const box = document.createElement("div");
+    for (const w of others) box.appendChild(spanEl("add-text-chip", `${w.surface} ${w.reading || ""} - ${w.kind}`));
+    result.appendChild(box);
+  }
+
+  const details = document.createElement("details");
+  details.open = true;
+  const summary = document.createElement("summary");
+  summary.textContent = "Grammar breakdown";
+  const grammar = document.createElement("div");
+  grammar.className = "grammar-body";
+  grammar.id = "addTextGrammar";
+  details.append(summary, grammar);
+  result.appendChild(details);
+  renderGrammarBody({ entries: data.chunks || [], chunks: data.chunks }, grammar);
+
+  result.appendChild(buildAddTextQuiz(data));
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const save = document.createElement("button");
+  save.id = "addTextSaveBtn";
+  save.textContent = fresh.length ? `Save sentence and add ${fresh.length} new word${fresh.length === 1 ? "" : "s"}` : "Save sentence";
+  save.disabled = !words.length;
+  save.addEventListener("click", saveAddText);
+  actions.appendChild(save);
+  result.appendChild(actions);
+}
+
+// Names (.claude/TEXT_INTAKE_PLAN.md M5). The tagger's reading of a name is only a guess (名井 is みょうい, not ない), so each row has
+// an editable reading; ticked rows are remembered on Save (and recognised in later texts), and a name can get its own reading card.
+function nameSourceLabel(n, manual, ranked) {
+  if (manual) return "added by you";
+  if (n.status === "saved") return "saved";
+  if (ranked) return "best guess from JMnedict - check it";
+  return n.source === "honorific" ? "guess: written before さん / 様 ..." : "guess: tagger";
+}
+
+// A candidate reading as a clickable chip. The tooltip says why it ranks where it does (entry type, how many entries / spellings,
+// whether it fits the kanji, whether the tagger agrees).
+function nameChip(c, active, onPick) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "name-chip" + (active ? " active" : "");
+  chip.textContent = c.reading;
+  chip.title = `${c.types.join(", ") || "name"} - ${c.why.join(", ")} - score ${c.score}`;
+  chip.addEventListener("click", () => onPick(c.reading));
+  return chip;
+}
+
+function chipGroup(label, cands, current, onPick, filterText) {
+  const group = document.createElement("span");
+  group.className = "name-chip-group";
+  group.appendChild(spanEl("control-label", label));
+  const shown = filterText ? cands.filter((c) => c.reading.startsWith(filterText)) : cands;
+  const FIRST = 6;
+  const draw = (all) => {
+    group.querySelectorAll(".name-chip, .name-more").forEach((x) => x.remove());
+    (all ? shown : shown.slice(0, FIRST)).forEach((c) => group.appendChild(nameChip(c, c.reading === current, onPick)));
+    if (!all && shown.length > FIRST) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "name-more";
+      more.textContent = `+${shown.length - FIRST} more`;
+      more.addEventListener("click", () => draw(true));
+      group.appendChild(more);
+    }
+    if (!shown.length) group.appendChild(spanEl("control-label name-none", filterText ? "none match" : "no entries"));
+  };
+  draw(!!filterText);
+  return group;
+}
+
+function buildNameRow(n, manual) {
+  const row = document.createElement("div");
+  row.className = "add-text-name-row";
+  row.dataset.surface = n.surface;
+  const remember = document.createElement("input");
+  remember.type = "checkbox";
+  remember.className = "name-remember";
+  remember.checked = true;
+  remember.title = "Remember this name";
+  const surfaceEl = spanEl("lemma", n.surface);
+  const splitSel = document.createElement("select");
+  splitSel.className = "name-split";
+  splitSel.title = "Where the name cuts surname | given name";
+  splitSel.hidden = true;
+  const reading = document.createElement("input");
+  reading.type = "text";
+  reading.className = "name-reading";
+  reading.value = n.reading || "";
+  reading.placeholder = "reading (romaji ok)";
+  const note = document.createElement("input");
+  note.type = "text";
+  note.className = "name-note";
+  note.value = n.note || "";
+  note.placeholder = "note (e.g. classmate)";
+  const tag = spanEl(`name-tag ${n.status === "guess" && !manual ? "guess" : ""}`, nameSourceLabel(n, manual, false));
+  const cardLabel = document.createElement("label");
+  cardLabel.className = "control-label";
+  cardLabel.title = "Also make a reading card, to learn how this name is read";
+  const card = document.createElement("input");
+  card.type = "checkbox";
+  card.className = "name-card";
+  cardLabel.append(card, document.createTextNode(" reading card"));
+  const head = document.createElement("div");
+  head.className = "name-head";
+  head.append(remember, surfaceEl, splitSel, reading, note, tag, cardLabel);
+
+  const candRow = document.createElement("div");
+  candRow.className = "name-cands";
+  const filter = document.createElement("input");
+  filter.type = "text";
+  filter.className = "name-filter";
+  filter.placeholder = "filter readings (romaji ok)";
+  filter.hidden = true;
+  row.append(head, candRow);
+
+  // state: the options from JMnedict, the chosen cut, and the reading of each half
+  const st = { opts: [], idx: 0, left: "", right: "", filter: "" };
+  const current = () => st.opts[st.idx];
+  const composeReading = () => {
+    const o = current();
+    reading.value = o && o.split == null ? st.left : [st.left, st.right].filter(Boolean).join(" ");
+  };
+  const drawCands = () => {
+    candRow.textContent = "";
+    const o = current();
+    if (!o) return;
+    if (o.split == null) {
+      candRow.appendChild(chipGroup(`${o.surname}:`, o.surnameCandidates, st.left, (r) => { st.left = r; composeReading(); drawCands(); }, st.filter));
+    } else {
+      candRow.appendChild(chipGroup(`${o.surname} (surname):`, o.surnameCandidates, st.left, (r) => { st.left = r; composeReading(); drawCands(); }, st.filter));
+      candRow.appendChild(chipGroup(`${o.given} (given):`, o.givenCandidates, st.right, (r) => { st.right = r; composeReading(); drawCands(); }, st.filter));
+    }
+    candRow.appendChild(filter);
+  };
+  const chooseOption = (idx, keepReading) => {
+    st.idx = idx;
+    const o = current();
+    if (!o) return;
+    surfaceEl.textContent = o.split == null ? n.surface : `${o.surname} | ${o.given}`;
+    if (!keepReading) {
+      const parts = (o.reading || "").split(" ");
+      st.left = parts[0] || "";
+      st.right = o.split == null ? "" : (parts[1] || "");
+      composeReading();
+    } else {
+      const parts = reading.value.trim().split(/\s+/);
+      st.left = parts[0] || "";
+      st.right = o.split == null ? "" : (parts[1] || "");
+    }
+    drawCands();
+  };
+  splitSel.addEventListener("change", () => chooseOption(Number(splitSel.value), false));
+  // a typed reading: romaji becomes hiragana when you leave the box; the chips follow what you typed
+  const convertTyped = async (box) => {
+    const v = box.value;
+    if (!/[A-Za-z]/.test(v)) return v;
+    try { box.value = await callApi("kanaFromRomaji", v); } catch (e) { /* banner shown */ }
+    return box.value;
+  };
+  reading.addEventListener("change", async () => {
+    await convertTyped(reading);
+    const o = current();
+    if (o) { chooseOption(st.idx, true); }
+    tag.textContent = "typed by you";
+    tag.className = "name-tag";
+  });
+  let filterTimer = null;
+  filter.addEventListener("input", () => {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(async () => {
+      st.filter = filter.value.trim() ? (await callApi("kanaFromRomaji", filter.value.trim())).replace(/\s+/g, "") : "";
+      drawCands();
+      candRow.querySelector(".name-filter").focus();
+    }, 250);
+  });
+
+  callApi("lookupName", n.surface, n.parts || [], n.split == null ? null : n.split).then((res) => {
+    if (!res.available || !res.options.length) return;
+    st.opts = res.options;
+    splitSel.textContent = "";
+    res.options.forEach((o, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = (o.split == null ? "no split" : `${o.surname} | ${o.given}`) + (i === 0 ? "  (best)" : "");
+      splitSel.appendChild(opt);
+    });
+    splitSel.hidden = res.options.length < 2;
+    filter.hidden = false;
+    // the saved / typed reading stays; a guess becomes JMnedict's best-ranked reading for the best cut
+    let idx = 0;
+    if (n.split != null) {
+      const found = res.options.findIndex((o) => o.split === n.split);
+      if (found >= 0) idx = found;
+    }
+    splitSel.value = String(idx);
+    const keep = n.status === "saved" || manual;
+    chooseOption(idx, keep);
+    if (!keep && st.opts[idx].reading) {
+      tag.textContent = nameSourceLabel(n, manual, true);
+      tag.className = "name-tag guess";
+    }
+  }).catch(() => {});
+  row.readSplit = () => (current() ? current().split : null);
+  return row;
+}
+
+function buildAddTextNames(data) {
+  const box = document.createElement("div");
+  const names = data.names || [];
+  box.appendChild(addTextSection("Names", names.length));
+  const list = document.createElement("div");
+  list.className = "add-text-list";
+  list.id = "addTextNamesList";
+  const manualSet = new Set(addTextManualNames.map((m) => m.surface));
+  for (const n of names) list.appendChild(buildNameRow(n, manualSet.has(n.surface)));
+  if (!names.length) list.appendChild(spanEl("control-label", "No names found."));
+  box.appendChild(list);
+
+  const manual = document.createElement("div");
+  manual.className = "add-text-manual";
+  const surface = document.createElement("input");
+  surface.type = "text";
+  surface.id = "addTextManualSurface";
+  surface.placeholder = "a name the parser missed (as written)";
+  const reading = document.createElement("input");
+  reading.type = "text";
+  reading.id = "addTextManualReading";
+  reading.placeholder = "reading (romaji ok)";
+  const add = document.createElement("button");
+  add.id = "addTextManualBtn";
+  add.textContent = "Add this name";
+  add.addEventListener("click", async () => {
+    const s = surface.value.trim();
+    let r = reading.value.trim();
+    if (/[A-Za-z]/.test(r)) r = await callApi("kanaFromRomaji", r);
+    if (!s) { el("addTextStatus").textContent = "Type the name as it is written."; return; }
+    if (!el("addTextInput").value.includes(s)) { el("addTextStatus").textContent = `"${s}" is not in the pasted text.`; return; }
+    if (!r) {                                   // no reading typed: take JMnedict's best for it
+      const res = await callApi("lookupName", s, [], null);
+      r = res.available && res.options.length ? res.options[0].reading : "";
+      if (!r) { el("addTextStatus").textContent = "No reading found for it - type one."; return; }
+    }
+    addTextManualNames = addTextManualNames.filter((m) => m.surface !== s).concat([{ surface: s, reading: r, note: "" }]);
+    parseAddText();
+  });
+  manual.append(spanEl("control-label", "Missing one?"), surface, reading, add);
+  box.appendChild(manual);
+  return box;
+}
+
+function collectAddTextNames() {
+  const out = [];
+  document.querySelectorAll("#addTextNamesList .add-text-name-row").forEach((row) => {
+    if (!row.querySelector(".name-remember").checked) return;
+    out.push({
+      surface: row.dataset.surface,
+      reading: row.querySelector(".name-reading").value.trim(),
+      note: row.querySelector(".name-note").value.trim(),
+      card: row.querySelector(".name-card").checked,
+      split: row.readSplit ? row.readSplit() : null,
+    });
+  });
+  return out;
+}
+
+// The name lookup box: romaji / hiragana -> which written names are read that way; kanji -> its ranked readings and surname | given cuts.
+async function runNameLookup() {
+  const q = el("nameLookupInput").value.trim();
+  const out = el("nameLookupResult");
+  out.textContent = "";
+  if (!q) return;
+  let res;
+  try { res = await callApi("searchNames", q); } catch (e) { return; }
+  if (!res.available) { out.appendChild(spanEl("control-label", "The name dictionary (data/jmnedict/names.sqlite) is not built.")); return; }
+  if (res.kind === "reading") {
+    out.appendChild(spanEl("control-label", `Names read "${res.hiragana}":`));
+    if (!res.results.length) out.appendChild(spanEl("control-label", " none found."));
+    for (const r of res.results) {
+      const row = document.createElement("div");
+      row.className = "add-text-name-row";
+      const kanjiEl = spanEl("lemma", r.kanji);
+      kanjiEl.style.cursor = "pointer";
+      kanjiEl.title = "Look this name up to pick readings and save it";
+      kanjiEl.addEventListener("click", () => { el("nameLookupInput").value = r.kanji; runNameLookup(); });
+      row.append(kanjiEl, spanEl("control-label", r.reading), spanEl("name-tag", r.types.join(", ")),
+        spanEl("name-tag", r.exact ? `${r.n} entr${r.n === 1 ? "y" : "ies"}` : "starts with it"));
+      out.appendChild(row);
+    }
+    return;
+  }
+  if (!res.options.length) out.appendChild(spanEl("control-label", "Not in the name dictionary."));
+  for (const o of res.options) {
+    const row = document.createElement("div");
+    row.className = "add-text-name-row";
+    // pick one reading per half (starts on the best-ranked one), see the combined reading, and save it to My names
+    const parts = (o.reading || "").split(" ");
+    const st = { left: parts[0] || "", right: o.split == null ? "" : (parts[1] || "") };
+    const preview = spanEl("control-label", "");
+    const note = document.createElement("input");
+    note.type = "text";
+    note.className = "name-note";
+    note.placeholder = "note (e.g. classmate)";
+    const save = document.createElement("button");
+    const combined = () => (o.split == null ? st.left : [st.left, st.right].filter(Boolean).join(" "));
+    const cands = document.createElement("div");
+    cands.className = "name-cands";
+    const draw = () => {
+      cands.textContent = "";
+      preview.textContent = combined();
+      save.textContent = "Save name";
+      const pickLeft = (r) => { st.left = r; draw(); };
+      const pickRight = (r) => { st.right = r; draw(); };
+      cands.appendChild(chipGroup(o.split == null ? "readings:" : `${o.surname}:`, o.surnameCandidates, st.left, pickLeft, ""));
+      if (o.split != null) cands.appendChild(chipGroup(`${o.given}:`, o.givenCandidates, st.right, pickRight, ""));
+    };
+    save.addEventListener("click", async () => {
+      const full = o.split == null ? o.surname : o.surname + o.given;
+      try {
+        const r = await callApi("saveName", full, combined(), note.value.trim(), o.split == null ? null : o.split);
+        save.textContent = r && r.isNew === false ? "Updated" : "Saved";
+        await loadMyNames();
+      } catch (e) { /* banner shown */ }
+    });
+    row.append(spanEl("lemma", o.split == null ? o.surname : `${o.surname} | ${o.given}`), preview, note, save);
+    draw();
+    row.appendChild(cands);
+    out.appendChild(row);
+  }
+}
+
+async function loadMyNames() {
+  const list = el("addTextMyNamesList");
+  let rows;
+  try { rows = await callApi("listNames"); } catch (e) { return; }
+  el("addTextMyNamesSummary").textContent = `My names (${rows.length})`;
+  list.textContent = "";
+  for (const n of rows) {
+    const row = document.createElement("div");
+    row.className = "add-text-name-row";
+    const reading = document.createElement("input");
+    reading.type = "text";
+    reading.className = "name-reading";
+    reading.value = n.reading;
+    const note = document.createElement("input");
+    note.type = "text";
+    note.className = "name-note";
+    note.value = n.note || "";
+    note.placeholder = "note";
+    const save = document.createElement("button");
+    save.textContent = "Save";
+    save.addEventListener("click", async () => {
+      try {
+        let r = reading.value.trim();
+        if (/[A-Za-z]/.test(r)) { r = await callApi("kanaFromRomaji", r); reading.value = r; }
+        await callApi("saveName", n.surface, r, note.value, n.split == null ? null : n.split);
+        save.textContent = "Saved";
+      } catch (e) { /* banner shown */ }
+    });
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.addEventListener("click", async () => {
+      try { await callApi("deleteName", n.surface); await loadMyNames(); } catch (e) { /* banner shown */ }
+    });
+    const cut = n.split ? `${n.surface.slice(0, n.split)} | ${n.surface.slice(n.split)}` : n.surface;
+    row.append(spanEl("lemma", cut), reading, note, save, del);
+    list.appendChild(row);
+  }
+  if (!rows.length) list.appendChild(spanEl("control-label", "No names saved yet."));
+}
+
+// Translate-it-yourself for the pasted text: the same Gemini grader and attempt log as a lyric line (API gradeText), filed under
+// group "Reading" + the Source box, so the attempts also show up on the saved card's own quiz panel.
+function buildAddTextQuiz(data) {
+  const details = document.createElement("details");
+  details.open = true;
+  details.id = "addTextQuiz";
+  details.className = "grammar-panel quiz-panel";
+  const summary = document.createElement("summary");
+  summary.textContent = "Translation quiz - translate this text yourself";
+  const input = document.createElement("textarea");
+  input.id = "addTextQuizInput";
+  input.className = "quiz-input";
+  input.rows = 3;
+  input.placeholder = "Type your English translation of the whole text. Ctrl+Enter to grade.";
+  const bar = document.createElement("div");
+  bar.className = "explain-bar";
+  const btn = document.createElement("button");
+  btn.id = "addTextGradeBtn";
+  btn.textContent = "Grade my translation";
+  const status = spanEl("control-label", "");
+  status.id = "addTextQuizStatus";
+  bar.append(btn, status);
+  const resultBox = document.createElement("div");
+  resultBox.id = "addTextQuizResult";
+  resultBox.className = "quiz-result";
+  const history = document.createElement("div");
+  history.id = "addTextQuizHistory";
+  history.className = "quiz-history";
+  details.append(summary, input, bar, resultBox, history);
+  btn.addEventListener("click", gradeAddTextTranslation);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); gradeAddTextTranslation(); }
+  });
+  callApi("getTextTranslationHistory", data.normalized, el("addTextSource").value).then((past) => {
+    if (past && past.history && past.history.length) {
+      summary.textContent = "Translation quiz - " + QuizFormat.headingText(past.summary);
+      renderQuizHistory(past.history, history);
+    }
+  }).catch(() => {});
+  return details;
+}
+
+async function gradeAddTextTranslation() {
+  if (!addTextParsed) return;
+  const input = el("addTextQuizInput"), status = el("addTextQuizStatus"), btn = el("addTextGradeBtn");
+  if (!input.value.trim()) { status.textContent = "Type your translation first."; return; }
+  btn.disabled = true;
+  status.textContent = "Grading...";
+  try {
+    const result = await callApi("gradeText", el("addTextInput").value, input.value, el("addTextSource").value);
+    renderQuizResult(result, el("addTextQuizResult"));
+    if (result.saved) {
+      renderQuizHistory(result.history, el("addTextQuizHistory"));
+      status.textContent = "Saved. Edit your answer and grade again to try a better version.";
+    } else {
+      status.textContent = "Graded, but this attempt could NOT be saved to your progress.";
+    }
+  } catch (e) {
+    status.textContent = "";            // callApi already showed the error banner
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function saveAddText() {
+  if (!addTextParsed) return;
+  const skip = [], known = [];
+  document.querySelectorAll("#addTextNewList .add-text-row").forEach((row) => {
+    const v = row.querySelector("select").value;
+    if (v === "skip") skip.push(row.dataset.lemma);
+    if (v === "known") known.push(row.dataset.lemma);
+  });
+  const source = el("addTextSource").value.trim();
+  try { localStorage.setItem("addTextSource", source); } catch (e) { /* storage unavailable */ }
+  el("addTextSaveBtn").disabled = true;
+  let res;
+  const names = collectAddTextNames();
+  try { res = await callApi("addText", el("addTextInput").value, source, skip, known, names); } catch (e) { el("addTextSaveBtn").disabled = false; return; }
+  const parts = [`Saved to "${res.source}".`];
+  if (res.added.length) parts.push(`${res.added.length} new card${res.added.length === 1 ? "" : "s"}: ${res.added.join(", ")}.`);
+  if (res.skipped.length) parts.push(`Skipped (suspended): ${res.skipped.join(", ")}.`);
+  if (res.markedKnown.length) parts.push(`Marked known: ${res.markedKnown.join(", ")}.`);
+  if (res.attached.length) parts.push(`Already had a card, now also linked to this sentence: ${res.attached.join(", ")}.`);
+  if (res.namesSaved.length) parts.push(`Names remembered: ${res.namesSaved.join(", ")}.`);
+  if (res.nameCards.length) parts.push(`Name reading cards: ${res.nameCards.join(", ")}.`);
+  if (res.nameCardsSkipped.length) parts.push(`No name card (a word card already uses that spelling): ${res.nameCardsSkipped.join(", ")}.`);
+  const summary = document.createElement("div");
+  summary.className = "add-text-summary";
+  summary.id = "addTextSummary";
+  summary.textContent = parts.join(" ");
+  addTextManualNames = [];         // they are saved now, so the next parse sees them as saved names
+  await parseAddText();            // rows move to "Already in your deck"; names show as saved
+  loadMyNames();
+  el("addTextResult").prepend(summary);
 }
 
 function triageSelectedIds() {
@@ -2304,8 +3434,9 @@ function updateSuspendButton() {
 
 async function loadQueue() {
   applyModeVisibility();
-  if (state.filters.track === "grammar") return render();
+  if (["grammar", "katakana", "connect"].includes(state.filters.track)) return render();
   if (state.mode === "triage") return loadTriage();
+  if (state.mode === "addtext") return initAddText();
   if (state.mode === "study") return loadNextStudyCard();
   const f = state.filters;
   let cards = await callApi(
@@ -2651,6 +3782,8 @@ function wireControls() {
   el("reloadBtn").addEventListener("click", loadQueue);
 
   el("playAudioBtn").addEventListener("click", () => playOccurrenceAudio(0));
+  el("speakBtn").addEventListener("click", () => speakOccurrence(false));
+  el("speakSlowBtn").addEventListener("click", () => speakOccurrence(true));
   el("kanaToggle").checked = kanaShown();
   applyKanaToggle();
   el("kanaToggle").addEventListener("change", () => {
@@ -2749,6 +3882,15 @@ function wireControls() {
 
   el("knownBtn").addEventListener("click", markCurrentKnown);
   el("suspendBtn").addEventListener("click", toggleSuspendCurrent);
+  el("addTextParseBtn").addEventListener("click", parseAddText);
+  el("nameLookupBtn").addEventListener("click", runNameLookup);
+  el("levelLoadPreviewBtn").addEventListener("click", () => levelLoadRun(false));
+  el("levelLoadApplyBtn").addEventListener("click", () => { if (levelLoadPreviewed === el("levelLoadSelect").value) levelLoadRun(true); });
+  el("levelLoadSelect").addEventListener("change", () => { levelLoadPreviewed = null; el("levelLoadApplyBtn").disabled = true; el("levelLoadStatus").textContent = ""; });
+  el("nameLookupInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runNameLookup(); });
+  el("addTextInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); parseAddText(); }
+  });
   el("triageKnown").addEventListener("click", () => triageApply("markKnown"));
   el("triageSuspend").addEventListener("click", () => triageApply("setSuspended", true));
   const setAllTriage = (v) =>
@@ -2758,6 +3900,59 @@ function wireControls() {
 
   el("revealBtn").addEventListener("click", revealCloze);
 
+  el("kataNext").addEventListener("click", loadKataQuestion);
+  el("kataCheck").addEventListener("click", submitKataAnswer);
+  el("kataMode").addEventListener("change", loadKataQuestion);
+  let furiganaOn = true;
+  try { furiganaOn = localStorage.getItem("connFurigana") !== "off"; } catch (e) { /* default: on */ }
+  setFurigana(furiganaOn);
+  ["connFuriganaToggle", "clozeFuriganaToggle"].forEach((id) => el(id).addEventListener("change", (e) => {
+    setFurigana(e.target.checked);
+    try { localStorage.setItem("connFurigana", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+  }));
+  let meaningsOn = true;
+  try { meaningsOn = localStorage.getItem("connMeanings") !== "off"; } catch (e) { /* default: on */ }
+  el("connMeaningToggle").checked = meaningsOn;
+  el("connPanel").classList.toggle("meanings-off", !meaningsOn);
+  el("connMeaningToggle").addEventListener("change", (e) => {
+    el("connPanel").classList.toggle("meanings-off", !e.target.checked);
+    try { localStorage.setItem("connMeanings", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+  });
+  el("connMake").addEventListener("click", makeConnectSentences);
+  el("connNext").addEventListener("click", loadConnectQuestion);
+  el("connCheck").addEventListener("click", submitConnectAnswer);
+  el("connMode").addEventListener("change", loadConnectQuestion);
+  ["connSource", "connLevel"].forEach((id) => {
+    try { const saved = localStorage.getItem(id); if (saved) el(id).value = saved; } catch (e) { /* default */ }
+    el(id).addEventListener("change", () => {
+      try { localStorage.setItem(id, el(id).value); } catch (e) { /* this page only */ }
+      state.conn.retryLink = null;                   // a retry was meant for the old settings
+      loadConnectQuestion();
+    });
+  });
+  el("connInput").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    if (state.conn.graded) loadConnectQuestion();
+    else submitConnectAnswer();
+  });
+  document.addEventListener("keydown", (e) => {          // 1-4 pick a connector; Enter / Space moves on once answered
+    const q = state.conn.question;
+    if (state.filters.track !== "connect" || !q || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (q.type === "pick" && !state.conn.graded && /^[1-4]$/.test(e.key)) pickConnector(Number(e.key) - 1);
+    else if (state.conn.graded && (e.key === "Enter" || e.key === " ") && e.target.tagName !== "BUTTON") {
+      e.preventDefault();
+      loadConnectQuestion();
+    }
+  });
+  el("readingCheck").addEventListener("click", submitReadingTyped);
+  el("readingInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitReadingTyped(); });
+  el("kataInput").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    if (state.kata.graded) loadKataQuestion();
+    else submitKataAnswer();
+  });
   el("drillNext").addEventListener("click", loadDrillQuestion);
   el("drillCheck").addEventListener("click", submitDrillAnswer);
   el("drillExplain").addEventListener("click", () => explainDrillForm(false));
@@ -2768,6 +3963,25 @@ function wireControls() {
     else submitDrillAnswer();
   });
   el("drillLevel").addEventListener("change", loadDrillQuestion);
+  try { el("drillFocus").value = localStorage.getItem("drillFocus") || "favour"; } catch (e) { /* default */ }
+  el("drillFocus").addEventListener("change", () => {
+    try { localStorage.setItem("drillFocus", el("drillFocus").value); } catch (err) { /* this page only */ }
+    loadDrillQuestion();
+  });
+  el("drillStar").addEventListener("click", toggleDrillStar);
+  el("starAdd").addEventListener("click", addStarredForm);
+  el("drillStarred").addEventListener("toggle", () => { if (el("drillStarred").open) loadStarredForms(); });
+  try { el("drillVerbHintToggle").checked = localStorage.getItem("drillVerbHint") === "on"; } catch (e) { /* default: off */ }
+  el("drillVerbHintToggle").addEventListener("change", (e) => {
+    try { localStorage.setItem("drillVerbHint", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+    renderVerbHint(state.drill.question);
+  });
+  try { el("drillEnglishOnlyToggle").checked = localStorage.getItem("drillEnglishOnly") === "on"; } catch (e) { /* default: off */ }
+  el("drillEnglishOnlyToggle").addEventListener("change", (e) => {
+    try { localStorage.setItem("drillEnglishOnly", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+    const q = state.drill.question;
+    if (q && !q.choices) renderDrillSteps(q);
+  });
   el("drillStats").addEventListener("toggle", () => { if (el("drillStats").open) loadDrillStats(); });
 
   el("questionPlayBtn").addEventListener("click", () => playQuestionClip(currentCard(), 1));
@@ -2777,6 +3991,11 @@ function wireControls() {
     try { localStorage.setItem("questionAutoplay", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
   });
 
+  try { el("clozeHintToggle").checked = localStorage.getItem("clozeHints") !== "off"; } catch (e) { /* default: on */ }
+  el("clozeHintToggle").addEventListener("change", (e) => {
+    try { localStorage.setItem("clozeHints", e.target.checked ? "on" : "off"); } catch (err) { /* this page only */ }
+    paintClozeHints(state.currentCloze);
+  });
   try { state.clozeChoiceOn = localStorage.getItem("clozeChoice") !== "off"; } catch (e) { /* default: on */ }
   el("clozeChoiceToggle").checked = state.clozeChoiceOn;
   el("clozeChoiceToggle").addEventListener("change", (e) => {

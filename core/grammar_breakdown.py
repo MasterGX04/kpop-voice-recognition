@@ -7,7 +7,7 @@ conjugation chain, each piece independently glossed (e.g. 食べたくない -> 
 import json
 import os
 
-from core.japanese_utils import getTagger, normalizeVariantKanji, tokenReading
+from core.japanese_utils import getTagger, isHonorificKun, normalizeVariantKanji, tokenReading
 from core.kanji_reference import (
     lookupJapaneseMeaning, _containsKanji, _FUNCTION_POS1, _SKIP_POS1, _GRAMMATICALIZED_POS2,
     _pos2Of,
@@ -340,6 +340,17 @@ def _classifyToken(word, precededByTe: bool, precededByNegatable: bool = False) 
     return _contentEntry(word, lemma)
 
 
+def _kunOrKimiEntry(word, prevWord) -> dict:
+    """君: the honorific -くん right after a personal name, otherwise the pronoun きみ. UniDic tags it as the suffix after any
+    noun (明日君 -> "Mr; master"), which is wrong for the pronoun, so its tag is ignored (see isHonorificKun)."""
+    if isHonorificKun(word, prevWord):
+        return {"surface": "君", "lemma": "君", "pos1": "接尾辞", "role": "function",
+                "gloss": "-kun (familiar honorific after a name)"}
+    result = lookupJapaneseMeaning("君", "きみ")
+    gloss = "; ".join(result["gloss"][:2]) if result["status"] == "found" else "you (casual)"
+    return {"surface": "君", "lemma": "君", "pos1": "代名詞", "role": "content", "gloss": gloss}
+
+
 def breakdownLine(text: str) -> list:
     """
     Break a highlighted Japanese line into one entry per token (skipping punctuation), each
@@ -398,7 +409,10 @@ def breakdownLine(text: str) -> list:
 
         precededByTe = i > 0 and _isTeParticle(words[i - 1])
         precededByNegatable = i > 0 and _isNegatableForm(words[i - 1])
-        entry = _classifyToken(words[i], precededByTe, precededByNegatable)
+        if words[i].surface == "君":
+            entry = _kunOrKimiEntry(words[i], words[i - 1] if i else None)
+        else:
+            entry = _classifyToken(words[i], precededByTe, precededByNegatable)
         entry["form"] = _formLabel(words[i])
         entries.append(entry)
         i += 1

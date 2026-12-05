@@ -20,10 +20,15 @@ from gui.lyrics_box import LyricBox
 from gui.zoom_functions import ZoomManager, ProgressBarHandle
 from core.util_functions import (
     ensureReadableOnBackground, getCached720pVideo, ModalGuard,
-    ensureAudioForPlayback, CHUNK_DURATION_MS,
+    ensureAudioForPlayback, CHUNK_DURATION_MS, findLabelIndexBySpan,
 )
 from gui.label_overlay import LabelOverlayController
 from gui.label_lanes import LabelLaneRenderer
+from gui.lyric_tooltip import LyricTooltip
+from gui.lyric_chooser import LyricChooser
+from gui.lyrics_box import LYRIC_LEAD_CHUNKS
+from core.label_lyric_link import buildLabelLyricIndex, lyricPreview, orphanedByRemoving, INFERRED, COVERED
+from gui.label_delete_dialog import askDeleteLabel, DELETE_BOTH
 from gui.cut_clip_manager import CutClipManager
 from gui.history_manager import HistoryManager
 from gui.add_labels_menu import AddLabelsMenu
@@ -218,6 +223,7 @@ class VoiceDetectionApp:
         self.progressBarCanvas.place(relx=0.5, rely=0.9, anchor="center") # creates horizontal scale widget
         
         self.zoomManager.progressBar = self.progressBarCanvas
+        self.zoomManager.enableScrollZoom(self.root)   # otherwise wheel zoom only starts after a menu open/close
         self.lineDistPanel = LineDistributionPanel(self, parent=self.canvas)
         self.lineDistPanel.hide()
         
@@ -336,6 +342,11 @@ class VoiceDetectionApp:
             getMemberColorFn=self.getMemberColor,  # you already have this
             maxLanes=6
         )
+        self.hoveredLaneBar = None   # the label bar under the pointer, {"member","start","end",...}; None when off the bars
+        self.laneTooltip = LyricTooltip(self.root)
+        self.labelLaneRenderer.setBarHandlers(
+            enter=self.onLaneBarEnter, move=self.onLaneBarMove, leave=self.onLaneBarLeave,
+            doubleClick=self.onLaneBarDoubleClick, redraw=self._onLaneRedraw)
         self.clipManager = CutClipManager(self.chunk_duration, jumpCallback=self.jumpToMs)
         self.clipManager.rebuild(self.labels, len(self.chunks))
         self.lyricsEditor = LyricsEditor(self)
@@ -357,7 +368,8 @@ class VoiceDetectionApp:
         self.history_manager = HistoryManager(
             apply_callback=self.applyLabelsState,
             get_file_path_callback=self._getHistoryFilePath,
-            max_history=50 # Change this limit if you want more/less history
+            max_history=50, # Change this limit if you want more/less history
+            get_lyrics_callback=lambda: self.lyricsEditor.snapshotEntries()
         )
         
         self.lastKeyPressTime = 0
@@ -1182,6 +1194,33 @@ class VoiceDetectionApp:
         for trackItem in self.memberImages.values():
             trackItem.initializeTimeline(includeBacking=self.includeBacking)
       
+    def askLabelDeleteChoice(self, label, parent=None):
+        """Before deleting `label`: if lyric cards would be orphaned by it, ask what to do with them.
+        Returns None to cancel, else {"deleteLyrics": [lyricIds to delete with the label]} (empty = label only).
+        A label no lyric depends on is deleted without asking."""
+        index = findLabelIndexBySpan(self.labels, label[1], label[2], member=label[0])
+        if index is None:
+            return {"deleteLyrics": []}
+        entries = self.lyricsEditor._loadLyricsJsonList()
+        orphans = orphanedByRemoving(self.labels, entries, index)
+        if not orphans:
+            return {"deleteLyrics": []}
+        previews = [lyricPreview(entries[m["entryIndex"]], 60) for m in orphans]
+        choice = askDeleteLabel(parent or self.root, f"{label[0]} {label[1]}–{label[2]}", previews)
+        if choice is None:
+            return None
+        return {"deleteLyrics": [m["lyricId"] for m in orphans] if choice == DELETE_BOTH else []}
+
+    def lyricsForLabelDeleteUndo(self, choice):
+        """Lyric entries to store in the undo step of a label delete that also deletes lyrics (else None)."""
+        return self.lyricsEditor.snapshotEntries() if choice["deleteLyrics"] else None
+
+    def deleteLyricsWithLabel(self, choice):
+        """Second half of "delete label and lyric": call after the label is gone and its undo step was pushed with
+        lyricsForLabelDeleteUndo, so one Ctrl+Z brings back both."""
+        for lyricId in choice["deleteLyrics"]:
+            self.lyricsEditor.deleteLyricEntry(lyricId, recordUndo=False)
+
     def deleteSelectedMarker(self, event=None):
         """
         Delete the selected marker.
@@ -1200,6 +1239,13 @@ class VoiceDetectionApp:
         if markerId is None:
             return
 
+        # A label with lyrics on it asks first; cancelling leaves everything (selection included) as it was.
+        choice = {"deleteLyrics": []}
+        if self.selectedLabel is not None:
+            choice = self.askLabelDeleteChoice(self.selectedLabel)
+            if choice is None:
+                return
+
         # ---- Overlay cleanup (always by markerId) ----
         self.labelOverlay.hide()
         self.labelOverlay.forgetMarker(markerId)
@@ -1212,10 +1258,12 @@ class VoiceDetectionApp:
                 labels=self.labels,
                 unsaved_starts=unsaved_starts,
                 unsaved_ends=unsaved_ends,
-                description="delete label"
+                description="delete label",
+                lyrics=self.lyricsForLabelDeleteUndo(choice),
             )
 
             self.deleteLabelAndMarkers(self.selectedLabel)
+            self.deleteLyricsWithLabel(choice)
 
             self.selectedMarker = None
             self.selectedLabel = None
@@ -1510,14 +1558,100 @@ class VoiceDetectionApp:
         self.labelOverlay.updateBoundaryMarker(markerId, chunkIndex=newChunkIndex)
         self.isManualUpdate = True
         
-    def _resyncLinkedLyricsForSelectedLabel(self, preMoveLabels):
-        """
-        After a marker drag/keyboard-move commits, check whether the moved label's
-        OLD span (from preMoveLabels, captured before the move) differs from its
-        current span, and if so, let any lyrics linked to it resync.
-        """
-        if not self.selectedLabel or not preMoveLabels:
+    def labelIndexForBar(self, bar):
+        """Index in self.labels of the label a lane bar draws (matched by member + span; labels have no id)."""
+        return findLabelIndexBySpan(self.labels, bar["start"], bar["end"], member=bar["member"])
+
+    def lyricsOnBar(self, bar):
+        """[(match, entry)] for the lyrics sitting on a lane bar's label (core.label_lyric_link), time order. Reads the
+        lyrics file, so it always agrees with what undo/edit just saved."""
+        index = self.labelIndexForBar(bar)
+        if index is None:
+            return []
+        entries = self.lyricsEditor._loadLyricsJsonList()
+        return [(m, entries[m["entryIndex"]]) for m in buildLabelLyricIndex(self.labels, entries).get(index, [])]
+
+    def _laneTooltipRows(self, found):
+        rows = []
+        for match, entry in found:
+            names = entry.get("memberName")
+            names = names if isinstance(names, list) else ([names] if names else [])
+            note = {INFERRED: "(inferred)", COVERED: "(part of this card)"}.get(match["kind"])
+            if entry.get("isAdLib"):
+                note = ("ad-lib " + note) if note else "ad-lib"
+            rows.append({
+                "name": "/".join(names),
+                "nameColor": self.getMemberColor(names[0], forLyrics=True) if names else None,
+                "text": lyricPreview(entry) or "(empty)",
+                "note": note,
+            })
+        return rows
+
+    def _showLaneTooltip(self, event, bar):
+        found = self.lyricsOnBar(bar)
+        secs = round((bar["end"] - bar["start"]) * self.chunk_duration / 1000, 2)
+        self.laneTooltip.show(
+            event, header=f"{bar['member']}  {bar['start']}–{bar['end']}  ·  {secs:.2f}s",
+            rows=self._laneTooltipRows(found), emptyText=None if found else "No lyric linked")
+
+    def onLaneBarEnter(self, event, bar):
+        self.hoveredLaneBar = bar
+        self._showLaneTooltip(event, bar)
+
+    def onLaneBarMove(self, event, bar):
+        self.laneTooltip.move(event)
+
+    def onLaneBarLeave(self, event, bar):
+        if self.hoveredLaneBar is bar:
+            self.hoveredLaneBar = None
+        self.laneTooltip.hide()
+
+    def _onLaneRedraw(self):
+        self.hoveredLaneBar = None
+        self.laneTooltip.hide()
+
+    def onLaneBarDoubleClick(self, event, bar):
+        """Double-click a label bar: edit its lyric (a chooser when several sit on it), or add one when there is none.
+        A card that merely runs on over this row from an earlier one (the later labels of a pause-split singer) is not
+        this row's to edit: it does not count, so a lyric added here starts a new part instead of replacing it."""
+        if self.isExportingVideo:
             return
+        self.laneTooltip.hide()
+        found = [(m, entry) for m, entry in self.lyricsOnBar(bar) if not m.get("continuation")]
+        if not found:
+            self.addLyricForBar(bar)
+        elif len(found) == 1:
+            self.editLyricForBar(bar, *found[0])
+        else:
+            LyricChooser(
+                self.root, self._laneTooltipRows(found),
+                header=f"{bar['member']} {bar['start']}–{bar['end']} has {len(found)} lyrics",
+                onPick=lambda i: self.editLyricForBar(bar, *found[i]),
+                onAddNew=lambda: self.addLyricForBar(bar),
+                at=(event.x_root, event.y_root))
+
+    @staticmethod
+    def _linkSnapshotForBar(bar):
+        return {"member": bar["member"], "startChunk": bar["start"], "endChunk": bar["end"]}
+
+    def addLyricForBar(self, bar):
+        """New lyric on a label: same prefill as the Add Labels menu's "Add Lyrics" button."""
+        self.lyricsEditor.addLyricBox(
+            startChunk=max(0, bar["start"] - LYRIC_LEAD_CHUNKS), memberName=bar["member"],
+            linkedLabel=self._linkSnapshotForBar(bar))
+
+    def editLyricForBar(self, bar, match, entry):
+        """Edit a lyric found on a label. A lyric that was only inferred to belong here (no link, or a link to a label
+        that has since moved) is linked to this label when saved; a hand-linked one, or a card merely running over this
+        row, keeps its own link."""
+        link = self._linkSnapshotForBar(bar) if match["kind"] == INFERRED else None
+        self.lyricsEditor.openLyricsEditor(mode="edit", existingLyricId=entry["lyricId"], linkedLabel=link)
+
+    def _movedLabelSpans(self, preMoveLabels):
+        """(member, oldStart, oldEnd, newStart, newEnd) of the selected label if a drag/keyboard move changed its span
+        (old span from preMoveLabels, captured before the move), else None."""
+        if not self.selectedLabel or not preMoveLabels:
+            return None
 
         idx = None
         for i, lab in enumerate(self.labels):
@@ -1525,15 +1659,32 @@ class VoiceDetectionApp:
                 idx = i
                 break
         if idx is None or idx >= len(preMoveLabels):
-            return
+            return None
 
         oldLabel = preMoveLabels[idx]
         member, oldStart, oldEnd = oldLabel[0], oldLabel[1], oldLabel[2]
         newStart, newEnd = self.selectedLabel[1], self.selectedLabel[2]
         if oldStart == newStart and oldEnd == newEnd:
-            return
+            return None
+        return member, oldStart, oldEnd, newStart, newEnd
 
-        self.lyricsEditor.resyncLinkedLyrics(member, oldStart, oldEnd, newStart, newEnd)
+    def _lyricsToSnapshotForMove(self, preMoveLabels):
+        """Lyric entries to store with a move's undo step: only when the move will rewrite lyrics linked to the label
+        (see _resyncLinkedLyricsForSelectedLabel), so undoing the move puts their links and start chunks back too."""
+        moved = self._movedLabelSpans(preMoveLabels)
+        if moved is None or not self.lyricsEditor.hasLinkedLyrics(moved[0], moved[1], moved[2]):
+            return None
+        return self.lyricsEditor.snapshotEntries()
+
+    def _resyncLinkedLyricsForSelectedLabel(self, preMoveLabels):
+        """
+        After a marker drag/keyboard-move commits, check whether the moved label's
+        OLD span (from preMoveLabels, captured before the move) differs from its
+        current span, and if so, let any lyrics linked to it resync.
+        """
+        moved = self._movedLabelSpans(preMoveLabels)
+        if moved is not None:
+            self.lyricsEditor.resyncLinkedLyrics(*moved)
 
     def onMarkerRelease(self, event):
         """
@@ -1573,7 +1724,8 @@ class VoiceDetectionApp:
                     labels=self.dragStartLabels,
                     unsaved_starts=unsaved_starts,
                     unsaved_ends=unsaved_ends,
-                    description="marker drag"
+                    description="marker drag",
+                    lyrics=self._lyricsToSnapshotForMove(self.dragStartLabels),
                 )
                 
                 labelMember = self.selectedLabel[0]
@@ -1786,7 +1938,8 @@ class VoiceDetectionApp:
                 labels=preMoveLabels,
                 unsaved_starts=self._preMoveState["unsaved_starts"],
                 unsaved_ends=self._preMoveState["unsaved_ends"],
-                description="keyboard marker move"
+                description="keyboard marker move",
+                lyrics=self._lyricsToSnapshotForMove(preMoveLabels),
             )
             self._preMoveState = None
             self._resyncLinkedLyricsForSelectedLabel(preMoveLabels)
@@ -3040,7 +3193,9 @@ class VoiceDetectionApp:
         # startEvents[chunk] = [lyricId, ...]
         startEvents = {}
         for lid, lb in self.lyrics.items():
-            startEvents.setdefault(lb.startChunk, []).append(lid)
+            # A lead-in before the song's first chunk (label at 6 - 11 = -5) still starts at chunk 0: renderLyrics walks
+            # chunks from 0, so a negative key would never fire.
+            startEvents.setdefault(max(0, lb.startChunk), []).append(lid)
         self.startEvents = startEvents
 
         # Now rebuild the stacking/push-down logic in chronological order.
@@ -3185,23 +3340,15 @@ class VoiceDetectionApp:
         lyricsData = self.lyricsEditor._loadAndMigrateLyricsJsonList()
 
         for lyric in lyricsData:
-            language = lyric["language"]
-            startChunk = lyric["startChunk"]
-            memberName = lyric["memberName"]
-            lyricId = lyric["lyricId"]
-            linkedLabel = lyric.get("linkedLabel")
-            koreanLyric = lyric.get("korean", "")
-            romanization = lyric.get("romanization", "")
-            englishTrans = lyric.get("english", "")
-            isAdLib = lyric.get("isAdLib", False)
-            adLibDuration= lyric.get("adLibDuration", 50)
-
-            circleImages = self._getCircleImages(memberName)
-
-            lyricBox = LyricBox(canvas=self.canvas, parent=self, memberNames=memberName, circleImages=circleImages, koreanLyric=koreanLyric, romanization=romanization, englishTrans=englishTrans, startChunk=startChunk, language=language, lyricId=lyricId, isAdLib=isAdLib, adLibDuration=adLibDuration, linkedLabel=linkedLabel, splitHyphens=bool(lyric.get("splitHyphens", False)))
-            self.lyrics[lyricId] = lyricBox
+            self.lyrics[lyric["lyricId"]] = self.makeLyricBoxFromEntry(lyric)
 
         self.attachKaraokeTiming(lyricsData)
+
+    def makeLyricBoxFromEntry(self, lyric):
+        """A LyricBox for one saved lyrics.json entry (initial load and undo/redo restore)."""
+        memberName = lyric["memberName"]
+        circleImages = self._getCircleImages(memberName)
+        return LyricBox(canvas=self.canvas, parent=self, memberNames=memberName, circleImages=circleImages, koreanLyric=lyric.get("korean", ""), romanization=lyric.get("romanization", ""), englishTrans=lyric.get("english", ""), startChunk=lyric["startChunk"], language=lyric["language"], lyricId=lyric["lyricId"], isAdLib=lyric.get("isAdLib", False), adLibDuration=lyric.get("adLibDuration", 50), linkedLabel=lyric.get("linkedLabel"), splitHyphens=bool(lyric.get("splitHyphens", False)))
 
     def _lyricIdAtCanvasPoint(self, x, y):
         """Id of the visible lyric box under a canvas point (topmost wins), or None."""
@@ -4086,12 +4233,20 @@ class VoiceDetectionApp:
         # Capture unsaved points before modifying state
         unsaved_starts, unsaved_ends = self.getUnsavedPoints()
         
+        # A lyric linked to the label being split keeps its link: it follows the first half (or the only half left).
+        # Its undo step then carries the lyrics too.
+        survivor = next((piece for piece in (
+            [member, leftStart, leftEnd] if leftEnd >= leftStart else None,
+            [member, rightStart, rightEnd] if rightEnd >= rightStart else None) if piece), None)
+        linkedLyricsMove = survivor is not None and self.lyricsEditor.hasLinkedLyrics(member, start, end)
+
         # Save undo snapshot of current state
         self.history_manager.pushUndoState(
             labels=self.labels,
             unsaved_starts=unsaved_starts,
             unsaved_ends=unsaved_ends,
-            description=f"split gap {gapStart}-{gapEnd}"
+            description=f"split gap {gapStart}-{gapEnd}",
+            lyrics=self.lyricsEditor.snapshotEntries() if linkedLyricsMove else None,
         )
 
         # Construct full state dictionary expected by applyLabelsState
@@ -4103,6 +4258,10 @@ class VoiceDetectionApp:
         }
 
         self.applyLabelsState(next_state)
+
+        if linkedLyricsMove:
+            _, survivorStart, survivorEnd = survivor
+            self.lyricsEditor.resyncLinkedLyrics(member, start, end, survivorStart, survivorEnd)
       
     def applyLabelsState(self, state):
         """
@@ -4110,6 +4269,7 @@ class VoiceDetectionApp:
         refresh markers and write labels to JSON.
         """
         # 1. Restore the committed labels
+        labelsUnchanged = (self.labels == state.get("labels", []))
         self.labels = copy.deepcopy(state.get("labels", []))
         
         # 2. Extract the floating points from the history snapshot
@@ -4140,13 +4300,18 @@ class VoiceDetectionApp:
             
         self.updateElementPositions()
 
-        # Overwrite the main labels JSON so it matches this state
-        labelFilePath = f"./saved_labels/{self.selectedGroup}/{self.songName}_labels.json"
-        try:
-            with open(labelFilePath, "w") as f:
-                json.dump(self.labels, f, separators=(",", ":"))
-        except Exception as e:
-            print(f"[SplitGap] Error saving labels: {e}")
+        # Overwrite the main labels JSON so it matches this state (a lyric-only undo leaves the labels file alone)
+        if not labelsUnchanged:
+            labelFilePath = f"./saved_labels/{self.selectedGroup}/{self.songName}_labels.json"
+            try:
+                with open(labelFilePath, "w") as f:
+                    json.dump(self.labels, f, separators=(",", ":"))
+            except Exception as e:
+                print(f"[SplitGap] Error saving labels: {e}")
+
+        # Steps that changed lyrics carry them (see HistoryManager); None = lyrics were not part of this step
+        if state.get("lyrics") is not None:
+            self.lyricsEditor.restoreEntries(state["lyrics"])
     
     def jumpToMs(self, targetMs):
         if targetMs is None:

@@ -2,6 +2,7 @@
 How hard is a word for THIS learner? Used by core/lyric_grader.py. One bucket per word:
 
   easy     - cheap: a JLPT N5-N3 word, or a COMMON word made only of N5-N3 kanji (顔, 明るい, 決まる)
+  known / learning - the word is already in the learner's flashcards (core/known_vocab.py), graduated / started
   cognate  - a confirmed Chinese word (decided by the caller; it outranks everything else)
   mid      - a JLPT N2 word, or a common word that uses a harder kanji (内緒, 花束)
   hard     - a JLPT N1 word, or a word with a priority tag but not a common one (黄昏, 紡ぐ)
@@ -26,7 +27,7 @@ _EASY_KANJI = {"N5", "N4", "N3"}
 _priority = None
 
 # Easier first. "cognate" ties with "easy" and is chosen by the caller before any of this runs.
-BUCKET_RANK = {"easy": 0, "cognate": 0, "mid": 1, "hard": 2, "rare": 3}
+BUCKET_RANK = {"known": 0, "learning": 0, "easy": 0, "cognate": 0, "mid": 1, "hard": 2, "rare": 3}
 _LEVEL_BUCKET = {"N5": "easy", "N4": "easy", "N3": "easy", "N2": "mid", "N1": "hard"}
 
 
@@ -68,14 +69,28 @@ def formBucket(lemma: str, reading: str = None) -> str:
     return "mid"
 
 
-def classify(lemma: str, reading: str = None, hasCognate: bool = False) -> dict:
+def classify(lemma: str, reading: str = None, hasCognate: bool = False, known: dict = None) -> dict:
     """{"bucket", "level" (JLPT or None), "formBucket", "why"} for one word - the easier of the JLPT-list bucket and
-    the form bucket, with a confirmed Chinese cognate outranking both."""
+    the form bucket, with a confirmed Chinese cognate outranking both.
+
+    `known` (core/known_vocab.loadKnownVocab) adds what the learner has actually studied: a graduated flashcard is
+    "known" and a started one "learning" (both outrank everything). Otherwise, if every kanji of a harder word is N5-N3
+    or appears in a word already studied, the word moves one step easier (hard / rare -> mid, mid -> easy): a Chinese
+    reader who knows the characters can read and guess it even when the JLPT list calls it N1."""
     level = jlpt_levels.getVocabLevel(lemma, reading)
     fromForm = formBucket(lemma, reading)
     fromList = _LEVEL_BUCKET.get(level)
+    status = (known or {}).get("status", {}).get(lemma)
+    if status in ("known", "learning"):
+        return {"bucket": status, "level": level, "formBucket": fromForm, "why": "in your flashcards"}
     if hasCognate:
         return {"bucket": "cognate", "level": level, "formBucket": fromForm, "why": "confirmed Chinese word"}
     candidates = [(b, why) for b, why in ((fromList, f"JLPT {level}"), (fromForm, "word form")) if b]
     bucket, why = min(candidates, key=lambda c: BUCKET_RANK[c[0]])
+    kanji = [ch for ch in lemma if _isKanji(ch)]
+    if known and kanji and bucket in ("mid", "hard", "rare"):
+        knownKanji = known.get("kanji", set())
+        if all(jlpt_levels.getKanjiLevel(ch) in _EASY_KANJI or ch in knownKanji for ch in kanji):
+            bucket = {"mid": "easy", "hard": "mid", "rare": "mid"}[bucket]
+            why = "all its kanji are known"
     return {"bucket": bucket, "level": level, "formBucket": fromForm, "why": why}

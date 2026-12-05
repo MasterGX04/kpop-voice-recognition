@@ -30,3 +30,8 @@ no priority tag at all are left out - their absence is the signal that a word is
 Used by `core/word_difficulty.py` (via `core/lyric_grader.py`) to tell common words from rare ones when a word is
 missing from, or mis-levelled in, the JLPT lists. These are newspaper/corpus frequencies, so they say how COMMON a word
 is, not how basic: formal news words (悪化, 圧力) are frequent too.
+
+## `kana.json`
+
+Built by `build_kana.py` from the same JMdict_e file: the entries `index.json` skips because they have no kanji spelling (もう,
+ありがとう, ところで), keyed by reading. Same licence (CC BY-SA 4.0, EDRDG). Used by `core/expressions.py`.

@@ -68,7 +68,7 @@
             "V"
         ],
         "korean": "How we gonna change it？\nWe don’t know yet\nでもきっと",
-        "romanization": "How we gonna change it？\nWe don’ t know yet\ndemo kitto",
+        "romanization": "How we gonna change it？\nWe don’t know yet\ndemo kitto",
         "english": "How we gonna change it?\nWe don’t know yet \nBut for sure we will",
         "startChunk": 1167,
         "isAdLib": false,
@@ -105,7 +105,7 @@
         "memberName": [
             "V"
         ],
-        "korean": "Slowly 響きだして",
+        "korean": "Slowly 響き出して",
         "romanization": "Slowly hibiki dashi te",
         "english": "slowly started to grow",
         "startChunk": 1508,
@@ -162,7 +162,7 @@
         "memberName": [
             "Jungkook"
         ],
-        "korean": "ねぇ何もいらな要から\nもう少しだけ 感じてたい\nCan I touch your heart？",
+        "korean": "ねぇ何も要らないから\nもう少しだけ 感じてたい\nCan I touch your heart？",
         "romanization": "nē nan mo ira nai kara\nmō sukoshi dake kanji te tai\nCan I touch your heart？",
         "english": "Hey, there’s nothing else I want\nI just want to feel a little more\nCan I touch your heart？",
         "startChunk": 2045,
@@ -400,10 +400,10 @@
         "anchorMode": "startChunk"
     },
     {
-        "lyricId": "a67818cf-5ef0-4373-8c73-c2c68541f30e",
+        "lyricId": "705e39ea-baab-4a39-b16c-8b6c13efd5ca",
         "linkedLabel": {
             "member": "RM",
-            "startChunk": 4594,
+            "startChunk": 4632,
             "endChunk": 4750
         },
         "language": "Japanese",

@@ -8,7 +8,7 @@ The learner TYPES the asked form; core.grammar_grade scores it (sound slips forg
 
 import random
 
-from core import distractors, grammar_grade, verb_chain
+from core import distractors, grammar_grade, grammar_starred, verb_chain
 
 
 _SURU_NOUN = "noun or participle which takes the aux. verb suru"
@@ -29,6 +29,26 @@ LEMMA_NOTES = {
     "呉れる": "くれる is the odd one: its command form is くれ, not くれろ.",
     "くれる": "くれる is the odd one: its command form is くれ, not くれろ.",
 }
+
+
+KURU_NOTE = ("来る is irregular: the kanji never changes, but its reading does - き (来ます, 来た, 来て), こ (来ない, 来させる, "
+             "来られる, 来よう) and く (来る, 来れば). Words that end in 来る (持って来る, 出て来る, 連れて来る) conjugate exactly the same way.")
+DEKIRU_NOTE = ("出来る (できる) looks like it contains 来る, but it is a regular ichidan verb: できない, できた, できて. "
+               "Only the 来る that means 'to come' is irregular.")
+LEMMA_NOTES["出来る"] = LEMMA_NOTES["できる"] = DEKIRU_NOTE
+
+# The irregular verb the learner wants to meet far more often than their vocabulary alone would serve it: 来る itself and
+# the common ~て来る / ~に来る compounds (all tagged "Kuru verb" in JMdict). 出来る is here on purpose as the look-alike that is NOT
+# irregular. These are added to the pool whether or not the learner has saved them.
+KURU_FAMILY = ("来る", "くる", "出て来る", "出てくる", "持って来る", "持ってくる", "連れて来る", "連れてくる", "帰って来る", "帰ってくる",
+               "戻って来る", "戻ってくる", "取って来る", "付いて来る", "やって来る", "見に来る", "遊びに来る", "迎えに来る", "出来る")
+KURU_SHARE = 0.06            # chance that a question is about the 来る family (出来る counts toward it). It was 0.25, which made
+                             # about 1 question in 4 a 来る one; 来る is one irregular verb, so a taste is enough
+
+
+def kuruWords() -> list:
+    """[(lemma, cls)] for KURU_FAMILY plus every 来る compound that classifies as a Kuru verb."""
+    return usableWords(KURU_FAMILY)
 
 
 def _classFromTagger(lemma: str):
@@ -106,7 +126,102 @@ def glossFor(lemma: str, limit: int = 3) -> str:
     return "; ".join(glosses[:limit])
 
 
-def buildGrammarQuestion(lemmas, level: int = None, rng=None, attempts: int = 25, direction: str = "build"):
+_I_E_ROW = set("いきぎしじちにひびみりえけげせぜてでねへべめれ")
+
+
+def _readingOf(lemma: str) -> str:
+    entries = distractors._loadJmdict().get(lemma)
+    reading = (entries[0].get("readings") or [lemma])[0] if entries else lemma
+    return reading if isinstance(reading, str) else lemma
+
+
+def verbClassHint(lemma: str, cls):
+    """{label, detail} saying which kind of verb `lemma` is, for the quiz's optional "show verb type" note; None for
+    adjectives. The class is the dictionary's, not a guess from the spelling, so look-alikes are labelled correctly.
+    Rule of thumb it teaches: a る verb can only be ichidan if the kana before る is in the い row (-iru) or え row (-eru);
+    after あ / う / お it is always godan. Plenty of -iru / -eru verbs are godan anyway (帰る, 切る, 入る, 走る, 知る, 要る,
+    減る, 蹴る, 滑る, 喋る...), so those are flagged as look-alikes."""
+    kind = cls[0]
+    if kind == "vs":
+        return {"label": "Irregular (する)", "detail": "する and its compounds (勉強する) follow their own pattern."}
+    if kind == "vk":
+        return {"label": "Irregular (来る)", "detail": "来る / くる follows its own pattern; the reading changes (こ / き / く)."}
+    if kind == "v1":
+        return {"label": "Ichidan (る-verb)", "detail": "Ends in -iru / -eru. Drop る and attach the ending to the stem."}
+    if kind == "v5-iku":
+        return {"label": "Godan (く) - 行く", "detail": "Regular godan except the て / た form: 行って, 行った (not 行いて)."}
+    if kind != "v5":
+        return None
+    end = cls[1]
+    if len(cls) > 2 and cls[2] == "aru":
+        return {"label": "Godan (る) - ある", "detail": "Regular godan, but the negative is the separate word ない (not あらない)."}
+    if len(cls) > 2 and cls[2] == "hon":
+        return {"label": "Godan (る) - honorific", "detail": "Godan, but the ます stem ends in い (くださいます)."}
+    if end == "る":
+        reading = _readingOf(lemma)
+        if len(reading) >= 2 and reading[-2] in _I_E_ROW:
+            return {"label": "Godan (る) - look-alike!",
+                    "detail": "Ends in -iru / -eru so it looks ichidan, but it is godan: る changes (帰らない, 帰って). "
+                              "These have to be memorized."}
+        return {"label": "Godan (る)", "detail": "る after あ / う / お is always godan: る changes (ら / り / っ / れ / ろ)."}
+    return {"label": f"Godan ({end})", "detail": f"Godan: the final {end} changes along its kana row (ら / り / れ / ろ-type endings, and a sound change before た / て)."}
+
+
+# (positive, negative) English for each な-adjective form; {g} is the word's first meaning.
+_NA_ENGLISH = {"dict": ("it is {g}", "it is not {g}"), "past": ("it was {g}", "it was not {g}"),
+               "te": ("is {g}, and ...", "is not {g}, and ..."), "conditional": ("if it is {g}", "if it is not {g}"),
+               "adverbial": ("in a {g} way (adverb)", "without being {g} (adverb)"),
+               "attributive": ("{g} (before a noun)", None), "darou": ("it is probably {g}", None),
+               "desu": ("it is {g} (polite)", "it is not {g} (polite)"),
+               "deshita": ("it was {g} (polite)", "it was not {g} (polite)")}
+
+
+def naMeaning(gloss: str, ops, terminal: str):
+    """Plain-English meaning of a な-adjective form, so the learner sees that the だ is what changes ("it is not 'solitude'"),
+    not the word itself. None when there is no gloss or the form has no template."""
+    first = (gloss or "").split(";")[0].strip()
+    pair = _NA_ENGLISH.get(terminal)
+    template = pair[1 if ops else 0] if pair else None
+    return template.format(g=f"“{first}”") if first and template else None
+
+
+# Plain-English wrappers for verb forms. The ops stack inside-out, so 想う + causative + passive reads as ONE meaning
+# ("be made to think"), not as two unrelated labels ("make someone do it", "have it done to you").
+_VOICE_ENGLISH = {(): "{v}", ("causative",): "make / let someone {v}", ("passive",): "have “{v}” happen to you",
+                  ("potential",): "be able to {v}", ("causative", "passive"): "be made to {v}"}
+_POST_ENGLISH = {"desiderative": "want to {x}", "teiru": "be in the middle of / be in the state of: {x}",
+                 "teshimau": "end up / finish: {x}", "teoku": "{x}, ahead of time", "temiru": "try to {x}",
+                 "teageru": "{x}, for someone else", "tekureru": "have someone {x} for me",
+                 "temorau": "get someone to {x} for me", "negative": "not: {x}", "must": "have to {x}",
+                 "mustnt": "must not {x}", "polite": "{x}"}
+_END_ENGLISH = {"dict": "{x}", "past": "{x} (past)", "te": "{x}, and ... (or, ending a sentence, a casual “please”)",
+                "conditional": "if {x}", "volitional": "let's {x}", "imperative": "{x}! (command)",
+                "zu": "without {x} (written style)", "zuni": "without {x}", "nu": "not: {x} (literary)",
+                "masu": "{x} (polite)", "masen": "not: {x} (polite)", "mashita": "{x} (polite, past)",
+                "masendeshita": "not: {x} (polite, past)", "mashou": "let's {x} (polite)"}
+
+
+def verbMeaning(gloss: str, ops, terminal: str):
+    """One plain-English line for the WHOLE form, wrapped from the inside out: 想う + (causative, passive) -> "be made to
+    “think”". Teaches what the stacked endings mean together. None when there is no gloss or a piece has no template."""
+    first = (gloss or "").split(";")[0].strip()
+    if first.lower().startswith("to "):
+        first = first[3:].strip()
+    ops = tuple(ops or ())
+    voice = tuple(o for o in ops if o in ("causative", "passive", "potential"))
+    rest = [o for o in ops if o not in voice]
+    if not first or voice not in _VOICE_ENGLISH or any(o not in _POST_ENGLISH for o in rest) or terminal not in _END_ENGLISH:
+        return None
+    text = _VOICE_ENGLISH[voice].format(v=f"“{first}”")
+    for op in rest:
+        if op == "polite":
+            continue                              # the polite terminal (ます, ました ...) carries it
+        text = _POST_ENGLISH[op].format(x=text)
+    return _END_ENGLISH[terminal].format(x=text)
+
+
+def buildGrammarQuestion(lemmas, level: int = None, rng=None, attempts: int = 25, direction: str = "build",
+                         focus: str = "favour", kuruShare: float = KURU_SHARE):
     """One question about a random usable word, or None when the learner has no usable words or nothing verified.
     `level` (1-3) caps how many helper endings the target form has; None mixes them. `direction` "build" (type the named
     form, the default) or "parse" (pick the breakdown of a shown form, multiple choice); None picks one at random."""
@@ -114,12 +229,30 @@ def buildGrammarQuestion(lemmas, level: int = None, rng=None, attempts: int = 25
     words = usableWords(lemmas)
     if not words:
         return None
+    # One entry per family: 来る / くる (and 出て来る / 出てくる) are the same word, so they must not count twice in the pool.
+    kuruByKey = {}
+    own = [w for w in words if w[1][0] == "vk"]
+    for w in (kuruWords() + own if kuruShare > 0 else []):
+        if w not in kuruByKey.setdefault(w[0].replace("来る", "くる"), []):
+            kuruByKey[w[0].replace("来る", "くる")].append(w)
+    kuru = list(kuruByKey.values())
+    if kuru:                                    # the learner's own 来る verbs are drawn through the family share, not twice
+        words = [w for w in words if w not in own] or words
+    # focus: "favour" (starred forms come up more often), "only" (starred forms only), "off" (stars ignored)
+    starred = grammar_starred.starredKeys() if focus != "off" else set()
+    if focus == "only":
+        attempts = max(attempts, 4 * len(words))      # most words cannot take a given starred form: keep looking
     for _ in range(attempts):
-        lemma, cls = rng.choice(words)
-        question = verb_chain.buildQuestion(lemma, cls, direction=direction, level=level, rng=rng)
+        lemma, cls = rng.choice(rng.choice(kuru) if kuru and rng.random() < kuruShare else words)
+        question = verb_chain.buildQuestion(lemma, cls, direction=direction, level=level, rng=rng,
+                                            starred=starred, starredMode=focus if focus in ("favour", "only") else None)
         if question:
+            question["formKey"] = verb_chain.formKey(question["ops"], question["terminal"])
+            question["starred"] = question["formKey"] in starred
             question["gloss"] = glossFor(lemma)
-            question["notes"] = list(question.get("notes") or []) + ([LEMMA_NOTES[lemma]] if lemma in LEMMA_NOTES else [])
+            question["verbHint"] = verbClassHint(lemma, cls)
+            question["notes"] = (list(question.get("notes") or []) + ([LEMMA_NOTES[lemma]] if lemma in LEMMA_NOTES else [])
+                                 + ([KURU_NOTE] if cls[0] == "vk" else []))
             if question["type"] == "build":
                 # Typed: the word alone is the prompt and its steps are listed one per line (not one long arrow chain),
                 # and the options are dropped so the answer is not sitting in the page.
@@ -127,6 +260,10 @@ def buildGrammarQuestion(lemmas, level: int = None, rng=None, attempts: int = 25
                                                                       question["terminal"]).labels]
                 question["prompt"] = lemma
                 question["label"] = "Type this word in the form below:"
+                if cls[0] == "adj-na":
+                    question["meaning"] = naMeaning(question["gloss"], question["ops"], question["terminal"])
+                elif cls[0] != "adj-i":
+                    question["meaning"] = verbMeaning(question["gloss"], question["ops"], question["terminal"])
                 del question["choices"], question["answerIndex"]
             return question
     return None
@@ -152,6 +289,10 @@ def gradeAnswer(lemma: str, ops, terminal: str, typed: str) -> dict:
     result["surface"] = target.surface
     label = lambda point: verb_chain.OP_LABELS.get(point) or verb_chain.TERMINAL_LABELS.get(point) or point
     result["wrongLabels"] = [label(p) for p in result["wrongPoints"]]
+    if target.cls[0] == "adj-na" and len(target.labels) == len(target.points):
+        # な-adjectives word their negative differently (no 〜ない in the polite forms): use the labels the question showed
+        shown = dict(zip(target.points, target.labels))
+        result["wrongLabels"] = [shown.get(p) or label(p) for p in result["wrongPoints"]]
     return result
 
 

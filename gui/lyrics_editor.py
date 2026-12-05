@@ -1,4 +1,5 @@
 import os
+import copy
 import json
 import codecs
 import uuid
@@ -6,6 +7,7 @@ import tkinter as tk
 from tkinter import messagebox
 from gui.lyrics_box import LyricBox, LYRIC_LEAD_CHUNKS
 from core.util_functions import ModalGuard, findLabelIndexBySpan
+from core.lyric_picker import groupLyricsForPicker
 from core.lyric_text import (EDITOR_PAUSE_GLYPH, stripAll, stripAllWithSelection,
                              toEditorText, fromEditorText)
 
@@ -162,15 +164,70 @@ class LyricsEditor:
         except Exception as exc:
             print(f"Karaoke re-timing skipped: {exc}")
 
-    def deleteLyricEntry(self, lyricId: str):
+    # ---------- undo / redo ----------
+    # Lyric steps share the label undo stack (gui/history_manager.py): Ctrl+Z reverses whatever was done last. A step
+    # that changes lyrics stores the lyrics file's entries as they were BEFORE it; steps that don't leave lyrics alone.
+
+    def snapshotEntries(self):
+        """The song's lyric entries exactly as saved (the file is the source of truth)."""
+        return copy.deepcopy(self._loadLyricsJsonList())
+
+    def pushLyricUndo(self, description):
+        """Record the lyrics (and labels) as they are now; call BEFORE changing a lyric."""
+        app = self.app
+        history = getattr(app, "history_manager", None)
+        if history is None:
+            return
+        unsavedStarts, unsavedEnds = app.getUnsavedPoints()
+        history.pushUndoState(
+            labels=app.labels, unsaved_starts=unsavedStarts, unsaved_ends=unsavedEnds,
+            description=description, lyrics=self.snapshotEntries(),
+        )
+
+    def hasLinkedLyrics(self, member, startChunk, endChunk):
+        return any(self._isLinkedTo(lyric, member, startChunk, endChunk) for lyric in self.app.lyrics.values())
+
+    @staticmethod
+    def _isLinkedTo(lyric, member, startChunk, endChunk):
+        linked = getattr(lyric, "linkedLabel", None)
+        return bool(linked) and (linked.get("member") == member and linked.get("startChunk") == startChunk
+                                 and linked.get("endChunk") == endChunk)
+
+    def restoreEntries(self, entries):
+        """Make the song's lyrics exactly `entries` (an undo/redo step): rebuild only the boxes that differ, rewrite the
+        lyrics file, redo stacking and karaoke timing, redraw."""
+        app = self.app
+        entries = sorted(copy.deepcopy(entries), key=lambda x: int(x.get("startChunk", 0)))
+        target = {e["lyricId"]: e for e in entries}
+        current = {e.get("lyricId"): e for e in self._loadLyricsJsonList()}
+
+        for lyricId in list(app.lyrics):
+            if lyricId not in target or current.get(lyricId) != target[lyricId]:
+                box = app.lyrics.pop(lyricId)
+                if hasattr(box, "destroy"):
+                    box.destroy()
+        for lyricId, entry in target.items():
+            if lyricId not in app.lyrics:
+                app.lyrics[lyricId] = app.makeLyricBoxFromEntry(entry)
+
+        self._saveLyricsJsonList(entries)
+        app.rebuildLyricsAnimations()
+        self._refreshKaraoke(entries)
+        app.resetLyricsToChunk(app.currentChunkIndex)
+        app.renderLyrics(app.currentChunkIndex)
+
+    def deleteLyricEntry(self, lyricId: str, recordUndo=True):
         """
         Fully delete a lyric:
         - remove canvas items (destroy LyricBox)
         - remove from app.lyrics
         - rebuild animations
         - remove from JSON
+        recordUndo=False for a caller that already pushed its own step (e.g. deleting a label together with its lyric).
         """
         app = self.app
+        if recordUndo:
+            self.pushLyricUndo("delete lyric")
 
         # 1. Remove runtime LyricBox + canvas items
         if lyricId in app.lyrics:
@@ -223,9 +280,7 @@ class LyricsEditor:
             linked = getattr(lyric, "linkedLabel", None)
             if not linked:
                 continue
-            if (linked.get("member") != member
-                    or linked.get("startChunk") != oldStartChunk
-                    or linked.get("endChunk") != oldEndChunk):
+            if not self._isLinkedTo(lyric, member, oldStartChunk, oldEndChunk):
                 continue
 
             lyric.linkedLabel = {"member": member, "startChunk": newStartChunk, "endChunk": newEndChunk}
@@ -243,6 +298,7 @@ class LyricsEditor:
         """
         mode: "add" or "edit"
         existingLyricId: only used in edit mode to identify the lyric being edited
+        linkedLabel: label snapshot to link the lyric to; in edit mode it replaces the lyric's own link
         """
         if not ModalGuard.try_open("lyrics_menu"):
             return
@@ -299,7 +355,8 @@ class LyricsEditor:
                 prefillEnglish = getattr(lyric, "englishTrans", "")
                 prefillSplitHyphens = bool(getattr(lyric, "splitHyphens", False))
                 prefillStartChunk = getattr(lyric, "startChunk", startChunk)
-                prefillLinkedLabel = getattr(lyric, "linkedLabel", None)
+                # a link handed in by the caller (double-click on a label bar) replaces a missing or stale one
+                prefillLinkedLabel = linkedLabel or getattr(lyric, "linkedLabel", None)
 
         # If caller passed memberName for convenience (labels menu), use it if no prefill members exist
         if memberName and not prefillMembers:
@@ -477,11 +534,19 @@ class LyricsEditor:
         tk.Label(scrollFrame, text="Duplicate Existing Lyrics:").pack(pady=5)
         duplicateVar = tk.StringVar(value="None")
         duplicateOptionsMap = {}
-        for lid, lyric in app.lyrics.items():
-            optionText = f"{lyric.memberNames} -> {lyric.startChunk}"
-            duplicateOptionsMap[optionText] = lid
-        lyricOptions = ["None"] + list(duplicateOptionsMap.keys())
-        tk.OptionMenu(scrollFrame, duplicateVar, *lyricOptions).pack(padx=5)
+        # Cascading menu: singer -> short text previews (see core.lyric_picker), not one long flat list.
+        duplicateButton = tk.Menubutton(scrollFrame, textvariable=duplicateVar, relief="raised", indicatoron=True)
+        duplicateMenu = tk.Menu(duplicateButton, tearoff=0)
+        duplicateButton.configure(menu=duplicateMenu)
+        duplicateMenu.add_command(label="None", command=lambda: duplicateVar.set("None"))
+        for singerLabel, entries in groupLyricsForPicker(app.lyrics, [m["name"] for m in app.members]):
+            singerMenu = tk.Menu(duplicateMenu, tearoff=0)
+            for entryLabel, lid in entries:
+                optionText = f"{singerLabel}: {entryLabel}"
+                duplicateOptionsMap[optionText] = lid
+                singerMenu.add_command(label=entryLabel, command=lambda t=optionText: duplicateVar.set(t))
+            duplicateMenu.add_cascade(label=f"{singerLabel}  ({len(entries)})", menu=singerMenu)
+        duplicateButton.pack(padx=5)
 
         # Korean/Japanese Lyric Field
         koreanFrame = tk.Frame(scrollFrame)
@@ -1194,22 +1259,13 @@ class LyricsEditor:
                 def onDelete(lid=lyricId, sc=startChunk):
                     if not messagebox.askyesno(
                         "Delete Lyric",
-                        f"Delete lyric at startChunk {sc}?\n\nThis cannot be undone.",
+                        f"Delete lyric at startChunk {sc}?\n\nCtrl+Z undoes this.",
                         parent=self.app.root
                     ):
                         return
 
-                    # Remove from runtime dict + canvas
-                    if lid in app.lyrics:
-                        old = app.lyrics.pop(lid)
-                        if hasattr(old, "destroy"):
-                            old.destroy()
-
-                    # Remove from JSON
+                    # Runtime dict + canvas + JSON + animations (and the undo step)
                     self.deleteLyricEntry(lid)
-
-                    # Rebuild animations / redraw
-                    app.rebuildLyricsAnimations()
 
                     # Refresh UI list
                     refreshList()
@@ -1262,6 +1318,7 @@ class LyricsEditor:
         app = self.app
         newStartChunk = int(newStartChunk)
         lyricId = existingLyricId or str(uuid.uuid4())
+        self.pushLyricUndo("edit lyric" if existingLyricId is not None else "add lyric")
 
         # ---- 1) Destroy the old canvas object if we're editing in place ----
         if existingLyricId is not None:

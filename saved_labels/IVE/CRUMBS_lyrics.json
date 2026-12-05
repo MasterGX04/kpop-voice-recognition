@@ -1,0 +1,840 @@
+[
+    {
+        "lyricId": "72527c68-d1ae-4720-8c7a-61a223d67462",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 187,
+            "endChunk": 279
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Bass going, \"Da-da-dumb\"\n심장소린 bum, bum, bum",
+        "romanization": "Bass going, \"Da-da-dumb\"\nshimjangsorin bum, bum, bum",
+        "english": "Bass going, \"Da-da-dumb\"\nMy heartbeat bum, bum, bum",
+        "startChunk": 176,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "af92117e-7163-49d4-b6b2-87b6309cb516",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 281,
+            "endChunk": 374
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 270,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "aa5f7843-2759-4e6d-b4c9-307b8fa344f5",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 372,
+            "endChunk": 418
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "뛰어올라 on the floor\n거침없이 want some more",
+        "romanization": "ttwieoolla on the floor\ngeochimeopshi want some more",
+        "english": "Jump up on the floor\nWithout holding back, want some more",
+        "startChunk": 361,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3d57ccf2-742a-46c7-b2d8-3fe2bb00a008",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 465,
+            "endChunk": 562
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 454,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "97fa3a05-b16d-463a-a096-81aafb2603de",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 556,
+            "endChunk": 569
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eat, queen, slay\nSlay, queen, eat",
+        "startChunk": 545,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e8429e80-2b28-4428-913a-2457fc9ca3c6",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 742,
+            "endChunk": 756
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I-V-E\nSlay, queen, eat",
+        "startChunk": 731,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "d9f6e1ab-ee15-4ddd-843d-91cd3338ecc5",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 910,
+            "endChunk": 954
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "볼륨을 높여 loud\n내 안의 소리를 느껴봐",
+        "romanization": "bolryumeul nopyeo loud\nnae ane sorireul neukkyeobwa",
+        "english": "Turn up the volume loud.\nFeel the sound within me.",
+        "startChunk": 899,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d68f2b42-e03e-4d48-b36d-e551f3295bf6",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1002,
+            "endChunk": 1045
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "It's time to show it off\n마음껏 펼쳐내면 돼 like, mm",
+        "romanization": "It's time to show it off\nmaeumkkeot pyeolchyeonaemyeon dwae like, mm",
+        "english": "It's time to show it off\nJust let it all out like, mm",
+        "startChunk": 991,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0783d4f0-52c3-4984-b052-627839f8c2a8",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1122,
+            "endChunk": 1203
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "Givin' 'em Britney, Madonna\n시간이 흘러도 몰라, we dance, yeah",
+        "romanization": "Givin' 'em Britney, Madonna\nshigani heulleodo molla, we dance, yeah",
+        "english": "Giving 'em Britney, Madonna\nTime slips by, but we don't even notice, we dance, yeah",
+        "startChunk": 1111,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bbe038b1-ff56-4dfe-a280-eb4ba69d14b0",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 1203,
+            "endChunk": 1300
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eenie, meenie, minie, mo\nAll of they heads gonna roll, oh",
+        "startChunk": 1192,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cd38d74a-60ce-44b0-a3b6-b95e88a9eeab",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1297,
+            "endChunk": 1386
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Bass going, \"Da-da-dumb\"\n심장소린 bum, bum, bum",
+        "romanization": "Bass going, \"Da-da-dumb\"\nshimjangsorin bum, bum, bum",
+        "english": "Bass going, \"Da-da-dumb\"\nMy heartbeat bum, bum, bum",
+        "startChunk": 1286,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fca6ace6-8431-486f-a153-33c69c6ea69d",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 1388,
+            "endChunk": 1483
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 1377,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3c398b92-fa0e-4e35-8d71-c1b1a806ccb7",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1482,
+            "endChunk": 1526
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "뛰어올라 on the floor\n거침없이 want some more",
+        "romanization": "ttwieoolla on the floor\ngeochimeopshi want some more",
+        "english": "Jump up on the floor\nWithout holding back, want some more",
+        "startChunk": 1471,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6a8c29be-00c3-40c2-9da5-7fa444d9f220",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1572,
+            "endChunk": 1667
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 1561,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "32a5ca72-f326-4264-8c33-deef634a275a",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1666,
+            "endChunk": 1736
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "E⁣very drop, e⁣very drop \nGirls don't stop, girls don't stop",
+        "startChunk": 1655,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "19e12385-8550-4c9e-852b-c27149ad174f",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1850,
+            "endChunk": 1922
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Take you high, take you high\nTaste the music on your tongue\n겁 없이 삼켜 leave no crumbs",
+        "romanization": "Take you high, take you high\nTaste the music on your tongue\ngeopshi samkyeo leave no crumbs",
+        "english": "Take you high, take you high\nTaste the music on your tongue \nSwallow it fearlessly, leave no crumbs.",
+        "startChunk": 1839,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "329d385d-849d-4a2f-bc1f-481e26bdeacf",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2047,
+            "endChunk": 2091
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ten, ten, ten's, yeah, we hit the runway\nFlash, flash, flash, need sunglasses",
+        "startChunk": 2036,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e30399e6-f630-44b1-a1c2-0fd2d380949d",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 2139,
+            "endChunk": 2160
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "눈 감을게, 반짝이는 건 이걸로 충분해\nI feel so",
+        "romanization": "nun gameulge, banjjagineun geon igeollo chungbunhae\nI feel so",
+        "english": "I'll close my eyes, this sparkle is enough\nI feel so",
+        "startChunk": 2128,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d1dcf5fd-908d-4ac3-9301-f373e8c2d25f",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2220,
+            "endChunk": 2311
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "Ride or die, 불안은 뱉어\nMake it right, 너의 맘을 깨워",
+        "romanization": "Ride or die, buraneun baeteo\nMake it right, neoye mameul kkaeweo",
+        "english": "Ride or die, cast out your anxieties\nMake it right, awaken your heart",
+        "startChunk": 2209,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b0cfb06f-3c43-4845-948e-9d50c1e6fec8",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2311,
+            "endChunk": 2360
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wa-wa-what's wrong? There's no question\nYeah, it's now or never",
+        "startChunk": 2300,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "59ba02c0-e0c0-4521-82fb-88ffe32a400b",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 2387,
+            "endChunk": 2430
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "볼륨을 높여 loud\n내 안의 소리를 느껴봐",
+        "romanization": "bolryumeul nopyeo loud\nnae ane sorireul neukkyeobwa",
+        "english": "Turn up the volume loud.\nFeel the sound within me.",
+        "startChunk": 2376,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9aba826a-6cdf-43c4-b506-b2408d4265b1",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 2477,
+            "endChunk": 2522
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "It's time to show it off\n놓치지 말고 한번 더 like, uh",
+        "romanization": "It's time to show it off\nnochiji malgo hanbeon deo like, uh",
+        "english": "It's time to show it off\nDon't miss out, give it another like, uh",
+        "startChunk": 2466,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6121d19b-36cd-4160-84f7-7aa3eda220c4",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2596,
+            "endChunk": 2681
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Givin' 'em Britney, Madonna\n시간이 흘러도 몰라, we dance, yeah",
+        "romanization": "Givin' 'em Britney, Madonna\nshigani heulleodo molla, we dance, yeah",
+        "english": "Giving 'em Britney, Madonna\nTime slips by, but we don't even notice, we dance, yeah",
+        "startChunk": 2585,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ca5a124e-a104-4e2a-ba10-5c56a48c5d4a",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2681,
+            "endChunk": 2778
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eenie, meenie, minie, mo\nAll of they heads gonna roll, oh",
+        "startChunk": 2670,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5b69304e-0cc5-49be-922b-dccd8162914c",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2773,
+            "endChunk": 2863
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Bass going, \"Da-da-dumb\"\n심장소린 bum, bum, bum",
+        "romanization": "Bass going, \"Da-da-dumb\"\nshimjangsorin bum, bum, bum",
+        "english": "Bass going, \"Da-da-dumb\"\nMy heartbeat bum, bum, bum",
+        "startChunk": 2762,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e99b4aae-e564-4177-bc62-25022f5133f3",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2866,
+            "endChunk": 2961
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 2855,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "82190cfb-6818-4bef-9de5-8a4c6db468ad",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2906,
+            "endChunk": 2961
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eat the beat\nDon't leave no crumbs",
+        "startChunk": 2895,
+        "isAdLib": true,
+        "adLibDuration": 80,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "78d6425b-ec18-43c8-8cec-be81ccecfabc",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 2958,
+            "endChunk": 3002
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "뛰어올라 on the floor\n거침없이 want some more",
+        "romanization": "ttwieoolla on the floor\ngeochimeopshi want some more",
+        "english": "Jump up on the floor\nWithout holding back, want some more",
+        "startChunk": 2947,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1ae1b1d6-6d12-423e-b4ac-721786284835",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3004,
+            "endChunk": 3049
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "거침없이 \nwant some more",
+        "romanization": "geochimeopshi \nwant some more",
+        "english": "Without holding back,\nwant some more",
+        "startChunk": 2993,
+        "isAdLib": true,
+        "adLibDuration": 70,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8c693a64-e29b-40e0-985e-fd1b1cf9a26b",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3050,
+            "endChunk": 3145
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 3039,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "973bc08e-15f4-4f9d-9fa6-5adbefd5ffa5",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3095,
+            "endChunk": 3145
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eat the beat\nDon't leave no crumbs",
+        "startChunk": 3084,
+        "isAdLib": true,
+        "adLibDuration": 80,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8b9c1be3-a213-4d0a-8427-f91c75812c7c",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3143,
+            "endChunk": 3215
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "E⁣very drop, e⁣very drop \nGirls don't stop, girls don't stop",
+        "startChunk": 3132,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "58a48562-44be-4cd8-9373-897d0780b77b",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 3327,
+            "endChunk": 3400
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Read my lips, take you high\nTaste the music on your tongue, \n다 휩쓸어, don't leave no crumbs",
+        "romanization": "Read my lips, take you high\nTaste the music on your tongue, \nda hwipsseureo don't leave no crumbs",
+        "english": "Read my lips, take you high\nTaste the music on your tongue \nSweep everything away, don't leave no crumbs.",
+        "startChunk": 3316,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "24b1ee6d-80eb-475b-ace6-a1a06d0f9945",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3512,
+            "endChunk": 3584
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "Girls don't stop\n원한다면 전부 got that",
+        "romanization": "Girls don't stop\nwanhandamyeon jeonbu got that",
+        "english": "Girls don't stop\nIf we want, we've got everything.",
+        "startChunk": 3501,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7f29c8ec-c7cd-4c51-b833-d7d9cd799c56",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 3696,
+            "endChunk": 3768
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Don't hold back\nOh, I love it, oh, I love it\n내 멋대로 like that",
+        "romanization": "Don't hold back\nOh, I love it, oh, I love it\nnae meottaero like that",
+        "english": "Don't hold back\nOh, I love it, oh, I love it\nAs I like, like that",
+        "startChunk": 3685,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "21d3d0a0-67ba-495a-b27a-27ac32b7cd3e",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3880,
+            "endChunk": 3973
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "Bass going, \"Da-da-dumb\"\n심장소린 bum, bum, bum",
+        "romanization": "Bass going, \"Da-da-dumb\"\nshimjangsorin bum, bum, bum",
+        "english": "Bass going, \"Da-da-dumb\"\nMy heartbeat bum, bum, bum",
+        "startChunk": 3869,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "56cd0b6c-b7dc-4ef2-94a3-f78e301939fa",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3973,
+            "endChunk": 4069
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 3962,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9dcc3b7c-eefb-409d-9950-e6a4fdd9a637",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4013,
+            "endChunk": 4069
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Girl, eat the beat\nDon't leave no crumbs",
+        "startChunk": 4002,
+        "isAdLib": true,
+        "adLibDuration": 80,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "60d2ef2d-c17a-4187-bcc1-835aca19cac1",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4063,
+            "endChunk": 4154
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "뛰어올라 on the floor\n거침없이 want some more",
+        "romanization": "ttwieoolla on the floor\ngeochimeopshi want some more",
+        "english": "Jump up on the floor\nWithout holding back, want some more",
+        "startChunk": 4052,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "656bae92-e393-4ec4-88ef-d27f02e6e938",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4111,
+            "endChunk": 4156
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "거침없이 \nwant some more",
+        "romanization": "geochimeopshi \nwant some more",
+        "english": "Without holding back,\nwant some more",
+        "startChunk": 4100,
+        "isAdLib": true,
+        "adLibDuration": 70,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4743d823-a2bb-44d0-b675-7a63efe87699",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4156,
+            "endChunk": 4252
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Taste the music on your tongue\nGirl, eat the beat, don't leave no crumbs",
+        "startChunk": 4145,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "32a0e3a3-342a-4676-bb96-62b2950d8182",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4204,
+            "endChunk": 4254
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ah-ah-ah-ah-ah",
+        "startChunk": 4193,
+        "isAdLib": true,
+        "adLibDuration": 80,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a9708479-e22a-49bf-ab32-4a164e287a60",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 4249,
+            "endChunk": 4321
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "E⁣very drop, e⁣very drop \nGirls don't stop, girls don't stop",
+        "startChunk": 4238,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c653ffad-8e77-43a0-a2a5-e4674ec010e6",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4435,
+            "endChunk": 4507
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "Read my lips, take you high\nTaste the music on your tongue, \n다 휩쓸어, don't leave no crumbs",
+        "romanization": "Read my lips, take you high\nTaste the music on your tongue, \nda hwipsseureo don't leave no crumbs",
+        "english": "Read my lips, take you high\nTaste the music on your tongue \nSweep everything away, don't leave no crumbs.",
+        "startChunk": 4424,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

@@ -184,6 +184,13 @@ class KimiNotKunTests(unittest.TestCase):
     def test_compounds_with_the_character_are_unaffected(self):
         self.assertNotEqual(kanjiLineToReading("君臨", "hiragana"), "きみ りん")
 
+    def test_kun_only_right_after_a_personal_name(self):
+        # magazine text: the honorific. UniDic tags 君 as a suffix after any noun, so only a 人名 token counts.
+        self.assertEqual(kanjiLineToReading("田中君", "hiragana"), "たなか くん")
+        self.assertEqual(kanjiLineToReading("山田太郎君が", "hiragana"), "やまだ たろう くん が")
+        self.assertEqual(kanjiLineToReading("明日君", "hiragana"), "あした きみ")      # a common noun, not a name
+        self.assertEqual(kanjiLineToReading("田中 君", "hiragana"), "たなか きみ")      # whitespace: not attached
+
 
     """TWICE "Doughnut": after "Feeling" + a line break MeCab tagged 君 as the name suffix -くん, so 君を showed as くん."""
 
@@ -198,3 +205,63 @@ class KimiNotKunTests(unittest.TestCase):
         r = timeLine("クルクル巡る Feeling\n君を好きになって", "Japanese", 100, 400, [], None, unit="syllable")
         kimi = next(p for p in r["pieces"] if p["isWord"] and p["text"] == "君を")
         self.assertEqual([s["label"] for s in kimi["syllables"]], ["き", "み", "お"])
+
+
+class NakaJuuChuuTests(unittest.TestCase):
+    """中 after a place / time span / body noun is じゅう ("all over"), after an action noun ちゅう ("during")."""
+
+    def test_juu_after_body_place_and_time(self):
+        for text, want in (("体中が熱く", "からだ じゅう が あつく"), ("世界中", "せかい じゅう"), ("一日中", "いち にち じゅう"),
+                           ("今日中に", "きょう じゅう に"), ("家中", "いえじゅう"), ("国中", "くにじゅう")):
+            self.assertEqual(kanjiLineToReading(text, "hiragana"), want, text)
+
+    def test_chuu_and_naka_are_untouched(self):
+        self.assertEqual(kanjiLineToReading("会議中", "hiragana"), "かいぎ ちゅう")
+        self.assertEqual(kanjiLineToReading("夢中", "hiragana"), "むちゅう")
+        self.assertEqual(kanjiLineToReading("午前中", "hiragana"), "ごぜん ちゅう")
+        self.assertEqual(kanjiLineToReading("心の中", "hiragana"), "こころ の なか")
+        self.assertEqual(kanjiLineToReading("体重", "hiragana"), "たいじゅう")
+
+    def test_bare_se_is_yo_but_compounds_keep_their_readings(self):
+        self.assertEqual(kanjiLineToReading("世界の平和 世の秩序", "hiragana"), "せかい の へいわ よ の ちつじょ")
+        for text, want in (("世界", "せかい"), ("世代", "せだい"), ("来世", "らいせ"), ("この世", "このよ"), ("世の中", "よのなか")):
+            self.assertEqual(kanjiLineToReading(text, "hiragana"), want, text)
+
+
+class SobaReadingTests(unittest.TestCase):
+    def test_bare_gawa_opening_a_phrase_or_after_no_is_soba(self):
+        # UniDic reads the lone token 側 ガワ; "beside you" lyrics (側にいて, TWICE "Do Not Touch" の側で) want そば.
+        self.assertEqual(kanjiLineToReading("側にいて", "romaji"), "soba ni i te")
+        self.assertIn("soba de", kanjiLineToReading("高貴なJewelryの側で", "romaji"))
+
+    def test_side_compounds_stay_gawa(self):
+        self.assertEqual(kanjiLineToReading("右側にいて", "romaji"), "migigawa ni i te")
+        self.assertEqual(kanjiLineToReading("会社側に", "romaji"), "kaisha gawa ni")
+
+
+class HirakeReadingTests(unittest.TestCase):
+    def test_bare_hirake_ends_a_phrase(self):
+        # ITZY "RINGO": 開け On my own is ひらけ "open up the path"; UniDic says あけ.
+        self.assertTrue(kanjiLineToReading("開け On my own", "romaji").startswith("hirake"))
+        self.assertEqual(kanjiLineToReading("開け", "romaji"), "hirake")
+
+    def test_conjugated_forms_stay_ake(self):
+        self.assertEqual(kanjiLineToReading("開けて", "romaji"), "ake te")
+        self.assertEqual(kanjiLineToReading("開けた", "romaji"), "ake ta")
+
+
+class ContractionSpacingTests(unittest.TestCase):
+    def test_straight_and_curly_apostrophes_keep_the_word_whole(self):
+        for line in ("don't stop", "don’t stop", "It’s me"):
+            self.assertEqual(kanjiLineToReading(line, "romaji"), line)
+            self.assertEqual(kanjiLineToReading(line, "hiragana"), line)
+
+    def test_joinContractions_repairs_a_split_but_leaves_dropped_g_words(self):
+        from core.japanese_utils import joinContractions
+        self.assertEqual(joinContractions("How’ s your day, don' t, I’ ll, You’ re"), "How’s your day, don't, I’ll, You’re")
+        self.assertEqual(joinContractions("Goin’ too hard, gon' be fine"), "Goin’ too hard, gon' be fine")
+
+    def test_mixed_lines_never_get_a_space_inside_a_contraction(self):
+        for line in ("気になるのさ How’s your day", "ただ I’ll be there", "君は You’re special to me"):
+            out = kanjiLineToReading(line, "romaji")
+            self.assertNotRegex(out, r"[’'] ")

@@ -60,6 +60,12 @@ def runStandalone(argv=None):
     window.events.closed += _stopAudio
     webview.start()
     api.shutdown()
+    # Leave without normal interpreter finalization: pythonnet (pywebview's Windows layer) crashes in its unload step ("GIL must
+    # always be released...") and the process then never exits - a zombie that outlived its closed window. Audio is already
+    # stopped above and every DB write is committed per call, so nothing is lost.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":

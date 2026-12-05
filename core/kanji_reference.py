@@ -14,7 +14,7 @@ import os
 import re
 from collections import defaultdict
 
-from core.japanese_utils import getTagger, normalizeVariantKanji, overrideReading, tokenReading
+from core.japanese_utils import getTagger, isHonorificKun, normalizeVariantKanji, overrideReading, tokenReading
 from core.lyric_text import stripAll
 
 _DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "jp2t")
@@ -374,8 +374,9 @@ def analyzeSelection(fullText: str, startOffset: int, endOffset: int) -> list:
     """
     tokens = resolveContextReading(fullText, startOffset, endOffset)
     return [
-        _analyzeToken(word) for word in tokens
+        _analyzeToken(word) for i, word in enumerate(tokens)
         if _hasJapaneseScript(word.surface)
+        and not isHonorificKun(word, tokens[i - 1] if i else None)   # 田中君's くん is a suffix, not the word 君
         and (_containsKanji(word.surface) or (isContentWord(word) and not _isKatakanaOnly(word.surface)))
     ]
 

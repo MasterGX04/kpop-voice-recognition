@@ -10,6 +10,24 @@
   src: url("../../../fonts/Hiragino Sans GB W3.ttf");
 }
 
+/* Connect track furigana: the <rt> kana are always in the page; the toggle only hides them, so it is instant. */
+#connPanel ruby, #clozePanel ruby { ruby-position: over; ruby-align: center; }
+/* 0.42em: a 3-kana reading (じょう, じゅう) is then ~1.26 characters wide, so it barely widens the kanji it sits on. */
+#connPanel rt, #clozePanel rt { ruby-align: center; font-size: 0.42em; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+#connPanel.furigana-off rt, #clozePanel.furigana-off rt { display: none; }
+#connPanel .conn-prompt { line-height: 2.1; }
+#connPanel .choice-gloss { display: block; font-size: 0.8em; color: var(--muted); margin-top: 2px; }
+#connPanel.meanings-off .choice-gloss { display: none; }
+#clozePanel .cloze-line { line-height: 2; }
+
+/* Pretendard (a Korean font) draws curly quotes full-width, so "We’ll" shows as "We’ ll". Quote marks alone come from a Latin
+   system font instead; everything else still falls through to Pretendard. */
+@font-face {
+  font-family: "Latin quotes";
+  src: local("Segoe UI"), local("Arial"), local("Helvetica");
+  unicode-range: U+2018-201F;
+}
+
 :root {
   color-scheme: light dark;
   --bg: #f7f6f3;
@@ -40,7 +58,7 @@
 body {
   margin: 0;
   padding: 16px;
-  font-family: "Pretendard", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  font-family: "Latin quotes", "Pretendard", "Hiragino Sans GB", "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--fg);
 }
@@ -766,6 +784,63 @@ textarea {
 .triage-row .gloss { opacity: 0.75; }
 .triage-row .count { text-align: right; opacity: 0.6; }
 
+/* ---- Add text (magazine / manga / book intake) ---- */
+.add-text-source { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.add-text-source input { flex: 1; font: inherit; padding: 5px 8px; }
+.add-text-result h3 { margin: 14px 0 6px; font-size: 1em; }
+.add-text-note { margin: 4px 0; padding: 6px 10px; border-radius: 6px; background: #fff7e0; border: 1px solid #ecd9a0; }
+.add-text-row {
+  display: grid;
+  grid-template-columns: 120px 110px 130px 1fr 70px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #eee;
+}
+.add-text-row .lemma { font-size: 1.15em; }
+.add-text-row .gloss { opacity: 0.75; }
+.add-text-row .gloss.missing { color: #b45309; opacity: 1; }
+.add-text-row .cat { opacity: 0.6; text-align: right; }
+.add-text-row select { font: inherit; }
+.add-text-row .kana-btn { font-size: 0.85em; padding: 2px 8px; }
+.kana-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.spelling-options { padding: 6px 10px 10px; background: #faf8f2; border-bottom: 1px solid #eee; display: flex; flex-direction: column; gap: 3px; }
+.spelling-opt { display: grid; grid-template-columns: 130px 1fr; gap: 8px; text-align: left; font: inherit; padding: 3px 8px; cursor: pointer; }
+.spelling-opt .lemma { font-size: 1.1em; }
+.spelling-opt .gloss { opacity: 0.8; }
+.spelling-opt.current { outline: 2px solid #5b8def; }
+.spelling-opt.rare { opacity: 0.6; }
+.add-text-list { border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.add-text-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #eee;
+}
+.add-text-name-row .lemma { font-size: 1.15em; min-width: 90px; }
+.add-text-name-row input[type="text"] { font: inherit; padding: 3px 6px; }
+.add-text-name-row .name-reading { width: 170px; }
+.add-text-name-row .name-note { flex: 1; min-width: 120px; }
+.add-text-name-row .name-tag { font-size: 0.85em; opacity: 0.7; }
+.add-text-name-row .name-tag.guess { color: #b45309; opacity: 1; }
+.add-text-name-row .name-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; }
+.add-text-name-row .name-cands { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; width: 100%; padding-left: 26px; }
+.name-chip-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.name-chip, .name-more { font: inherit; font-size: 0.9em; padding: 2px 9px; border: 1px solid #cfd6df; border-radius: 12px; background: #fff; cursor: pointer; }
+.name-chip.active { background: #dff3e4; border-color: #8bc79b; font-weight: 600; }
+.name-more { opacity: 0.7; border-style: dashed; }
+.name-none { opacity: 0.6; }
+.add-text-name-row .name-filter { font: inherit; font-size: 0.9em; padding: 2px 6px; width: 170px; }
+.add-text-name-row .name-split { font: inherit; }
+.add-text-manual { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; }
+.add-text-manual input { font: inherit; padding: 3px 6px; }
+.add-text-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 10px; background: #eef1f5; }
+.add-text-chip.known { background: #dff3e4; }
+.add-text-chip.learning { background: #e3ecfb; }
+.add-text-summary { margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: #e6f4ea; border: 1px solid #b7dfc2; }
+
 /* ---- Song picker (Group -> Song) ---- */
 .song-pick-btn { min-width: 220px; text-align: left; }
 .song-dialog { max-width: 640px; width: 90vw; }
@@ -823,3 +898,31 @@ textarea {
 body.tap-only > :not(dialog):not(script):not(#error-banner) { display: none !important; }
 
 #knownBtn.is-known { color: #1e8e3e; border-color: #1e8e3e; font-weight: 600; }
+
+.drill-verb-hint {
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  border-left: 3px solid #2e86de;
+  background: rgba(46, 134, 222, 0.08);
+  font-size: 0.9em;
+}
+
+.drill-meaning {
+  margin: 2px 0 6px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.kata-prompt { font-size: 4em; text-align: center; letter-spacing: 0.1em; margin: 10px 0; }
+
+.drill-label-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.drill-star.on {
+  color: #d9a400;
+  font-weight: 600;
+}

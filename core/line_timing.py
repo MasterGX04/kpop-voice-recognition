@@ -6,7 +6,7 @@ Timing math (weights, rows, take merging) stays in core.karaoke_timing; none of 
 
 from core import tap_store
 from core.karaoke_timing import timeLine
-from core.lyric_text import HYPHEN_SPLIT_MARK, findRawLyricEntry, stripAll
+from core.lyric_text import HYPHEN_SPLIT_MARK, dropColourBars, findRawLyricEntry, stripAll
 
 
 def rawLyric(entry):
@@ -18,14 +18,14 @@ def rawLyric(entry):
 
 
 def timingTextOf(entry):
-    """What timeLine is given for a lyrics-file entry: the raw lyric ("|" dropped) with the entry's per-lyric
+    """What timeLine is given for a lyrics-file entry: the raw lyric (single "|" dropped, "||" voice splits kept) with the entry's per-lyric
     `splitHyphens` flag carried as a leading HYPHEN_SPLIT_MARK, so every timing caller honours it with no extra argument."""
-    text = rawLyric(entry).replace("|", "")
+    text = dropColourBars(rawLyric(entry))
     return HYPHEN_SPLIT_MARK + text if entry.get("splitHyphens") else text
 
 
 def timingText(group, song, lyricLine, lyricId):
-    """(text for timeLine, lyricId): the raw lyric (pause markers and split-kanji readings kept, "|" dropped)
+    """(text for timeLine, lyricId): the raw lyric (pause markers and split-kanji readings kept, single "|" dropped, "||" voice splits kept)
     recovered from the song's lyrics file by `lyricId`, else by matching the clean line; the clean line itself
     when no match. The resolved id is what taps are stored under, so a card without one still finds its take."""
     from core.vocab_sync import _readLyricEntries, _lyricsPath

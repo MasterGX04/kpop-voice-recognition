@@ -1,0 +1,1201 @@
+[
+    {
+        "lyricId": "3de6e9a9-dd2e-4da8-9058-1c6ea380493d",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 657,
+            "endChunk": 687
+        },
+        "language": "English",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ladies and Gents\nPut your hands up\nHands up in the air high",
+        "startChunk": 646,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0ba5e045-84ec-4988-9702-55587052de75",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 807,
+            "endChunk": 823
+        },
+        "language": "English",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Let's go",
+        "startChunk": 796,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "ef07777e-1ba7-4318-b131-872368876d3e",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 901,
+            "endChunk": 930
+        },
+        "language": "English",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I can't hear anymore",
+        "startChunk": 890,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "407d222c-7e24-404f-b682-8f85376693e6",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 969,
+            "endChunk": 1014
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "Bring me りんごりんごりんご",
+        "romanization": "Bring me ringo ringo ringo",
+        "english": "Bring me RINGO, RINGO RINGO",
+        "startChunk": 958,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9a395c53-e7b9-40dd-91e2-2d7d86015d23",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 1037,
+            "endChunk": 1116
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "優しい笑顔は\nそろそろ限界",
+        "romanization": "yasashī egao wa\nsorosoro genkai",
+        "english": "Putting on a sweet smile\nI can't do it anymore",
+        "startChunk": 1026,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "daa44510-5535-432b-995a-56e0b4582112",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 1106,
+            "endChunk": 1124
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "限界",
+        "romanization": "genkai",
+        "english": "Anymore",
+        "startChunk": 1095,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "aac6c421-e409-43ab-9370-657287ae86a5",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 1137,
+            "endChunk": 1214
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "キツめのCorsetも\n私に合わない",
+        "romanization": "kitsume no Corset mo\nwatashi ni awa nai",
+        "english": "Super tight corsets\nare not for me",
+        "startChunk": 1126,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "43c8d20e-dbed-4b4f-b449-4f838f451913",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 1225,
+            "endChunk": 1280
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "王子様を\n追う Story line イマドキじゃない",
+        "romanization": "ōji sama o\nou Story line imadoki ja nai",
+        "english": "Waiting for Prince Charming\nThat kind of story lineis so outdated",
+        "startChunk": 1214,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b9ac339c-4be3-4abb-81dd-640a167b4395",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 1332,
+            "endChunk": 1377
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "飽きた全部飽きた Baby",
+        "romanization": "aki ta zenbu aki ta Baby",
+        "english": "I’m so fed up with it Baby",
+        "startChunk": 1321,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c6689d78-8c39-4a74-8747-3cdbe133e2f0",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 1373,
+            "endChunk": 1412
+        },
+        "language": "English",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Let’s rewrite",
+        "startChunk": 1362,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "76bb6e1d-2a42-4bff-b80e-e58b0fa8e92c",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 1425,
+            "endChunk": 1492
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia",
+            "Yuna"
+        ],
+        "korean": "純白な顔の裏側 ||I wake up \n隠してた内緒の姿 ||Burning on",
+        "romanization": "junpaku na kao no uragawa I wake up\nkakushi te ta naisho no sugata Burning on",
+        "english": "Underneath my pale skin|| I wake up \nThe secret side of me I kept under wrap|| is Burning on",
+        "startChunk": 1414,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fc44d596-5f04-4d96-aae9-db160ee0505b",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 1624,
+            "endChunk": 1730
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "誰かが書いた Phrase\nなぞるのは Such a shame",
+        "romanization": "dare ka ga kai ta Phrase\nnazoru no wa Such a shame",
+        "english": "Repeating a Phrase\nsomeone else wrote is such a shame",
+        "startChunk": 1613,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3b3f4496-16b9-4639-9ffc-167a2d5668a7",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 1731,
+            "endChunk": 1827
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "探し続ける Where is my plot？",
+        "romanization": "sagashi tsuzukeru Where is my plot？",
+        "english": "I'm gonna keep searching where is my plot?",
+        "startChunk": 1720,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "af6fdce4-d903-42ba-a9f0-fbbd8ec4416a",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 1824,
+            "endChunk": 1973
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "ハンター気取りなんてもう\nムダな事よ I’ll be movin’ on",
+        "romanization": "hantā kidori nante mō\nmuda na koto yo I’ll be movin’on",
+        "english": "If you’re feeling like a hunter\nYou’re wasting your time, I’ll be movin’ on",
+        "startChunk": 1813,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "44b56c37-babf-40fe-a7c7-547b1d11d248",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 1979,
+            "endChunk": 2083
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "So bring me りんごりんごりんご\n毒林檎だって Swallow",
+        "romanization": "So bring me ringo ringo ringo\ndoku ringo da tte Swallow",
+        "english": "So bring me RINGO, RINGO, RINGO\nEven if it’s poison, I’ll swallow",
+        "startChunk": 1968,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6dbfcff9-5855-4101-a270-a20de507dc76",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 2081,
+            "endChunk": 2115
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "怖い物はない",
+        "romanization": "kowai mono wa nai",
+        "english": "There is nothing to fear",
+        "startChunk": 2070,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "80f9c37a-6209-49f9-8f5b-cce7ba5fb0ed",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 2112,
+            "endChunk": 2179
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "Baby 書き換えろ My own world",
+        "romanization": "Baby kakikaero My own world",
+        "english": "Baby go and rewrite my own world (ah)",
+        "startChunk": 2101,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4333e169-105d-416a-b8a9-23b590fb89b1",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 2180,
+            "endChunk": 2285
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "可愛い顔した Hero\nお姫様じゃないの",
+        "romanization": "kawaī kao shi ta Hero\no hime sama ja nai no",
+        "english": "A Hero with a pretty face\nNot a princess",
+        "startChunk": 2169,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dcf882c0-6403-4a92-8c15-66e73429881d",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 2280,
+            "endChunk": 2318
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "強気で戦う",
+        "romanization": "tsuyoki de tatakau",
+        "english": "Strong and fierce",
+        "startChunk": 2269,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b8dab035-e397-4a01-a9b9-b485714c5a93",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 2313,
+            "endChunk": 2380
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "運命なんて変えてゆくわ",
+        "romanization": "unmē nante kae te yuku wa",
+        "english": "Gonna change my destiny",
+        "startChunk": 2302,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "78d2cc05-ea74-4aff-938d-dee75e8cfe7a",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 2375,
+            "endChunk": 2439
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "So bring me りんごりんりんご",
+        "romanization": "So bring me ringo rin ringo",
+        "english": "So bring me RINGO, RIN, RINGO",
+        "startChunk": 2364,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d856eef3-b74c-408e-b5ce-3bebfa784435",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 2423,
+            "endChunk": 2473
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "結末なら自分で描くわ\n開け On my own",
+        "romanization": "ketsumatsu nara jibun de egaku wa\nhirake On my own",
+        "english": "The ending is mine to decide\nOpen the path on my own",
+        "startChunk": 2412,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d00046c5-b101-4205-a914-7bcc8cba6009",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 2572,
+            "endChunk": 2630
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "So bring me りんごりんりん",
+        "romanization": "So bring me ringo rin rin",
+        "english": "So bring me RINGO, RIN, RIN",
+        "startChunk": 2561,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7985a253-7192-464f-b044-66349634c9f6",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 2624,
+            "endChunk": 2706
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "Dum Tiki Dum Tiki Tiki Dum Dum\n集中集中 For me",
+        "romanization": "Dum Tiki Dum Tiki Tiki Dum Dum\nshūchū shūchū For me",
+        "english": "Dum Tiki Dum Tiki Tiki Dum Dum\nFocus, focus, for me",
+        "startChunk": 2613,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4c1a76e8-8e91-4896-ab2f-47316dcfaf1f",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 2719,
+            "endChunk": 2809
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "お高いお茶会\nそんなのは Not my thing\n冒険求め Going",
+        "romanization": "o takai o chakai \nsonna no wa Not my thing\nbōken motome Going",
+        "english": "A fancy tea party\nThat’s so not my thing\nI want to go on an adventure",
+        "startChunk": 2708,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cfb68ca3-8da1-49d4-ad4e-a117fb9c3bf0",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 2812,
+            "endChunk": 2828
+        },
+        "language": "English",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Listen up",
+        "startChunk": 2801,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "324038f2-4d15-445d-8a68-54f68d5cb249",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 2825,
+            "endChunk": 2846
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "3 2 Baby take notes\nおままごとマジで結構\n夢や希望",
+        "romanization": "three two Baby take notes\no mamagoto maji de kekkō\nyume ya kibō",
+        "english": "3 2 Baby take notes\nPuppy love, I can care less\nHopes and dreams",
+        "startChunk": 2814,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0a456704-c5e2-4f36-948f-d4264df97d51",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 2938,
+            "endChunk": 2989
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "Baby　一人で探す\n真似事？\nじゃないオリジナル",
+        "romanization": "Baby　hitori de sagasu\nmanegoto？\nja nai orijinaru",
+        "english": "Baby I can find on my own\nNot some sort of charade\nbut something of my own",
+        "startChunk": 2927,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "025db17e-7569-46bb-b3fd-82fec76a77b3",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 3020,
+            "endChunk": 3039
+        },
+        "language": "English",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh yeah",
+        "startChunk": 3009,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e92742e9-9cd3-49d6-8755-e3a2f9a25e7e",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 3035,
+            "endChunk": 3080
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "操り人形みたいな \nか弱きPrincessじゃない",
+        "romanization": "ayatsuri ningyō mitai na\nka yowaki Princess ja nai",
+        "english": "Not like a puppet on strings\nkind of fragile princess",
+        "startChunk": 3024,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0cca79f2-8c42-4e87-9fca-d066641ed08a",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 3069,
+            "endChunk": 3087
+        },
+        "language": "English",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh yeah",
+        "startChunk": 3058,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7e3c7f97-63fc-417a-a634-7985bffa2a0e",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 3128,
+            "endChunk": 3228
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "アレコレ悩まず直ぐ判断\nボーッとする暇はない Da da da",
+        "romanization": "arekore nayama zu sugu handan\nbōtto suru hima wa nai Da da da",
+        "english": "Gonna make quick decisions\nThere’s no time to waste",
+        "startChunk": 3117,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "20439902-79a6-4165-8e05-eb7a66bad605",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 3225,
+            "endChunk": 3289
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji",
+            "Chaeryeong"
+        ],
+        "korean": "鏡より剣と盾|| I go up\n花束もいっそ捨て去って|| I can fight",
+        "romanization": "kagami yori ken to tate I go up\nhanataba mo isso sutesatte I can fight",
+        "english": "Swords and shields rather than mirrors|| I go up\nGonna get rid of the bouquet too|| I can fight",
+        "startChunk": 3214,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "3d45c934-437d-4775-933f-c68b9f32df4f",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 3426,
+            "endChunk": 3530
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "まだ見ぬ Brand new page\n始めようか Such a fate",
+        "romanization": "Never seen before, Brand new page\nLet’s begin, Such a fate",
+        "english": "",
+        "startChunk": 3415,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "317348e5-414f-45b5-9d2b-6637f2fa319e",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 3532,
+            "endChunk": 3629
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "分かってるでしょ\nWhere should I go",
+        "romanization": "wakatteru desho\nWhere should I go",
+        "english": "You know what I mean\nWhere should I go",
+        "startChunk": 3521,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "53935e3a-ccdd-4ec1-bff6-b658bd77ce8d",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 3625,
+            "endChunk": 3772
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "決まった Ending はゼロ\n在るが儘に I’ll be movin’ on",
+        "romanization": "kimatta Ending wa zero\naru ga mama ni I’ll be movin’on",
+        "english": "There is zero fixed ending\nFree as a bird I’ll be movin’ on",
+        "startChunk": 3614,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "131036e5-d99d-48f9-a26a-40e42065d1bb",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 3779,
+            "endChunk": 3884
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "So bring me りんごりんごりんご\n毒林檎だって Swallow",
+        "romanization": "So bring me ringo ringo ringo\ndoku ringo da tte Swallow",
+        "english": "So bring me RINGO, RINGO, RINGO\nEven if it’s poison, I’ll swallow",
+        "startChunk": 3768,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6a8ff55b-111f-49c8-8ccf-3b47b875876c",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 3881,
+            "endChunk": 3917
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "怖い物はない",
+        "romanization": "kowai mono wa nai",
+        "english": "There is nothing to fear",
+        "startChunk": 3870,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bbb3599b-8e61-4df0-a55d-55a262bc2048",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 3913,
+            "endChunk": 3973
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "Baby 書き換えろ My own world",
+        "romanization": "Baby kakikaero My own world",
+        "english": "Baby go and rewrite my own world (ah)",
+        "startChunk": 3902,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1bf404ac-1c5b-4ade-a47b-e464e39f83b1",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 3981,
+            "endChunk": 4081
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "可愛い顔した Hero\nお姫様じゃないの",
+        "romanization": "kawaī kao shi ta Hero\no hime sama ja nai no",
+        "english": "A Hero with a pretty face\nNot a princess",
+        "startChunk": 3970,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4f512d64-62e8-43c7-89d4-3db103da0cfd",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 4081,
+            "endChunk": 4116
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "強気で戦う",
+        "romanization": "tsuyoki de tatakau",
+        "english": "Strong and fierce",
+        "startChunk": 4070,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "79c29ebf-110c-412d-b02d-01ab7af7823f",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 4112,
+            "endChunk": 4178
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "運命なんて変えてゆくわ",
+        "romanization": "unmē nante kae te yuku wa",
+        "english": "Gonna change my destiny",
+        "startChunk": 4101,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cee5faa9-77f8-4557-94eb-e64e2b65da7c",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 4175,
+            "endChunk": 4238
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "So bring me りんごりんりんご",
+        "romanization": "So bring me ringo rin ringo",
+        "english": "So bring me RINGO, RIN, RINGO",
+        "startChunk": 4164,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2d480612-c5b4-4786-be59-f1ed6ad0211e",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 4225,
+            "endChunk": 4377
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "結末なら自分で描くわ\n開け On my own",
+        "romanization": "ketsumatsu nara jibun de egaku wa\nhirake On my own",
+        "english": "The ending is mine to decide\nOpen the path on my own",
+        "startChunk": 4214,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7f61c9b8-9482-4d73-ba84-90bbc11457d2",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 4373,
+            "endChunk": 4430
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "So bring me りんごりんりん",
+        "romanization": "So bring me ringo rin rin",
+        "english": "So bring me RINGO, RIN, RIN",
+        "startChunk": 4362,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "73394eec-7d34-4c84-b18a-dcc150752037",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 4425,
+            "endChunk": 4477
+        },
+        "language": "English",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Dum Tiki Dum Tiki Tiki Dum Dum",
+        "startChunk": 4414,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5d4aee35-731a-4539-8745-8dc9530ba8de",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 4474,
+            "endChunk": 4515
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "りんご りん りんご",
+        "romanization": "ringo rin ringo",
+        "english": "RINGO, RIN, RINGO",
+        "startChunk": 4463,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dfde40e3-077f-4989-b95a-ca03d64e6f6e",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 4518,
+            "endChunk": 4576
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "ハイホー　ハイホー\n声高らかに",
+        "romanization": "hai hō   hai hō\nkoe takaraka ni",
+        "english": "Heigh-Ho, Heigh-Ho\nLoud and clear",
+        "startChunk": 4507,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bf75b449-1b52-4893-b51f-63d87a969fcb",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 4575,
+            "endChunk": 4615
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "りんご りん りんご",
+        "romanization": "ringo rin ringo",
+        "english": "RINGO, RIN, RINGO",
+        "startChunk": 4564,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "38806290-8671-495b-8e1a-cc203c91af1b",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 4612,
+            "endChunk": 4646
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "未来はこの手の中に\nおとぎ話じゃ語れない It’s my scenario",
+        "romanization": "mirai wa kono te no naka ni\notogibanashi ja katare nai It’s my scenario",
+        "english": "The future is in my hands\nNo fairy tale can tell it’s my scenario",
+        "startChunk": 4601,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "cd8904c7-51e0-4ef0-9d49-522c76aff0fa",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 4837,
+            "endChunk": 4870
+        },
+        "language": "English",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Baby now I can see\nWanna be free\nI’m gonna be gonna be gonna be free",
+        "startChunk": 4826,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b77f0dbe-cb34-4458-bd17-65f7325af5bf",
+        "linkedLabel": {
+            "member": "Chaeryeong",
+            "startChunk": 5095,
+            "endChunk": 5199
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeryeong"
+        ],
+        "korean": "So bring me りんごりんごりんご\n毒林檎だって Swallow",
+        "romanization": "So bring me ringo ringo ringo\ndoku ringo da tte Swallow",
+        "english": "So bring me RINGO, RINGO, RINGO\nEven if it’s poison, I’ll swallow",
+        "startChunk": 5084,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47edf63b-00e8-49f5-b856-610702a36499",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 5196,
+            "endChunk": 5230
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "怖い物はない",
+        "romanization": "kowai mono wa nai",
+        "english": "There is nothing to fear",
+        "startChunk": 5185,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a7353465-14f3-462e-bddb-1f11c0aede32",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 5228,
+            "endChunk": 5294
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "Baby 書き換えろ My own world",
+        "romanization": "Baby kakikaero My own world",
+        "english": "Baby go and rewrite my own world (ah)",
+        "startChunk": 5217,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "049f2d5c-662d-4b2d-834a-5827fe34f04e",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 5296,
+            "endChunk": 5401
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "可愛い顔した Hero\nお姫様じゃないの",
+        "romanization": "kawaī kao shi ta Hero\no hime sama ja nai no",
+        "english": "A Hero with a pretty face\nNot a princess",
+        "startChunk": 5285,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1b1f3462-8926-48a7-a2c4-71fba0eaef3b",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 5397,
+            "endChunk": 5434
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "強気で戦う",
+        "romanization": "tsuyoki de tatakau",
+        "english": "Strong and fierce",
+        "startChunk": 5386,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bf5047f7-8694-420d-9278-71ea38c6668d",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 5428,
+            "endChunk": 5496
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "運命なんて変えてゆくわ",
+        "romanization": "unmē nante kae te yuku wa",
+        "english": "Gonna change my destiny",
+        "startChunk": 5417,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "7efbebde-b3c3-4da2-9a13-60308d334172",
+        "linkedLabel": {
+            "member": "Yuna",
+            "startChunk": 5489,
+            "endChunk": 5554
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yuna"
+        ],
+        "korean": "So bring me りんごりんりんご",
+        "romanization": "So bring me ringo rin ringo",
+        "english": "So bring me RINGO, RIN, RINGO",
+        "startChunk": 5478,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "71e1e688-defa-475a-ba56-c8109453b9a1",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 5539,
+            "endChunk": 5588
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "結末なら自分で描くわ\n開け On my own",
+        "romanization": "ketsumatsu nara jibun de egaku wa\nhirake On my own",
+        "english": "The ending is mine to decide\nOpen the path on my own",
+        "startChunk": 5528,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "19def652-c0a9-46fc-ada3-ac64ce147ac6",
+        "linkedLabel": {
+            "member": "Yeji",
+            "startChunk": 5688,
+            "endChunk": 5745
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Yeji"
+        ],
+        "korean": "So bring me りんごりんりんご",
+        "romanization": "So bring me ringo rin ringo",
+        "english": "So bring me RINGO, RIN, RINGO",
+        "startChunk": 5677,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dd90eac2-3ac1-492b-af15-4232643aa4d3",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 5740,
+            "endChunk": 5793
+        },
+        "language": "English",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Dum Tiki Dum Tiki Tiki Dum Dum",
+        "startChunk": 5729,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "656fe662-5e5c-4713-aad2-7474c1bd5624",
+        "linkedLabel": {
+            "member": "Lia",
+            "startChunk": 5790,
+            "endChunk": 5831
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Lia"
+        ],
+        "korean": "りんご りん りんご",
+        "romanization": "ringo rin ringo",
+        "english": "RINGO, RIN, RINGO",
+        "startChunk": 5779,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "df082e2e-4f03-4edc-b252-608f0c54b305",
+        "linkedLabel": {
+            "member": "Ryujin",
+            "startChunk": 5829,
+            "endChunk": 5856
+        },
+        "language": "English",
+        "memberName": [
+            "Ryujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Eat it all",
+        "startChunk": 5818,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

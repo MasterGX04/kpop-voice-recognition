@@ -594,7 +594,7 @@
         "memberName": [
             "Mina"
         ],
-        "korean": "だんだんと消える Questions　遠くに\nGone gone　いらなくなる理由すぐに",
+        "korean": "だんだんと消える Questions　遠くに\nGone gone　いらなくなる理由直ぐに",
         "romanization": "dandan to kieru Questions tooku ni\nGone gone ira naku naru riyuu sugu ni",
         "english": "The questions will slowly disappear into the distance\nGone, gone, we won’t need anymore reason",
         "startChunk": 3516,
@@ -614,7 +614,7 @@
             "Momo"
         ],
         "korean": "来るわ Yes, it’ll be\nRopeを片付ける日",
-        "romanization": "kuru wa Yes, it’ ll be\nRope o katazukeru hi",
+        "romanization": "kuru wa Yes, it’ll be\nRope o katazukeru hi",
         "english": "It will come, yes, it will\nThe day we’ll get rid of the rope barrier",
         "startChunk": 3676,
         "isAdLib": false,
@@ -633,7 +633,7 @@
             "Momo"
         ],
         "korean": "That’s when I touch you, you touch me\nだから、Wait for it",
-        "romanization": "That’ s when I touch you, you touch me\ndakara, Wait for it",
+        "romanization": "That’s when I touch you, you touch me\ndakara, Wait for it",
         "english": "That’s when I touch you, you touch me\nSo, wait for it",
         "startChunk": 3762,
         "isAdLib": false,

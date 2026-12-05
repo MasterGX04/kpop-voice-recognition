@@ -127,6 +127,26 @@ class RepeatedLyricsTests(unittest.TestCase):
 
 
 class ClassifyAndScoreTests(unittest.TestCase):
+    def setUp(self):
+        from unittest import mock
+        patcher = mock.patch("core.known_vocab.loadKnownVocab", return_value={"status": {}, "kanji": set()})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_a_graduated_flashcard_word_is_known_and_its_kanji_ease_harder_words(self):
+        from unittest import mock
+        from core import word_difficulty
+        known = {"status": {"愛": "known"}, "kanji": {"愛", "苛"}}
+        self.assertEqual(word_difficulty.classify("愛", None, False, known)["bucket"], "known")
+        self.assertEqual(word_difficulty.classify("苛立つ", "いらだつ", False, known)["bucket"], "mid")   # 立 is N5-N3
+        self.assertEqual(word_difficulty.classify("苛立つ", "いらだつ", False, None)["bucket"], "rare")
+
+    def test_known_words_get_half_credit_toward_useful(self):
+        words = _words(easy=10)
+        words["counts"].update(known=10, learning=0)
+        words["unique"] = 20
+        self.assertEqual(g.scoreSong(_stats(), words)["useful"], 15)
+
     def test_only_a_confirmed_cognate_counts_as_cheap(self):
         confirmed = {"lemma": "zzz-a", "lemmaReading": "", "chineseCognate": {"status": "confirmed"}}
         japanCoined = {"lemma": "zzz-b", "lemmaReading": "", "chineseCognate": {"status": "not_attested"}}
@@ -138,7 +158,7 @@ class ClassifyAndScoreTests(unittest.TestCase):
         from core import jlpt_levels
         self.assertEqual(jlpt_levels.getVocabLevel("情熱", "じょうねつ"), "N1")      # the premise: it IS tagged N1
         entries = [{"lemma": "情熱", "lemmaReading": "じょうねつ", "chineseCognate": {"status": "confirmed"}}]
-        self.assertEqual(g.wordStats(entries)["counts"], {"easy": 0, "cognate": 1, "mid": 0, "hard": 0, "rare": 0})
+        self.assertEqual(g.wordStats(entries)["counts"], {"known": 0, "learning": 0, "easy": 0, "cognate": 1, "mid": 0, "hard": 0, "rare": 0})
 
     def test_a_basic_word_missing_from_the_jlpt_list_is_easy_not_unlisted(self):
         # 顔 is in no JLPT vocabulary list, but it is the most basic of words.

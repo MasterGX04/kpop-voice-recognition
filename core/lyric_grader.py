@@ -4,6 +4,10 @@ Quick "is this song worth working on?" grader for pasted Japanese lyrics (run it
 
 Everything is plain arithmetic on counts, so the formula below is the whole story - tweak the constants to taste.
 
+  Your flashcard database (core/known_vocab.py) comes first: a word with a graduated card is "known" and a started one
+  "learning" (both 1.0), and a harder word whose kanji are all N5-N3 or already in studied words drops one step
+  (hard/rare -> mid, mid -> easy) - a Chinese reader can read it even if the JLPT list calls it N1.
+
   Per unique content word (from the app's tokenizer) the weight is how cheap it is for the user (core/word_difficulty.py
   decides the bucket from the JLPT list AND the word's own form, and the easier of the two wins):
     easy = N5-N3 or a common word made of N5-N3 kanji = 1.0 | CONFIRMED Chinese cognate (any level) = 1.0
@@ -15,7 +19,7 @@ Everything is plain arithmetic on counts, so the formula below is the whole stor
                                                           makes a song "easier": a 90%-English song is not an easy
                                                           Japanese song, it is barely a Japanese song.
 
-  useful      = unique words that are easy, cognate or mid   (words worth a flashcard)
+  useful      = unique words that are easy, cognate or mid, plus HALF credit for words already in your flashcards   (words worth a flashcard)
   volume      = min(1, NEW Japanese lines / 40)        (how much new material there is to label / study)
   repeatShare = share of the Japanese lines that repeat an earlier one (a chorus repeated word-for-word is padding,
                 not material). A line is a repeat if its Japanese part matches an earlier line exactly, or is 80%+
@@ -43,7 +47,7 @@ import re
 import sys
 
 # --- tweakable knobs ---
-_WORD_WEIGHTS = {"easy": 1.0, "cognate": 1.0, "mid": 0.65, "hard": 0.35, "rare": 0.2}
+_WORD_WEIGHTS = {"known": 1.0, "learning": 1.0, "easy": 1.0, "cognate": 1.0, "mid": 0.65, "hard": 0.35, "rare": 0.2}
 _EASE_WEIGHTS = (0.75, 0.25)                # wordEase, repetition
 _WORTH_WEIGHTS = (0.35, 0.25, 0.20, 0.20)   # useful, volume, japShare, wordEase
 _REPEAT_PENALTY = 2.0                       # points off WORTH (/10) if every Japanese line were a repeat
@@ -54,6 +58,7 @@ _NOT_JAPANESE_SHARE = 0.60                  # this much English + Korean (of the
 _LOTS_OF_ENGLISH_SHARE = 0.40               # warning note only
 _SOME_KOREAN_SHARE = 0.10                   # warning note only
 _NOT_JAPANESE_MIN_LINE_SHARE = 1 / 3        # ... or fewer than this share of the lines contain any Japanese
+_KNOWN_USEFUL_CREDIT = 0.5                  # a word already in your flashcards is reinforcement, not new material
 _FULL_USEFUL_WORDS = 60
 _FULL_VOLUME_LINES = 40
 _VERDICTS = [(7.5, "YES - worth the effort"), (5.5, "MAYBE - decent, but check the notes"), (0.0, "PROBABLY SKIP")]
@@ -177,7 +182,8 @@ def isConfirmedCognate(entry: dict) -> bool:
 
 def wordStats(entries: list) -> dict:
     """entries = core.kanji_reference.analyzeSelection() output for the whole lyric. Buckets each UNIQUE lemma."""
-    from core import word_difficulty
+    from core import known_vocab, word_difficulty
+    known = known_vocab.loadKnownVocab()
     buckets = {}
     tokens = 0
     for e in entries:
@@ -185,12 +191,13 @@ def wordStats(entries: list) -> dict:
         lemma = e["lemma"]
         if lemma in buckets:
             continue
-        result = word_difficulty.classify(lemma, e.get("lemmaReading"), isConfirmedCognate(e))
+        result = word_difficulty.classify(lemma, e.get("lemmaReading"), isConfirmedCognate(e), known)
         buckets[lemma] = (result["bucket"], result["level"], e)
     counts = {k: 0 for k in _WORD_WEIGHTS}
     for kind, _, _ in buckets.values():
         counts[kind] += 1
-    return {"tokens": tokens, "unique": len(buckets), "counts": counts, "buckets": buckets}
+    return {"tokens": tokens, "unique": len(buckets), "counts": counts, "buckets": buckets,
+            "knownKanji": len(known["kanji"])}
 
 
 def nonJapaneseShare(stats: dict) -> float:
@@ -214,7 +221,8 @@ def scoreSong(stats: dict, words: dict) -> dict:
                 "notJapanese": notJapanese, "verdict": _verdictFor(0.0, notJapanese, hasKorean(stats))}
     wordEase = sum(_WORD_WEIGHTS[k] * n for k, n in counts.items()) / unique
     repetition = 1 - unique / words["tokens"] if words["tokens"] else 0.0
-    useful = counts["easy"] + counts["cognate"] + counts["mid"]
+    useful = (counts["easy"] + counts["cognate"] + counts["mid"]
+              + _KNOWN_USEFUL_CREDIT * (counts.get("known", 0) + counts.get("learning", 0)))
     volume = min(1.0, stats["freshJpLines"] / _FULL_VOLUME_LINES)
     japShare = 1 - nonJapaneseShare(stats)
 
@@ -296,8 +304,9 @@ def buildReport(text: str) -> str:
     out.append(sung)
     out.append(f"Unique words: {words['unique']} ({words['tokens']} total, word repetition {score['repetition']:.0%} - "
                f"that helps EASE; only repeated LINES lower WORTH)")
+    out.append(f"  already known: {c['known']} | learning: {c['learning']} (from your flashcards, {words.get('knownKanji', 0)} known kanji)")
     out.append(f"  easy: {c['easy']} | Chinese cognate: {c['cognate']} | mid: {c['mid']} | hard: {c['hard']} | rare: {c['rare']}")
-    out.append(f"Average word ease: {score['wordEase']:.2f} (1.0 = all cheap) | words worth a flashcard (N5-N2 + cognates): {score['useful']}")
+    out.append(f"Average word ease: {score['wordEase']:.2f} (1.0 = all cheap) | useful-word score (new cheap words + half credit for known): {score['useful']:.0f}")
     for line in notes(stats, words):
         out.append(f"! {line}")
     hardest = [(lemma, lv, e["lemmaReading"]) for lemma, (kind, lv, e) in words["buckets"].items()

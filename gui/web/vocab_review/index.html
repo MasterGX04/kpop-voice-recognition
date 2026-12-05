@@ -19,9 +19,12 @@
       <label><input type="radio" name="track" value="reading" checked> Reading</label>
       <label><input type="radio" name="track" value="cloze"> Cloze</label>
       <label title="Conjugation practice on your own verbs and adjectives"><input type="radio" name="track" value="grammar"> Grammar</label>
+      <label title="Type the romaji for katakana - look-alike characters and words from your lyrics"><input type="radio" name="track" value="katakana"> Katakana</label>
+      <label title="Linking ideas: pick the connector (but / so / or...) and join two sentences"><input type="radio" name="track" value="connect"> Connect</label>
     </div>
     <div class="control-group">
-      <label id="choiceToggleLabel" title="Pick the answer from options instead of revealing it (Reading and Cloze tracks, Japanese)"><input type="checkbox" id="clozeChoiceToggle" checked> Multiple choice</label>
+      <label id="choiceToggleLabel" title="On: pick the answer from options. Off: type the reading (Reading track) or reveal the answer yourself (Cloze). Japanese only"><input type="checkbox" id="clozeChoiceToggle" checked> Multiple choice</label>
+      <label id="sometimesKatakanaLabel" title="Now and then show the reading options in katakana instead of hiragana (Reading track, multiple choice)"><input type="checkbox" id="sometimesKatakana" checked> Sometimes katakana</label>
     </div>
   </div>
 
@@ -31,6 +34,7 @@
       <label><input type="radio" name="mode" value="study" checked> Study</label>
       <label><input type="radio" name="mode" value="browse"> Browse / edit</label>
       <label><input type="radio" name="mode" value="triage"> Triage known words</label>
+      <label title="Paste a sentence from a magazine, manga or book and add its new words"><input type="radio" name="mode" value="addtext"> Add text</label>
     </div>
   </div>
 
@@ -76,6 +80,53 @@
     <div id="triageList" class="triage-list"></div>
   </div>
 
+  <div id="addTextPanel" hidden>
+    <p class="control-label">
+      Paste Japanese from a magazine, manga or book. New words become cards (they have no audio, so the line is shown as
+      text); words you already have just gain this sentence. Pick what to do with each new word, then save.
+    </p>
+    <label class="add-text-source control-label">Source
+      <input type="text" id="addTextSource" placeholder="e.g. Manga: Title vol 3, or Magazine Oct 2026">
+    </label>
+    <textarea id="addTextInput" class="quiz-input" rows="4" placeholder="Paste a sentence or a speech bubble here. Ctrl+Enter to parse."></textarea>
+    <div class="actions">
+      <button id="addTextParseBtn">Parse</button>
+      <span id="addTextStatus" class="control-label"></span>
+    </div>
+    <div id="addTextResult" class="add-text-result"></div>
+    <details id="addTextNameLookup" class="grammar-panel">
+      <summary>Name lookup</summary>
+      <p class="control-label">Type a reading in romaji or hiragana ("myoui", "みょうい", "sana") to see which written names are read that way, or a name in kanji to see its ranked readings and where it cuts surname | given name. From JMnedict; the order is a ranking, not an answer - several readings are equally valid.<br><b>To save a name:</b> look it up in kanji, click one reading chip for the surname and one for the given name (the blue-outlined chip is your pick), then press "Save name" on that row. Names found by reading are only a list - click one to look it up.</p>
+      <div class="add-text-manual">
+        <input type="text" id="nameLookupInput" placeholder="myoui / みょうい / 名井南">
+        <button id="nameLookupBtn">Look up</button>
+      </div>
+      <div id="nameLookupResult" class="add-text-list"></div>
+    </details>
+    <details id="addTextMyNames" class="grammar-panel">
+      <summary id="addTextMyNamesSummary">My names</summary>
+      <p class="control-label">Names you confirmed. They are recognised in any text you paste later and never become word cards. Fix a reading and press Save, or delete.</p>
+      <div id="addTextMyNamesList" class="add-text-list"></div>
+    </details>
+    <details id="addTextLevelLoader" class="grammar-panel">
+      <summary>Load a JLPT level</summary>
+      <p class="control-label">Make a card for every word of a JLPT level you do not have yet (community word list, so it only approximates your book). The new cards have no sentence yet. Preview shows the numbers first and changes nothing. Words you already have are never touched.</p>
+      <div class="add-text-manual">
+        <select id="levelLoadSelect">
+          <option>N5</option><option selected>N4</option><option>N3</option><option>N2</option><option>N1</option>
+        </select>
+        <button id="levelLoadPreviewBtn">Preview</button>
+        <button id="levelLoadApplyBtn" disabled>Load new cards</button>
+      </div>
+      <div id="levelLoadStatus" class="control-label"></div>
+    </details>
+    <details id="addTextKanaRules" class="grammar-panel">
+      <summary id="addTextKanaRulesSummary">Kana rules</summary>
+      <p class="control-label">Words you forced back to kana with "use kana". A rule only affects that exact kanji lemma, and only when the text was typed in kana. Delete one to get the kanji back.</p>
+      <div id="addTextKanaRulesList" class="add-text-list"></div>
+    </details>
+  </div>
+
   <details id="songWords" class="song-words" hidden>
     <summary id="songWordsSummary"></summary>
     <div id="songWordsList" class="song-words-list"></div>
@@ -95,11 +146,19 @@
       <label class="control-label"><input type="checkbox" id="questionAutoplay" checked> auto-play</label>
     </div>
     <div id="readingChoiceList" class="choice-list" hidden></div>
+    <div id="readingTyped" class="drill-typed" hidden>
+      <input id="readingInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type the reading (romaji or kana), then Enter">
+      <button id="readingCheck" type="button">Check</button>
+      <div id="readingResult" class="drill-grade" hidden></div>
+    </div>
     <div id="warning" class="warning"></div>
     <div id="answerBody" class="answer-body"></div>
     <div id="occurrenceRow" class="occurrence-row" hidden>
       <div class="occurrence-controls">
         <button id="playAudioBtn">&#9654; Play line</button>
+        <button id="speakBtn" title="Hear this sentence read by a neural voice (made once, then kept on your disk)" hidden>&#128266; Speak</button>
+        <button id="speakSlowBtn" title="The same sentence, slower" hidden>&#128034; Slow</button>
+        <span id="speakStatus" class="control-label"></span>
         <label class="control-label" title="Show the hiragana above each kanji word while a clip plays. Off by default, so you can test yourself."><input type="checkbox" id="kanaToggle"> kana while playing</label>
         <label class="control-label" title="Size of the lyric line (the kana above kanji scales with it)">text size <input type="range" id="lineSizeSlider" min="1" max="4" step="0.1" value="2"></label>
         <button id="playLastWordBtn" title="Play from the last word (estimated position)">&#9654; Last word</button>
@@ -112,6 +171,7 @@
           <button type="button" id="triedBadge" class="tried-badge" hidden></button>
         </div>
         <div id="occurrenceLine" class="occurrence-line"></div>
+        <div id="occurrenceTranslation" class="control-label" hidden></div>
         <div id="karaokeDebug" class="control-label" hidden></div>
         <div class="control-label">Click a word to play from near there (position is estimated).</div>
       </div>
@@ -157,11 +217,26 @@
           <option value="3">3 endings</option>
         </select>
       </label>
+      <label class="control-label" title="Starred forms are ones you chose to practise more">Starred forms
+        <select id="drillFocus">
+          <option value="favour">Show more often</option>
+          <option value="only">Only starred</option>
+          <option value="off">Ignore stars</option>
+        </select>
+      </label>
+      <label class="control-label" title="Hide which endings to apply: you get the English meaning and work out the form yourself (the steps appear after you answer)"><input type="checkbox" id="drillEnglishOnlyToggle"> English only (hide the steps)</label>
+      <label class="control-label" title="Reveal whether the verb is godan, ichidan or irregular (off by default)"><input type="checkbox" id="drillVerbHintToggle"> Show verb type</label>
     </div>
     <div id="drillEmpty" class="warning" hidden>No verbs or adjectives in your vocabulary can be conjugated yet.</div>
-    <div id="drillLabel" class="question-label"></div>
+    <div class="drill-label-row">
+      <div id="drillLabel" class="question-label"></div>
+      <div id="drillTier" class="control-label" title="How common this form is, and where you will meet it (core/verb_chain.py TIER tables)"></div>
+      <button id="drillStar" class="drill-star" title="Star this form to practise it more" hidden>☆ Star this form</button>
+    </div>
     <div id="drillPrompt" class="prompt"></div>
     <div id="drillGloss" class="drill-gloss"></div>
+    <div id="drillMeaning" class="drill-meaning" hidden></div>
+    <div id="drillVerbHint" class="drill-verb-hint" hidden></div>
     <ol id="drillSteps" class="drill-steps" hidden></ol>
     <div id="drillChoices" class="choice-list" hidden></div>
     <div id="drillTyped" class="drill-typed" hidden>
@@ -175,6 +250,16 @@
       <div id="drillExplainBody"></div>
     </div>
     <div class="actions"><button id="drillNext" hidden>Next question (Enter)</button></div>
+    <details id="drillStarred" class="grammar-panel">
+      <summary>My starred forms</summary>
+      <div id="drillStarredBody" class="drill-stats-body"></div>
+      <div class="drill-bar">
+        <select id="starHelper"></select>
+        <label class="control-label"><input type="checkbox" id="starNegative"> not (negative)</label>
+        <select id="starEnding"></select>
+        <button id="starAdd">Star this form</button>
+      </div>
+    </details>
     <details id="drillStats" class="grammar-panel">
       <summary>My accuracy by grammar point</summary>
       <div id="drillStatsBody" class="drill-stats-body"></div>
@@ -182,8 +267,88 @@
     <p class="control-label">Forms are built by rule and checked against the tagger, so some are unusual in real speech - this practises how a form is made, not whether people say it.</p>
   </div>
 
+  <div id="kataPanel" class="drill-panel" hidden>
+    <div class="drill-bar">
+      <span id="kataScore" class="control-label">Session: 0 / 0</span>
+      <label class="control-label">Practise
+        <select id="kataMode">
+          <option value="mix">Mix</option>
+          <option value="chars">Look-alike characters</option>
+          <option value="words">Words from my lyrics</option>
+        </select>
+      </label>
+    </div>
+    <div id="kataEmpty" class="warning" hidden>The Katakana drill is Japanese only.</div>
+    <div id="kataLabel" class="question-label"></div>
+    <div id="kataPrompt" class="prompt kata-prompt"></div>
+    <div class="drill-typed">
+      <input id="kataInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type the romaji, then Enter">
+      <button id="kataCheck">Check</button>
+    </div>
+    <div id="kataResult" class="drill-grade" hidden></div>
+    <div id="kataNote" class="control-label"></div>
+    <div class="actions"><button id="kataNext" hidden>Next (Enter)</button></div>
+    <div id="kataTrouble" class="control-label"></div>
+    <p class="control-label">Type romaji (shi/si and tsu/tu both count, long vowels are forgiven). Words are your lyric vocabulary spelled out in katakana - the spelling is not meant to match real English loanwords, the point is recognising the characters. Characters you miss come back.</p>
+  </div>
+
+  <div id="connPanel" class="drill-panel" hidden>
+    <div class="drill-bar">
+      <span id="connScore" class="control-label">Session: 0 / 0</span>
+      <label class="control-label">Practise
+        <select id="connMode">
+          <option value="mix">Mix</option>
+          <option value="pick">Pick the connector</option>
+          <option value="join">Join two sentences</option>
+        </select>
+      </label>
+      <label class="control-label" title="Where the sentences come from: real example sentences (Tatoeba) or the small hand-written set">Sentences
+        <select id="connSource">
+          <option value="mix">Mix</option>
+          <option value="corpus">Real sentences (Tatoeba)</option>
+          <option value="gemini">My words (Gemini)</option>
+          <option value="hand">Hand-written</option>
+        </select>
+      </label>
+      <label class="control-label" title="Hardest JLPT word allowed in a real sentence">Up to
+        <select id="connLevel">
+          <option value="N5">N5</option>
+          <option value="N4">N4</option>
+          <option value="N3" selected>N3</option>
+          <option value="N2">N2</option>
+          <option value="any">any</option>
+        </select>
+      </label>
+    </div>
+    <label class="control-label" title="Show the small kana above kanji in the Connect sentences"><input type="checkbox" id="connFuriganaToggle" checked> furigana (kana above kanji)</label>
+    <label class="control-label" title="Show what each option means (English and Chinese) before you answer. Turn off once you know them."><input type="checkbox" id="connMeaningToggle" checked> show option meanings</label>
+    <div class="control-label">
+      <button id="connMake" type="button" title="Gemini writes new sentences using words you have not marked known; each is checked locally before it is kept">Write sentences from my words</button>
+      <span id="connMakeStatus"></span>
+    </div>
+    <div id="connEmpty" class="warning" hidden>The Connect drill is Japanese only.</div>
+    <div id="connLabel" class="question-label"></div>
+    <div id="connPrompt" class="prompt conn-prompt"></div>
+    <div id="connEnglish" class="control-label"></div>
+    <div id="connChoices" class="choice-list" hidden></div>
+    <div id="connTyped" class="drill-typed" hidden>
+      <input id="connInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type the joined sentence, then Enter">
+      <button id="connCheck" type="button">Check</button>
+    </div>
+    <div id="connResult" class="drill-grade" hidden></div>
+    <div id="connNote" class="control-label"></div>
+    <div class="actions"><button id="connNext" hidden>Next (Enter)</button></div>
+    <p class="control-label">Pick: choose the word that links the two sentences. Join: type the two sentences as one, using the named link (kanji or kana, either is fine).</p>
+  </div>
+
   <div id="clozePanel" class="cloze-panel" hidden>
     <div id="clozeLine" class="cloze-line"></div>
+    <div id="clozeHints" class="cloze-hints">
+      <div id="clozeTranslation" class="control-label" hidden></div>
+      <div id="clozeMeaning" class="control-label" hidden></div>
+    </div>
+    <label class="control-label" title="Show the line's English translation and the missing word's meaning while you choose"><input type="checkbox" id="clozeHintToggle" checked> show hints</label>
+    <label class="control-label" title="Show the small kana above kanji (shared with the Connect track)"><input type="checkbox" id="clozeFuriganaToggle" checked> furigana</label>
     <div id="clozeFallbackNote" class="control-label" hidden>
       No multiple choice for this word yet (irregular form or too few options) - press Reveal and rate yourself.
     </div>

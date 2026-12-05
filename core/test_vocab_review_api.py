@@ -215,8 +215,9 @@ class VocabReviewApiTests(unittest.TestCase):
     def test_all_four_ratings_are_accepted(self):
         for rating in ("again", "hard", "good", "easy"):
             vocabId, _ = vocab_store_ja.upsertVocab(_jaEntry(f"語{rating}"))
-            self.assertTrue(self.api.rate(vocabId, "Japanese", "meaning", rating)["ok"])
-        self.assertFalse(self.api.rate(vocabId, "Japanese", "meaning", "perfect")["ok"])
+            self.assertTrue(self.api.rate(vocabId, "Japanese", "reading", rating)["ok"])
+        self.assertFalse(self.api.rate(vocabId, "Japanese", "reading", "perfect")["ok"])
+        self.assertFalse(self.api.rate(vocabId, "Japanese", "meaning", "good")["ok"])       # no Meaning track for Japanese
 
     def test_preview_intervals_returns_seconds_and_button_labels(self):
         vocabId, _ = vocab_store_ja.upsertVocab(_jaEntry("時間"))
@@ -328,7 +329,9 @@ class VocabReviewApiTests(unittest.TestCase):
             res = self.api.getGrammarQuestion()
             self.assertTrue(res["ok"])
             q = res["data"]
-            self.assertEqual(q["lemma"], "食べる")
+            from core.grammar_quiz import KURU_FAMILY             # the 来る family is mixed in on purpose (KURU_SHARE)
+            self.assertIn(q["lemma"], ("食べる", *KURU_FAMILY))
+            self.assertNotEqual(q["lemma"], "時間")
             self.assertEqual(q["type"], "build")                      # typed: no options in the payload
             self.assertNotIn("choices", q)
             self.assertEqual("".join(b["text"] for b in q["breakdown"]), q["surface"])
@@ -462,6 +465,50 @@ class VocabReviewApiTests(unittest.TestCase):
         self.assertEqual(again["summary"]["best"], 8.0)
         progress = self.api.getTranslationProgress()["data"]
         self.assertEqual((progress["linesTried"], progress["attempts"]), (1, 2))
+
+    def test_names_flow_parse_save_list_fix_delete(self):
+        parsed = self.api.parseText("田中里奈さん、ゆべしさんが来た")["data"]
+        self.assertEqual([(n["surface"], n["status"]) for n in parsed["names"]],
+                         [("田中里奈", "guess"), ("ゆべし", "guess")])
+        saved = self.api.addText("田中里奈さん、ゆべしさんが来た", "Manga: X", None, None,
+                                 [{"surface": "田中里奈", "reading": "たなか りな", "note": "", "card": False},
+                                  {"surface": "ゆべし", "reading": "ゆべし", "note": "handle", "card": False}])["data"]
+        self.assertEqual(saved["namesSaved"], ["田中里奈", "ゆべし"])
+        again = self.api.parseText("田中里奈さん")["data"]["names"]
+        self.assertEqual([(n["surface"], n["reading"], n["status"]) for n in again], [("田中里奈", "たなか りな", "saved")])
+        self.assertEqual({n["surface"] for n in self.api.listNames()["data"]}, {"田中里奈", "ゆべし"})
+        self.assertTrue(self.api.saveName("田中里奈", "たなか りな!", "fixed")["ok"])
+        self.assertEqual({n["surface"]: n["reading"] for n in self.api.listNames()["data"]}["田中里奈"], "たなか りな!")
+        self.assertFalse(self.api.saveName("南", "")["ok"])
+        self.assertEqual(self.api.deleteName("ゆべし")["data"], {"deleted": True})
+        self.assertEqual([n["surface"] for n in self.api.listNames()["data"]], ["田中里奈"])
+
+    def test_grade_text_files_attempts_under_reading_and_the_source(self):
+        graded = {"score": 7.0, "reference_translation": "r", "feedback": "f", "got_right": [], "missed": []}
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded) as grade:
+            res = self.api.gradeText("晚夏おしゃれ実例", "late summer fashion examples", "Magazine Oct 2026")
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["data"]["saved"])
+        text, language, answer = grade.call_args.args[:3]
+        self.assertEqual((text, language, answer), ("晩夏おしゃれ実例", "Japanese", "late summer fashion examples"))   # variant fixed
+        self.assertEqual(grade.call_args.kwargs["context"], {"group": "Reading", "song": "Magazine Oct 2026", "singers": []})
+        # the same line + source reads back, and a blank source files under the default one
+        past = self.api.getTextTranslationHistory("晚夏おしゃれ実例", "Magazine Oct 2026")["data"]
+        self.assertEqual(past["summary"]["attempts"], 1)
+        self.assertEqual(self.api.getTextTranslationHistory("晩夏おしゃれ実例", "Other")["data"]["history"], [])
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded):
+            self.api.gradeText("秋", "autumn", "  ")
+        self.assertEqual(self.api.getTextTranslationHistory("秋", "")["data"]["summary"]["attempts"], 1)
+
+    def test_grade_text_attempts_match_the_saved_card_occurrence(self):
+        graded = {"score": 6.0, "reference_translation": "r", "feedback": "f", "got_right": [], "missed": []}
+        saved = self.api.addText("夏のままで、秋をひとしずく", "Manga: X")["data"]
+        with mock.patch.object(gemini_client, "gradeTranslation", return_value=graded):
+            self.api.gradeText("夏のままで、秋をひとしずく", "stay summer, a drop of autumn", "Manga: X")
+        occ = vocab_store_ja.getOccurrences(self.api.listQueue("Japanese", "reading")["data"][0]["vocabId"])[0]
+        self.assertEqual(occ["lyricId"], saved["sentenceId"])
+        history = self.api.getTranslationHistory(occ["lyricLine"], "Japanese", occ["group"], occ["song"])["data"]
+        self.assertEqual(history["summary"]["attempts"], 1)       # what the card's own quiz panel will show
 
     def test_grade_translation_failed_gemini_call_saves_nothing(self):
         with mock.patch.object(gemini_client, "gradeTranslation", side_effect=gemini_client.GeminiError("rate limit")):
@@ -968,6 +1015,77 @@ class VocabReviewApiTests(unittest.TestCase):
     def test_get_line_timing_without_a_span_returns_none(self):
         self.assertEqual(self.api.getLineTiming("G", "S", 100, None, "x", [], "Japanese"), {"ok": True, "data": None})
         self.assertEqual(self.api.getLineTiming("G", "S", 100, 100, "x", [], "Japanese"), {"ok": True, "data": None})
+
+
+    def test_parse_text_returns_words_chunks_and_fixes_without_writing(self):
+        res = self.api.parseText("晚夏おしゃれ実例")
+        self.assertTrue(res["ok"])
+        data = res["data"]
+        self.assertEqual([c["to"] for c in data["changes"]], ["晩"])
+        self.assertEqual([w["lemma"] for w in data["words"]], ["晩夏", "御洒落", "実例"])
+        self.assertTrue(all(w["status"] == "new" and "analysis" not in w for w in data["words"]))
+        self.assertTrue(data["chunks"])
+        self.assertEqual(self.api.listQueue("Japanese", "reading")["data"], [])      # parsing saves nothing
+
+    def test_add_text_saves_cards_skip_and_reading_occurrence(self):
+        res = self.api.addText("夏のままで、秋をひとしずく", "Manga: X vol 1", ["一雫"], ["夏"])
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["data"]["skipped"], ["一雫"])
+        self.assertEqual(res["data"]["markedKnown"], ["夏"])
+        due = {c["lemma"] for c in self.api.listQueue("Japanese", "reading")["data"]}
+        self.assertIn("秋", due)
+        self.assertNotIn("一雫", due)
+        songs = self.api.listSongs("Japanese")["data"]
+        self.assertIn(("Reading", "Manga: X vol 1"), [(s["group"], s["song"]) for s in songs])
+        # the second parse now sees them in the deck
+        statuses = {w["lemma"]: w["status"] for w in self.api.parseText("秋")["data"]["words"]}
+        self.assertEqual(statuses["秋"], "queued")
+
+
+class PlaybackSafetyTests(unittest.TestCase):
+    """A clip is the whole song file with a stop timer: if the timer cannot be scheduled the music must be stopped, never left to
+    play on to the end of the song."""
+
+    def setUp(self):
+        self.api = VocabReviewApi()
+        self.api._mixerReady = True
+
+    def _play(self, timerStart):
+        music = mock.MagicMock()
+        patches = [
+            mock.patch("gui.vocab_review_api.pickBestAudioForStem", return_value="song.mp3"),
+            mock.patch("gui.vocab_review_api.ensureAudioForPlayback", return_value=("song.mp3", None)),
+            mock.patch("gui.vocab_review_api._groupRegistry.getGroupMediaDir", return_value="dir"),
+            mock.patch("gui.vocab_review_api.pygame.mixer.music", music),
+            mock.patch.object(VocabReviewApi, "_ensureMixer", lambda self: None),
+            mock.patch("gui.vocab_review_api.threading.Timer"),
+        ]
+        for p in patches:
+            p.start()
+        try:
+            import gui.vocab_review_api as mod
+            mod.threading.Timer.return_value.start.side_effect = timerStart
+            return self.api.playOccurrenceAudio("G", "S", 100, 200), music
+        finally:
+            for p in patches:
+                p.stop()
+
+    def test_clip_is_stopped_when_the_stop_timer_cannot_start(self):
+        res, music = self._play(RuntimeError("can't create new thread at interpreter shutdown"))
+        self.assertFalse(res["ok"])
+        music.play.assert_called_once()
+        music.stop.assert_called()                       # the song is cut off, not left running
+
+    def test_normal_play_does_not_stop_the_clip(self):
+        res, music = self._play(None)
+        self.assertTrue(res["ok"])
+        music.stop.assert_not_called()
+
+    def test_shutdown_stops_music_and_releases_the_mixer(self):
+        with mock.patch("gui.vocab_review_api.pygame.mixer") as mixer:
+            self.api.shutdown()
+        mixer.music.stop.assert_called()
+        mixer.quit.assert_called()
 
 
 if __name__ == "__main__":

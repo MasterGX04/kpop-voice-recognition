@@ -82,6 +82,15 @@ summary: a SQLite-backed spaced-repetition vocab store, fed by a "Compile Vocab"
 `saved_labels/*/*_lyrics.json`, browsable/editable via a "Vocab Review" window, with cross-language
 (Japanese↔Korean) linking by shared Chinese-cognate root.
 
+## "Add text" mode (paste magazine / manga / book Japanese) - added 2026-10-23
+
+A 4th mode of the flashcard window: paste Japanese text, see which words you already have, add the new ones as audio-less cards
+(group `"Reading"`), save people's names with their readings (JMnedict-ranked, surname | given split, romaji/hiragana search) and practise
+translating with the Gemini grader. **Guide, code map, bug-report recipe and symptom table: `.claude/TEXT_INTAKE_GUIDE.md`; plan/history:
+`.claude/TEXT_INTAKE_PLAN.md`.** Quick checks: `venv/Scripts/python.exe -X utf8 -m core.text_intake "<text>"` (read-only parse dump) and
+`scripts/drive_add_text.py` (the real window on a DB copy + screenshot). Core files: `core/text_intake.py`, `core/text_store.py`,
+`core/names.py`, `core/name_readings.py`, `core/romaji.py`; data: `data/jmnedict/names.sqlite`, `data/kanjidic2/nanori.json`, table `name_ja`.
+
 ## Testing convention
 
 Stdlib `unittest` only - no pytest, no test framework configured. Every `core/test_*.py` file is

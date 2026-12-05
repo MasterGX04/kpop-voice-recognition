@@ -21,7 +21,7 @@ import re
 
 from core import compressed_words
 from core.label_runs import _asMemberList, _isAdLibRow, _memberMatches
-from core.lyric_text import HYPHEN_SPLIT_MARK, PAUSE_MARK, READING_ANNOTATION
+from core.lyric_text import HYPHEN_SPLIT_MARK, PAUSE_MARK, READING_ANNOTATION, VOICE_SPLIT
 from core.util_functions import CHUNK_DURATION_MS, WORD_LEAD_MS
 
 # Label rows are the author's exact timing of when a singer starts and stops, so EVERY gap between two rows is
@@ -446,6 +446,8 @@ def assignWordsToStretches(wordPieces: list, lineBreakAfter: list, stretches: li
 # A human reaction lag is a fraction of a second; 30 chunks (1.2 s) is generous. A gap outside this window means a tap
 # was matched with the wrong row start, not that the person was slow.
 _PLAUSIBLE_LAG = (-3, 30)
+# By-unit gaps spread wider than this (chunks, 0.3 s) are not one person's steady lag: see calibrateLag.
+_STEADY_SPREAD = 8
 
 
 def _medianSpread(gaps: list):
@@ -465,9 +467,13 @@ def calibrateLag(taps: dict, rowStarts: dict, stretchStarts: list = None, minLag
        it (nobody reacts faster: a tap sooner than that is the PREVIOUS row's last beat landing late - rows are often
        only ~4 chunks apart and a reaction is ~5); the median of those gaps. Needs two rows. `minLag` is song time:
        scale it by the playback speed on a slowed clip."""
+    byUnit = None
     gaps = [taps[i] - rowStarts[i] for i in taps if i in rowStarts]
     if len(gaps) >= 2 and all(_PLAUSIBLE_LAG[0] <= g <= _PLAUSIBLE_LAG[1] for g in gaps):
-        return _medianSpread(gaps)
+        byUnit = _medianSpread(gaps)
+        if byUnit[1] <= _STEADY_SPREAD:
+            return byUnit
+    byTime = None
     if stretchStarts:
         times = sorted(taps.values())
         near = []
@@ -476,7 +482,15 @@ def calibrateLag(taps: dict, rowStarts: dict, stretchStarts: list = None, minLag
             if first is not None and first - start <= _PLAUSIBLE_LAG[1]:
                 near.append(first - start)
         if len(near) >= 2:
-            return _medianSpread(near)
+            byTime = _medianSpread(near)
+    # A person's lag is steady. Gaps that disagree by more than a beat or two mean the text put a unit in the wrong
+    # label row (IVE SNAKESKIN 4052: gaps 5/26/22 -> median 22; RINGO 2825: 3/28 -> 16), and the median of a
+    # wrong pairing is a wrong lag that shoves the first taps back onto the span start. Prefer the by-time reading
+    # then when it is steadier; keep by-unit when by-time is no better or does not exist.
+    if byUnit is not None and (byTime is None or byUnit[1] <= byTime[1]):
+        return byUnit
+    if byTime is not None:
+        return byTime
     return None, None
 
 
@@ -566,10 +580,13 @@ def timeLine(text: str, language: str, spanStart: int, spanEnd: int, rows: list,
     does. Each word piece reports `source`: "tapped" | "row" (exact row start) | "estimated"; `words` lists the
     unit labels in tap order and `rowStarts` the units that sit on an exact row start (index -> chunk).
     """
+    if VOICE_SPLIT in text:
+        return _timeVoices(text, language, spanStart, spanEnd, rows, members, anchors, unit)
     pieces = segmentLine(text, language)
     spanLength = max(1, spanEnd - spanStart)
     wordIdx = [i for i, p in enumerate(pieces) if p["isWord"]]
     words = [pieces[i] for i in wordIdx]
+    wordLine = [sum(p["text"].count("\n") for p in pieces[:i]) for i in wordIdx]
 
     # Does a line break follow word j (i.e. before the next word)?
     lineBreakAfter = []
@@ -591,7 +608,7 @@ def timeLine(text: str, language: str, spanStart: int, spanEnd: int, rows: list,
         parts = splitUnits(w, language) if syllables else [{"label": w.get("label", w["text"]), "weight": w["weight"]}]
         for n, part in enumerate(parts):
             slots.append({"w": wi, "label": part["label"], "weight": part["weight"], "hold": bool(part.get("hold")), "held": bool(part.get("held")),
-                          "last": n == len(parts) - 1, "k": wordStretch[wi]})
+                          "last": n == len(parts) - 1, "k": wordStretch[wi], "line": wordLine[wi]})
     for slot in slots:
         slot["k0"] = slot["k"]                       # the row the TEXT (markers, line breaks, tempo) chose
 
@@ -706,11 +723,92 @@ def timeLine(text: str, language: str, spanStart: int, spanEnd: int, rows: list,
         "stretchStarts": [start for start, _ in stretches],
         # Every tap unit with its own timing, source and label row (index into `rows`): what a nudge needs to know.
         "slots": [{"label": slot["label"], "startChunk": slot["startChunk"], "endChunk": slot["endChunk"],
-                   "source": slot["source"], "row": slot["k"], "hold": slot["hold"], "held": slot["held"]} for slot in slots],
+                   "source": slot["source"], "row": slot["k"], "hold": slot["hold"], "held": slot["held"],
+                   "line": slot["line"]} for slot in slots],
         # How many units the taps moved to a different label row than the text (markers / line breaks) chose.
         "reassigned": sum(1 for slot in slots if slot["k"] != slot["k0"]),
         "unit": unit,
         # How busy the busiest stretch is (units per second, averaged over its row - real bursts are faster) and the
         # playback speed to suggest for tapping it.
         "pace": {"fastest": round(fastest, 1), "suggestedRate": suggestRate(fastest)},
+    }
+
+
+def _splitLine(pieces: list) -> list:
+    """One voice's pieces cut into its lines: [[piece, ...], ...] (a newline never survives; a piece holding text on
+    both sides of one is cut in two). Always at least one line."""
+    lines = [[]]
+    for piece in pieces:
+        if piece["isWord"] or "\n" not in piece["text"]:
+            lines[-1].append(piece)
+            continue
+        for n, chunk in enumerate(piece["text"].split("\n")):
+            if n:
+                lines.append([])
+            if chunk:
+                lines[-1].append(dict(piece, text=chunk))
+    return lines
+
+
+def _timeVoices(text: str, language: str, spanStart: int, spanEnd: int, rows: list, members, anchors, unit: str) -> dict:
+    """timeLine for a card whose singers sing at the same time (`||` on every line, see core.lyric_text): voice N is
+    the Nth `||` part of each line and is sung by the card's Nth member, so a line reads `Jeongyeon part  Momo part`
+    and each voice is timed on ITS OWN singer's label rows over the card's whole span, rows overlapping or not (a
+    single stretch assignment cannot do this: one singer's words would be spread over the other's rows).
+
+    The result has the shape timeLine returns, as if the line were one: pieces in reading order (every line: voice 0,
+    then voice 1; each piece carries `voice`), tap units in that same order (so the tap dialog goes down the card
+    line by line), every voice's label rows one after the other in `rows` (a slot's `row` indexes them). A voice with
+    no matching member (more `||` parts than members) falls back to the card's whole singer list."""
+    flag = HYPHEN_SPLIT_MARK if text.startswith(HYPHEN_SPLIT_MARK) else ""
+    lines = [line.split(VOICE_SPLIT) for line in text[len(flag):].split("\n")]
+    voiceCount = max(len(parts) for parts in lines)
+    voiceText = [flag + "\n".join(parts[v] if v < len(parts) else "" for parts in lines) for v in range(voiceCount)]
+    singers = _asMemberList(members)
+    voiceSingers = [[singers[v]] if v < len(singers) else singers for v in range(voiceCount)]
+
+    def run(v, local=None):
+        return timeLine(voiceText[v], language, spanStart, spanEnd, rows, voiceSingers[v], anchors=local, unit=unit)
+
+    base = [run(v) for v in range(voiceCount)]
+    # Global unit order: line by line, voice by voice inside a line, each voice's own order inside that.
+    order = sorted(((slot["line"], v, i) for v in range(voiceCount) for i, slot in enumerate(base[v]["slots"])))
+    globalOf = {(v, i): g for g, (_, v, i) in enumerate(order)}
+    local = [{} for _ in range(voiceCount)]
+    for g, chunk in (anchors or {}).items():
+        if 0 <= g < len(order):
+            _, v, i = order[g]
+            local[v][i] = chunk
+    results = [run(v, local[v] or None) if local[v] else base[v] for v in range(voiceCount)]
+
+    rowOffset, offsets = 0, []
+    for result in results:
+        offsets.append(rowOffset)
+        rowOffset += len(result["rows"])
+    lineCount = len(lines)
+    pieces = []
+    perVoice = [_splitLine(result["pieces"]) for result in results]
+    for n in range(lineCount):
+        if n:
+            pieces.append(_newPiece("\n"))
+        for v in range(voiceCount):
+            for piece in (perVoice[v][n] if n < len(perVoice[v]) else []):
+                pieces.append(dict(piece, voice=v))
+
+    def remap(index, v):
+        return globalOf[(v, index)]
+
+    return {
+        "stretches": sum(result["stretches"] for result in results),
+        "voices": voiceCount,
+        "pieces": pieces,
+        "rows": [row for result in results for row in result["rows"]],
+        "markers": sum(result["markers"] for result in results),
+        "words": [results[v]["slots"][i]["label"] for _, v, i in order],
+        "rowStarts": {remap(i, v): chunk for v, result in enumerate(results) for i, chunk in result["rowStarts"].items()},
+        "stretchStarts": sorted(start for result in results for start in result["stretchStarts"]),
+        "slots": [dict(results[v]["slots"][i], row=results[v]["slots"][i]["row"] + offsets[v], voice=v) for _, v, i in order],
+        "reassigned": sum(result["reassigned"] for result in results),
+        "unit": unit,
+        "pace": max((result["pace"] for result in results), key=lambda pace: pace["fastest"]),
     }

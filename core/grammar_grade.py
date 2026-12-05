@@ -154,4 +154,8 @@ def grade(typed: str, target: verb_chain.Chain, pool: list) -> dict:
         score = min(score, UNKNOWN_OTHER_CEILING)
     verdict = "close" if score >= 50 else "wrong"
     msg = f"Not a form of this word that I recognise. Expected {target.surface}."
+    if "ないでした" in typedKana:
+        msg = ("Not a form of this word that I recognise. 〜ないでした mixes two patterns: でした can't follow ない. "
+               "The polite past of 'not' is built differently, depending on whether the word acts like a noun / な-adjective "
+               f"or an い-adjective. Expected {target.surface}.")
     return result(score, verdict, msg, slipsT, chain=None)

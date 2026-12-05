@@ -1269,6 +1269,10 @@ class VideoTrackItem(TrackItem):
         self._resetExportUiToChunk(firstKeepChunk)
 
         self.parent.activeLyricIds.clear()
+        # renderLyrics only activates start events AFTER lastChunkSeen, which still holds wherever the user last
+        # viewed/played. With the active set just cleared, every lyric starting at or before the first exported chunk
+        # (Liz's SNAKESKIN opener starts at chunk 0) would never activate and stay invisible for the whole video.
+        self.parent.lastChunkSeen = -1
         self.parent.updateCanvasForCurrentPosition(firstKeepChunk)
         self.canvas.update_idletasks()
         self.canvas.update()

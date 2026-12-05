@@ -46,7 +46,7 @@ class UpsertVocabTests(unittest.TestCase):
 
         conn = getConnection()
         row = conn.execute(
-            "SELECT meaning_state, reading_state FROM srs_card_ja WHERE vocab_ja_id = ?", (vocabId,)
+            "SELECT cloze_state, reading_state FROM srs_card_ja WHERE vocab_ja_id = ?", (vocabId,)
         ).fetchone()
         conn.close()
         self.assertEqual(row, (0, 0))  # FSRS state 0 = New; no more cognate 'known' seeding
@@ -57,7 +57,7 @@ class UpsertVocabTests(unittest.TestCase):
 
         conn = getConnection()
         row = conn.execute(
-            "SELECT meaning_state, cognate_pinyin FROM srs_card_ja s "
+            "SELECT reading_state, cognate_pinyin FROM srs_card_ja s "
             "JOIN vocab_ja v ON v.id = s.vocab_ja_id WHERE s.vocab_ja_id = ?", (vocabId,)
         ).fetchone()
         conn.close()
@@ -69,7 +69,7 @@ class UpsertVocabTests(unittest.TestCase):
 
         conn = getConnection()
         row = conn.execute(
-            "SELECT meaning_state FROM srs_card_ja WHERE vocab_ja_id = ?", (vocabId,)
+            "SELECT reading_state FROM srs_card_ja WHERE vocab_ja_id = ?", (vocabId,)
         ).fetchone()
         conn.close()
         self.assertEqual(row[0], 0)
@@ -135,11 +135,11 @@ class UpsertVocabTests(unittest.TestCase):
         t0 = 1_800_000_000
         for rating, state, seconds in (("again", 1, 60), ("hard", 1, 330), ("good", 1, 600), ("easy", 2, 8 * 86400)):
             vocabId, _ = vocab_store_ja.upsertVocab(_entry(f"w-{rating}"))
-            vocab_store_ja.submitReview(vocabId, "meaning", rating, nowTs=t0, durationMs=1234)
+            vocab_store_ja.submitReview(vocabId, "reading", rating, nowTs=t0, durationMs=1234)
 
             conn = getConnection()
             card = conn.execute(
-                "SELECT meaning_state, meaning_due_ts, meaning_stability, meaning_reps, meaning_last_reviewed_ts "
+                "SELECT reading_state, reading_due_ts, reading_stability, reading_reps, reading_last_reviewed_ts "
                 "FROM srs_card_ja WHERE vocab_ja_id = ?", (vocabId,)).fetchone()
             log = conn.execute(
                 "SELECT rating, state_before, stability_before, reviewed_ts, duration_ms, language "
@@ -170,16 +170,25 @@ class UpsertVocabTests(unittest.TestCase):
 
     def test_preview_intervals_has_four_ordered_buttons(self):
         vocabId, _ = vocab_store_ja.upsertVocab(_entry("時間"))
-        preview = vocab_store_ja.previewIntervals(vocabId, "meaning", nowTs=1_800_000_000)
+        preview = vocab_store_ja.previewIntervals(vocabId, "reading", nowTs=1_800_000_000)
         self.assertEqual(set(preview), {"again", "hard", "good", "easy"})
         self.assertLess(preview["again"], preview["easy"])
 
     def test_invalid_track_or_rating_is_rejected(self):
         vocabId, _ = vocab_store_ja.upsertVocab(_entry("時間"))
         with self.assertRaises(ValueError):
-            vocab_store_ja.submitReview(vocabId, "meaning; DROP TABLE x", "good")
+            vocab_store_ja.submitReview(vocabId, "reading; DROP TABLE x", "good")
         with self.assertRaises(ValueError):
-            vocab_store_ja.submitReview(vocabId, "meaning", "perfect")
+            vocab_store_ja.submitReview(vocabId, "reading", "perfect")
+
+    def test_japanese_has_no_meaning_track(self):
+        vocabId, _ = vocab_store_ja.upsertVocab(_entry("時間"))
+        for call in (lambda: vocab_store_ja.submitReview(vocabId, "meaning", "good"),
+                     lambda: vocab_store_ja.previewIntervals(vocabId, "meaning"),
+                     lambda: vocab_store_ja.getDueCards("meaning"),
+                     lambda: vocab_store_ja.getNextCard("meaning")):
+            with self.assertRaises(ValueError):
+                call()
 
     def test_new_word_is_immediately_due_for_cloze_too(self):
         # Milestone 5: cloze is a fully independent SRS track, seeded the same way meaning/reading
@@ -197,14 +206,13 @@ class UpsertVocabTests(unittest.TestCase):
         vocabId, _ = vocab_store_ja.upsertVocab(_entry("時間"))
         vocab_store_ja.submitReview(vocabId, "cloze", "good")
         self.assertEqual(vocab_store_ja.getDueCards("cloze"), [])
-        # Meaning/reading tracks are untouched by a cloze review - independent due-dates.
+        # The reading track is untouched by a cloze review - independent due-dates.
         self.assertEqual(len(vocab_store_ja.getDueCards("reading")), 1)
-        self.assertEqual(len(vocab_store_ja.getDueCards("meaning")), 1)
 
     def test_list_all_vocab_ignores_due_status(self):
         vocabId, _ = vocab_store_ja.upsertVocab(_entry("時間"))
         vocab_store_ja.submitReview(vocabId, "reading", "good")
-        vocab_store_ja.submitReview(vocabId, "meaning", "good")
+        vocab_store_ja.submitReview(vocabId, "cloze", "good")
 
         self.assertEqual(vocab_store_ja.getDueCards("reading"), [])
         allWords = vocab_store_ja.listAllVocab()

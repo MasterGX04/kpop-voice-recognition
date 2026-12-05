@@ -7,6 +7,11 @@ class LabelLaneRenderer:
     Uses greedy interval lane assignment by start time.
 
     labels: list like [memberName, startChunk, endChunk, isBacking, isAdlib]
+
+    Bars can be hovered / double-clicked: setBarHandlers() registers callbacks that get (event, bar) where bar is
+    {"member", "start", "end", "isBacking", "isAdlib"} - the label's own span, not the part clipped to the view.
+    Only the rectangle is interactive (the duration text and edge triangles are disabled items, so the pointer
+    never flickers between a bar and the text drawn on it).
     """
     def __init__(
         self,
@@ -38,7 +43,21 @@ class LabelLaneRenderer:
         self.barOutline = barOutline
         self.tag = tag
         self.visible = True
-        
+        self._handlers = {}
+        self._onRedraw = None
+
+    def setBarHandlers(self, *, enter=None, move=None, leave=None, doubleClick=None, redraw=None):
+        """Callbacks f(event, bar) for the pointer entering / moving over / leaving a bar and for a double click on
+        it. Applies to bars drawn from now on (the next drawSection). `redraw()` runs before every redraw: the old
+        bars are deleted then, so a pointer resting on one never gets its Leave."""
+        self._handlers = {"<Enter>": enter, "<Motion>": move, "<Leave>": leave, "<Double-Button-1>": doubleClick}
+        self._onRedraw = redraw
+
+    def _bindBar(self, rectId, bar):
+        for sequence, handler in self._handlers.items():
+            if handler is not None:
+                self.canvas.tag_bind(rectId, sequence, lambda event, h=handler, b=bar: h(event, b))
+
     def clear(self):
         self.canvas.delete(self.tag)
         
@@ -79,7 +98,9 @@ class LabelLaneRenderer:
         """
         if not self.visible:
             return
-        
+
+        if self._onRedraw:
+            self._onRedraw()
         self.clear()
 
         chunksInView = self.zoomManager.currentChunksInView
@@ -156,6 +177,7 @@ class LabelLaneRenderer:
                 width=1,
                 tags=(self.tag,)
             )
+            self._bindBar(rectId, {k: it[k] for k in ("member", "start", "end", "isBacking", "isAdlib")})
 
             # Bonus: show duration in secs on the bar (keep short so it doesn’t clutter)
             dur = self._durationSecs(it["start"], it["end"])
@@ -176,7 +198,8 @@ class LabelLaneRenderer:
                     anchor="w",
                     fill=textFill,
                     font=("Arial", 8),
-                    tags=(self.tag,)
+                    tags=(self.tag,),
+                    state=tk.DISABLED,
                 )
     # end drawSection
     
@@ -196,7 +219,7 @@ class LabelLaneRenderer:
                 xLeft + 2 + triW, yMid + triH/2, # bottom-right
             ]
             self.canvas.create_polygon(
-                pts, fill=fill, outline="", tags=(self.tag,)
+                pts, fill=fill, outline="", tags=(self.tag,), state=tk.DISABLED
             )
 
         if right:
@@ -207,8 +230,8 @@ class LabelLaneRenderer:
                 xRight - 2 - triW, yMid + triH/2, # bottom-left
             ]
             self.canvas.create_polygon(
-                pts, fill=fill, outline="", tags=(self.tag,)
-            )            
+                pts, fill=fill, outline="", tags=(self.tag,), state=tk.DISABLED
+            )
     
     def show(self):
         self.visible = True

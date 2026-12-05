@@ -1,0 +1,657 @@
+[
+    {
+        "lyricId": "392328d4-74df-407d-8dd4-a68b4d2815b5",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 6,
+            "endChunk": 77
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ah, ah-ah-ah\nAh, ah-ah-ah",
+        "startChunk": 0,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "3a151409-e939-4895-9c7b-56b07b46eeb0",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 317,
+            "endChunk": 375
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "한층 깊어진 내 눈빛\n나를 벗어 던질 시간이 됐지",
+        "romanization": "hancheung gipeojin nae nunbit\nnareul beoseo deojil shigani dwaetji",
+        "english": "My gaze has grown deeper\nIt’s time to cast off who I’ve been",
+        "startChunk": 306,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fddfdd2f-91bc-46a2-880c-ab5589ceceb9",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 471,
+            "endChunk": 487
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Uh-huh, it's true\nLooks like me, but ver⁣sion two",
+        "startChunk": 460,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "aaa9822c-4ed5-4c9f-b044-2c1f548de5b4",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 616,
+            "endChunk": 675
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "익숙했던 이 공간이\n이젠 참을 수 없이 비좁아진 느낌",
+        "romanization": "iksukhaetteon i gonggani\nijen chameul su eopshi bijobajin neukkim",
+        "english": "This space, once so familiar,\nnow feels unbearably cramped.",
+        "startChunk": 605,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a02ca984-2faf-41e8-8d2e-ab16ca1946ce",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 771,
+            "endChunk": 786
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Uh-huh, it's true\n마지막 인사, 안녕",
+        "romanization": "Uh-huh, it's true\nmajimak insa, annyeong",
+        "english": "Uh-huh, it's true\nA final farewell, goodbye",
+        "startChunk": 760,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b777e3ec-4156-4072-a8d4-851e6e75b089",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 907,
+            "endChunk": 983
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "까만 하늘 가득\n깨진 것처럼 금이 가\n균열을 뚫고 깨어나\nAnd it's time to",
+        "romanization": "kkaman haneul gadeuk\nkkaejin geotcheoreom geumi ga\ngyunyeoreul ttulko kkaeeona\nAnd it's time to",
+        "english": "Filled with the black sky\nCracked as if shattered\nBreaking through the fissure and waking up\nAnd it's time to",
+        "startChunk": 896,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a00b8e02-60a3-439e-bd0a-acc7e940ec35",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1235,
+            "endChunk": 1362
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Take it off like a snakeskin\n다시 태어난 오늘을 축하해",
+        "romanization": "Take it off like a snakeskin\ndashi taeeonan oneureul chukhahae",
+        "english": "Take it off like a snakeskin\nCelebrate this day, your rebirth.",
+        "startChunk": 1224,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f5ca7173-d64b-42ff-8aaa-dae5b47ef4e7",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 1382,
+            "endChunk": 1512
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "Shakin' off all that fake things\n고통 뒤에 오는 건 참 달콤해",
+        "romanization": "Shakin' off all that fake things\ngotong dwie oneun geon cham dalkomhae",
+        "english": "Shakin' off all those fake things\nWhat comes after the pain is truly sweet",
+        "startChunk": 1371,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8d0bdfa4-da87-4929-9b01-3885dcd20d3b",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 1522,
+            "endChunk": 1558
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "어제와는 다른 숨, 더 강해진 기분\n누구도 날 꺾을 수 없어",
+        "romanization": "eojewaneun dareun sum, deo ganghaejin gibun\nnugudo nal kkeokkeul su eopseo",
+        "english": "A breath unlike yesterday’s, I feel stronger now.\nNo one can break me.",
+        "startChunk": 1511,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e86de1d1-2261-4268-9ec8-9602473772a9",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 1685,
+            "endChunk": 1809
+        },
+        "language": "Korean",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "Take it off like a snakeskin\n다른 세계에 온 나를 환영해",
+        "romanization": "Take it off like a snakeskin\ndareun segyee on nareul hwanyeonghae",
+        "english": "Take it off like a snakeskin\nI welcome myself to this other world",
+        "startChunk": 1674,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "88a5b7ac-3097-4de1-bc43-24b7af272300",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 1807,
+            "endChunk": 1876
+        },
+        "language": "English",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ah, ah-ah-ah\nAh, ah-ah-ah",
+        "startChunk": 1796,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "e246f116-aae8-4281-afe6-1a25a67d0329",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2116,
+            "endChunk": 2167
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "아직 가뿐하니 난 좀 더 speed it up\n모래 언덕 위를 거칠게 running up",
+        "romanization": "jik gappunhani nan jom deo speed it up\nmorae eondeok wireul geochilge running up",
+        "english": "Still feeling light on my feet, so I’ll speed it up a bit\nCharging roughly up the sand dunes",
+        "startChunk": 2105,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "980f8445-aa50-4fc1-ae16-bc9757f07013",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 2267,
+            "endChunk": 2336
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "부딪혀 나를 시험해 볼 timing\n나의 한계는 아직 미지의 영역임",
+        "romanization": "budichyeo nareul shiheomhae bol timing\nnaye hangyeneun ajik mijiye yeongyeogim",
+        "english": "The right timing to put myself to the test\nmy limits remain an uncharted territory.",
+        "startChunk": 2256,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "045146b8-a779-4fd8-b3b2-97f30476d24d",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2408,
+            "endChunk": 2420
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "I'm just di⁣ving \n끝에 닿을 때까지",
+        "romanization": "I'm just diving\nkkeute daeul ttaekkaji",
+        "english": "I'm just diving\nUntil I reach the end",
+        "startChunk": 2397,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "08487f27-e8a4-4950-98b8-8025dd288345",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 2557,
+            "endChunk": 2571
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "I'm just fly⁣ing\n네가 보고 있는 천장을 난 뚫고 날아가",
+        "romanization": "I'm just flying \nnega bogo inneun cheonjangeul nan ttulko naraga",
+        "english": "I’m just flying\nI’m soaring right through the ceiling you’re looking at",
+        "startChunk": 2546,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b22e6dbc-31b8-4e25-a776-5ee75aa35ec9",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 2731,
+            "endChunk": 2788
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "이 보호막이\n더 이상 필요 없어 난\n안전한 덫을 벗어나\nAnd it's time to",
+        "romanization": "i bohomagi\ndeo isang piryeo eopseo nan\nanjeonhan dacheul beoseona\nAnd it's time to",
+        "english": "I no longer need\nthis protective shield\nI’m breaking free from this safe trap,\nAnd it's time to",
+        "startChunk": 2720,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6b2e518e-b923-4bf1-bf1d-8af95935f73c",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3034,
+            "endChunk": 3162
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Take it off like a snakeskin\n다시 태어난 오늘을 축하해",
+        "romanization": "Take it off like a snakeskin\ndashi taeeonan oneureul chukhahae",
+        "english": "Take it off like a snakeskin\nCelebrate this day, your rebirth.",
+        "startChunk": 3023,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c9e2b5a6-7f4c-47b7-968e-fc87c67babef",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 3182,
+            "endChunk": 3312
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Shakin' off all that fake things\n고통 뒤에 오는 건 참 달콤해",
+        "romanization": "Shakin' off all that fake things\ngotong dwie oneun geon cham dalkomhae",
+        "english": "Shakin' off all those fake things\nWhat comes after the pain is truly sweet",
+        "startChunk": 3171,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "90d312aa-2eaa-4b4c-ad16-f7a60ba25237",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 3320,
+            "endChunk": 3397
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "어제와는 다른 숨, 더 강해진 기분\n누구도 날 꺾을 수 없어",
+        "romanization": "eojewaneun dareun sum, deo ganghaejin gibun\nnugudo nal kkeokkeul su eopseo",
+        "english": "A breath unlike yesterday’s, I feel stronger now.\nNo one can break me.",
+        "startChunk": 3309,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4366b125-d2b8-40f3-a843-10565b246225",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 3484,
+            "endChunk": 3609
+        },
+        "language": "Korean",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "Take it off like a snakeskin\n다른 세계에 온 나를 환영해",
+        "romanization": "Take it off like a snakeskin\ndareun segyee on nareul hwanyeonghae",
+        "english": "Take it off like a snakeskin\nI welcome myself to this other world",
+        "startChunk": 3473,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b665759f-f07f-4dd9-8511-4f4d417bdd0a",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 3683,
+            "endChunk": 3693
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Look, no fear, I shed my skin\nI know I can, I can, eh-eh-eh",
+        "startChunk": 3672,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "58398929-a9e9-4702-801a-4ad0ba11b385",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 3832,
+            "endChunk": 3844
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Look, no fear, I shed my skin\nI know I can, I can, eh-eh-eh",
+        "startChunk": 3821,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "16b346fd-d361-4352-acf4-1f7a79168c00",
+        "linkedLabel": {
+            "member": "Rei",
+            "startChunk": 4052,
+            "endChunk": 4068
+        },
+        "language": "English",
+        "memberName": [
+            "Rei"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I know I can, I can, eh-eh-eh",
+        "startChunk": 4041,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "9734978c-ce03-49e9-a435-65d77029363f",
+        "linkedLabel": {
+            "member": "Gaeul",
+            "startChunk": 4203,
+            "endChunk": 4218
+        },
+        "language": "English",
+        "memberName": [
+            "Gaeul"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "I know I can, I can, eh-eh-eh",
+        "startChunk": 4192,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk",
+        "splitHyphens": true
+    },
+    {
+        "lyricId": "e6cd3629-2e17-47fe-863d-4fbc06843755",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4284,
+            "endChunk": 4416
+        },
+        "language": "English",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Ahh",
+        "startChunk": 4273,
+        "isAdLib": true,
+        "adLibDuration": 160,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5c5cb16b-baba-4e87-a255-48bc6a2ce3a2",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4310,
+            "endChunk": 4436
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "Take it off like a snakeskin\n다시 태어난 오늘을 축하해",
+        "romanization": "Take it off like a snakeskin\ndashi taeeonan oneureul chukhahae",
+        "english": "Take it off like a snakeskin\nCelebrate this day, your rebirth.",
+        "startChunk": 4299,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "75e5aee5-4672-4623-ace4-f3e5e2fb7cce",
+        "linkedLabel": {
+            "member": "Wonyoung",
+            "startChunk": 4457,
+            "endChunk": 4506
+        },
+        "language": "English",
+        "memberName": [
+            "Wonyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Shakin' off all those fake things",
+        "startChunk": 4446,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "939e33ef-40fb-4d61-9bbd-b746bee635e7",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4506,
+            "endChunk": 4586
+        },
+        "language": "Korean",
+        "memberName": [
+            "Wonyoung",
+            "Yujin"
+        ],
+        "korean": "고통 뒤에| 오는 건 참 달콤해",
+        "romanization": "gotong dwie oneun geon cham dalkomhae",
+        "english": "What comes| after the pain is truly sweet",
+        "startChunk": 4495,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "20d666c6-5792-428a-911d-909872599a61",
+        "linkedLabel": {
+            "member": "Liz",
+            "startChunk": 4595,
+            "endChunk": 4673
+        },
+        "language": "Korean",
+        "memberName": [
+            "Liz"
+        ],
+        "korean": "어제와는 다른 숨, 더 강해진 기분\n누구도 날 꺾을 수 없어",
+        "romanization": "eojewaneun dareun sum, deo ganghaejin gibun\nnugudo nal kkeokkeul su eopseo",
+        "english": "A breath unlike yesterday’s, I feel stronger now.\nNo one can break me.",
+        "startChunk": 4584,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "27d7a24d-d0ce-4744-8510-82967fa0fe6f",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4611,
+            "endChunk": 4634
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "다른 숨",
+        "romanization": "dareun sum",
+        "english": "Different breath",
+        "startChunk": 4600,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1154056c-0466-4b73-bf2b-5985aca54669",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4647,
+            "endChunk": 4678
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "진 기분",
+        "romanization": "jin gibun",
+        "english": "A lost feeling",
+        "startChunk": 4636,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "015c1fa0-eac1-49bc-a0c2-0940a07efa91",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4723,
+            "endChunk": 4756
+        },
+        "language": "Korean",
+        "memberName": [
+            "Yujin"
+        ],
+        "korean": "없어",
+        "romanization": "eopseo",
+        "english": "Nothing",
+        "startChunk": 4712,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "74aaf0e9-fe03-4420-ab6d-296e674bbf50",
+        "linkedLabel": {
+            "member": "Leeseo",
+            "startChunk": 4759,
+            "endChunk": 4807
+        },
+        "language": "English",
+        "memberName": [
+            "Leeseo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Take it off like a snakeskin",
+        "startChunk": 4748,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e1ce4641-e216-497c-9aa1-edf2f950afd3",
+        "linkedLabel": {
+            "member": "Yujin",
+            "startChunk": 4807,
+            "endChunk": 4887
+        },
+        "language": "Korean",
+        "memberName": [
+            "Leeseo",
+            "Yujin"
+        ],
+        "korean": "다른 세계|에 온 나를 환영해",
+        "romanization": "dareun segyee on nareul hwanyeonghae",
+        "english": "I welcome |myself to this other world",
+        "startChunk": 4796,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

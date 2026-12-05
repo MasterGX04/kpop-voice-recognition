@@ -1,0 +1,843 @@
+[
+    {
+        "lyricId": "aa2385c8-c497-4a9b-b2c1-18dfeeb87ef2",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 283,
+            "endChunk": 300
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "今夜月は赤い \nAh ah 不思議な夜",
+        "romanization": "konya tsuki wa akai \nAh ah fushigi na yoru",
+        "english": "Tonight, the moon is red \nAh ah, it's a mysterious night",
+        "startChunk": 272,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "677d7f6c-819e-423a-9e40-b82fe9a8d45b",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 389,
+            "endChunk": 440
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "会ってた時の余韻\n忘れたくない Hah",
+        "romanization": "atteta toki no yoin\nwasuretaku nai Hah",
+        "english": "I don’t wanna forget \nthe lingering memory of the first time we met",
+        "startChunk": 378,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "14ef15f2-f5e6-415e-9b55-0fe97df5f781",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 506,
+            "endChunk": 525
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "急に近づいて見つめるから",
+        "romanization": "kyū ni chikazui te mitsumeru kara",
+        "english": "Suddenly we get closer, fixing your gaze on me",
+        "startChunk": 495,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0037682d-cef1-4a57-9c3c-e237f3236877",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 613,
+            "endChunk": 687
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "体中が熱くなってた No way",
+        "romanization": "karadachū ga atsuku natte ta No way",
+        "english": "My whole body became hot, no way",
+        "startChunk": 602,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "48ab1bf2-f7e1-4b2a-8d64-a6ebbc728a13",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 739,
+            "endChunk": 773
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "ため息ばかりで\n乱されてるまだ",
+        "romanization": "tameiki bakari de\nmidasa re teru mada",
+        "english": "Full of sighs\nStill being thrown off",
+        "startChunk": 728,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f0b9823a-7069-48f3-9966-9b7f9ff7f9ab",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 837,
+            "endChunk": 954
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "時間戻してたい Midnight\n眠れないほど叩く鼓動",
+        "romanization": "jikan modoshi te tai Midnight\nnemure nai hodo tataku kodō",
+        "english": "Want to turn back time, midnight\nMy heart is beating so hard I can’t sleep",
+        "startChunk": 826,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "12519a39-d01d-4e54-83e0-da078d01d7a7",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 954,
+            "endChunk": 1067
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "あの瞬間で時を止めてたい",
+        "romanization": "ano shunkan de toki o tome te tai",
+        "english": "I want to stop time at that very moment",
+        "startChunk": 943,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d42afed6-5c95-48cb-9b7a-0f23400995a1",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 1068,
+            "endChunk": 1092
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "ふたつの影重なるまで",
+        "romanization": "futa tsu no kage kasanaru made",
+        "english": "Until the two shadows overlap",
+        "startChunk": 1057,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "2fd5609d-4b61-4b5d-8553-0cb87369b18f",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 1117,
+            "endChunk": 1172
+        },
+        "language": "English",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Straw⁣berry Moon⁣light",
+        "startChunk": 1106,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c1aba411-e6bd-48f1-9572-f1b7ea65febc",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 1172,
+            "endChunk": 1207
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "Wishing moon 叶えてよこの恋を\nAddicted to you",
+        "romanization": "Wishing moon kanae te yo kono koi o\nAddicted to you",
+        "english": "Wishing moon, make this love come true\nAddicted to you",
+        "startChunk": 1161,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c6eb78d1-9bbb-47ef-8ac9-43dec1b9d936",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 1286,
+            "endChunk": 1342
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "髪も指先も",
+        "romanization": "kami mo yubisaki mo",
+        "english": "Your hair, your fingertips",
+        "startChunk": 1275,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "65283a04-87a5-4bee-8846-44c2abcd90b0",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 1342,
+            "endChunk": 1395
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "あなたを意識してる",
+        "romanization": "anata o ishiki shi teru",
+        "english": "I’m sensing you",
+        "startChunk": 1331,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5fd78ad8-d89c-4b67-8182-93ea85b3b2b6",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 1397,
+            "endChunk": 1434
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "心の全ては見せないわ\nCuz I know that",
+        "romanization": "kokoro no subete wa mise nai wa\nCuz I know that",
+        "english": "I won’t show you my entire heart\nCuz I know that",
+        "startChunk": 1386,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d05d0543-2608-4000-99b0-da9345e35d7f",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 1510,
+            "endChunk": 1568
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "明日また会える?って",
+        "romanization": "ashita mata aeru? tte",
+        "english": "\"We’ll meet again tomorrow\"",
+        "startChunk": 1499,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "71c40d55-3e6a-4c85-9c70-62f65584d780",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 1566,
+            "endChunk": 1621
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "言いかけてやめたの",
+        "romanization": "īkake te yame ta no",
+        "english": "You were about to say that, but stopped midway",
+        "startChunk": 1555,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8aaf275e-9e4c-4b94-b3a3-ea4493e61735",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 1622,
+            "endChunk": 1700
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon",
+            "Momo"
+        ],
+        "korean": "追いかけたら||夢中でただ夢中で\n逃げるでしょ?||恋はいつでも",
+        "romanization": "oikake tara muchū de tada muchū de\nnigeru desho? koi wa itsu de mo",
+        "english": "If you were chasing after me,| In a trance, in a trance\nYou’ll run away, right? | Love is always that way",
+        "startChunk": 1611,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b5659ffa-9dda-4e4d-9897-43583bb13299",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 1845,
+            "endChunk": 1891
+        },
+        "language": "English",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Let me know\nHey, won’t you let me know",
+        "startChunk": 1834,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "1a89d1bc-6b68-4c2d-ab6a-fa39064004ed",
+        "linkedLabel": {
+            "member": "Dahyun",
+            "startChunk": 1891,
+            "endChunk": 1951
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Dahyun"
+        ],
+        "korean": "帰り際した Hug\nWhat are you thinking now?",
+        "romanization": "kaerigiwa shi ta Hug\nWhat are you thinking now?",
+        "english": "The hug when we have to leave\nWhat are you thinking now?",
+        "startChunk": 1880,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b1a9c983-e166-4ab8-9ea9-cdd991cae0f0",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 1956,
+            "endChunk": 2010
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "探して見つけて二人の Hide and seek",
+        "romanization": "sagashi te mitsuke te futari no Hide and seek",
+        "english": "Searching and looking for each other, our Hide & seek",
+        "startChunk": 1945,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f56b7618-ae1f-4f34-b966-6a6aee9f51eb",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 2077,
+            "endChunk": 2094
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "何度傷ついてもまた恋する",
+        "romanization": "nan do kizutsui te mo mata koi suru",
+        "english": "No matter how many times I’m hurt, I fall in love again",
+        "startChunk": 2066,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "18202dc7-4e7e-4e14-a6b8-9311bf6a9ebf",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 2183,
+            "endChunk": 2256
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "綺麗な花に生まれ変わって Oh mind",
+        "romanization": "kirē na hana ni umarekawatte Oh mind",
+        "english": "I want to be reborn as a pretty flower, oh mind",
+        "startChunk": 2172,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "62ed49d6-d0cc-48c9-b8cd-b24319d34976",
+        "linkedLabel": {
+            "member": "Momo",
+            "startChunk": 2308,
+            "endChunk": 2345
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Momo"
+        ],
+        "korean": "冷たくされたり\n優しくされたり",
+        "romanization": "tsumetaku sa re tari\nyasashiku sa re tari",
+        "english": "Being treated coldly\nAnd then being treated kindly",
+        "startChunk": 2297,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "31c616f1-e9f7-44bd-b472-bca79ec3d412",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 2406,
+            "endChunk": 2522
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung"
+        ],
+        "korean": "掴みきれないの You are…\nもどかしい距離飛び越えて",
+        "romanization": "tsukami kire nai no You are…\nmodokashī kyori tobikoe te",
+        "english": "I can’t seem to catch hold of you, you are…\nGetting over this frustrating distance",
+        "startChunk": 2395,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f8c92c45-b1e2-4ba5-97ed-f4defa983eed",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 2525,
+            "endChunk": 2635
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "あの瞬間が始まりだから",
+        "romanization": "ano shunkan ga hajimari da kara",
+        "english": "Because that moment is the beginning",
+        "startChunk": 2514,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fdb24170-4f19-4cc7-a32b-6d49e7327d00",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 2638,
+            "endChunk": 2663
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "愛し方を教えて今",
+        "romanization": "aishi kata o oshie te ima",
+        "english": "Now, teach me how to love you",
+        "startChunk": 2627,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "44460524-c87d-4e81-8ddb-07536058f746",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 2686,
+            "endChunk": 2742
+        },
+        "language": "English",
+        "memberName": [
+            "Jeongyeon"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Straw⁣berry Moon⁣light",
+        "startChunk": 2675,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "a0530922-ea08-4a99-8f63-90fc62b0aa45",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 2742,
+            "endChunk": 2780
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "Wishing moon 叶えるわこの恋を\n予言なら",
+        "romanization": "Wishing moon kanaeru wa kono koi o\nyogen nara",
+        "english": "Wishing moon, I’ll make this love come true\nIf I have to make a prediction",
+        "startChunk": 2731,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0f33eb17-45d7-43fa-82af-6297087b326e",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 2856,
+            "endChunk": 2914
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "明日の私は",
+        "romanization": "ashita no watashi wa",
+        "english": "The me from tomorrow…",
+        "startChunk": 2845,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "147b7bf2-600b-4d15-97d9-4fa3e117b285",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 2911,
+            "endChunk": 2966
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "あなたに会いに走る",
+        "romanization": "anata ni ai ni hashiru",
+        "english": "Will rush to meet you",
+        "startChunk": 2900,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6a0b24b5-2190-4095-815a-f4696eed9ef5",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 2967,
+            "endChunk": 3057
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "心に火をつけてしまった\nYou don’t know me",
+        "romanization": "kokoro ni hi o tsuke te shimatta\nYou don’t know me",
+        "english": "You’ve sparked a fire in my heart\nYou don’t know me",
+        "startChunk": 2956,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "76e5c7c6-722a-4d4a-a51e-2ae1ae180c8e",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 3081,
+            "endChunk": 3138
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina",
+            "Sana"
+        ],
+        "korean": "早く見抜いてよ||危険な恋の炎",
+        "romanization": "hayaku minui te yo kiken na koi no honō",
+        "english": "See through the flames|| of this dangerous love quickly",
+        "startChunk": 3070,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "35d038a2-7d07-4c6a-9a57-afd382c73d94",
+        "linkedLabel": {
+            "member": "Chaeyoung",
+            "startChunk": 3192,
+            "endChunk": 3263
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Chaeyoung",
+            "Dahyun"
+        ],
+        "korean": "追いかけてる||夢中でただ夢中で\n気づいたら||あなたしかいない",
+        "romanization": "oikake teru muchū de tada muchū de\nkizui tara anata shika i nai",
+        "english": "I’m chasing after you, ||in a trance, in a trance\nWhen I realized, ||no one but you are here",
+        "startChunk": 3181,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6f708813-cd63-44d2-b7c2-8af742d04000",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 3442,
+            "endChunk": 3495
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "You’re special to me, only you are seen\n出会えたことで変わるの",
+        "romanization": "You’re special to me, only you are seen\ndeae ta koto de kawaru no",
+        "english": "You’re special to me, only you are seen\nWill it change because we met?",
+        "startChunk": 3431,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "9f49892f-a3df-47b9-bbbe-abff9a949089",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 3669,
+            "endChunk": 3719
+        },
+        "language": "English",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Oh, my destiny\nAll I need is you\nAll I need is you",
+        "startChunk": 3658,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "94b9a95e-4779-4101-a738-7e041ba0b04f",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 3835,
+            "endChunk": 3958
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "側にいて",
+        "romanization": "gawa ni i te",
+        "english": "To stay by my side",
+        "startChunk": 3824,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "31671b47-9c1c-46c2-97fd-6fdd30e96ed0",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 3863,
+            "endChunk": 3901
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "Wishing moon 叶えるわこの恋を\n予言なら",
+        "romanization": "Wishing moon kanaeru wa kono koi o\nyogen nara",
+        "english": "Wishing moon, I’ll make this love come true\nIf I have to make a prediction",
+        "startChunk": 3852,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "936996aa-3435-49bc-ae56-1c548ed90f01",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 3976,
+            "endChunk": 4035
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "明日の私は",
+        "romanization": "ashita no watashi wa",
+        "english": "The me from tomorrow…",
+        "startChunk": 3965,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "45759813-e164-4383-a2b2-69d82f5be145",
+        "linkedLabel": {
+            "member": "Nayeon",
+            "startChunk": 4033,
+            "endChunk": 4087
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Nayeon"
+        ],
+        "korean": "あなたに会いに走る",
+        "romanization": "anata ni ai ni hashiru",
+        "english": "Will rush to meet you",
+        "startChunk": 4022,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b66b5c91-d75b-419c-a9ff-2e708922bd27",
+        "linkedLabel": {
+            "member": "Sana",
+            "startChunk": 4088,
+            "endChunk": 4179
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Sana"
+        ],
+        "korean": "心に火をつけてしまった\nYou don’t know me",
+        "romanization": "kokoro ni hi o tsuke te shimatta\nYou don’t know me",
+        "english": "You’ve sparked a fire in my heart\nYou don’t know me",
+        "startChunk": 4077,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "15d4302b-6546-46f1-9612-8c96d83bc8f2",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 4201,
+            "endChunk": 4260
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina",
+            "Sana"
+        ],
+        "korean": "早く見抜いてよ||危険な恋の炎",
+        "romanization": "hayaku minui te yo kiken na koi no honō",
+        "english": "See through the flames|| of this dangerous love quickly",
+        "startChunk": 4190,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "f260e85a-7216-46b9-9422-7c6d441bdfd6",
+        "linkedLabel": {
+            "member": "Jeongyeon",
+            "startChunk": 4313,
+            "endChunk": 4384
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jeongyeon",
+            "Momo"
+        ],
+        "korean": "追いかけてる||夢中でただ夢中で\n気づいたら||あなたしかいない",
+        "romanization": "oikake teru muchū de tada muchū de\nkizui tara anata shika i nai",
+        "english": "I’m chasing after you, ||in a trance, in a trance\nWhen I realized, ||no one but you are here",
+        "startChunk": 4302,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e2a6b305-9cfd-47be-9614-e2201388cc7f",
+        "linkedLabel": {
+            "member": "Jihyo",
+            "startChunk": 4537,
+            "endChunk": 4572
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jihyo"
+        ],
+        "korean": "Wishing moon 叶えるわこの恋を\n予言なら",
+        "romanization": "Wishing moon kanaeru wa kono koi o\nyogen nara",
+        "english": "Wishing moon, I’ll make this love come true\nIf I have to make a prediction",
+        "startChunk": 4526,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "79552666-b96f-4845-a610-3b9a7d40933f",
+        "linkedLabel": {
+            "member": "Tzuyu",
+            "startChunk": 4650,
+            "endChunk": 4708
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Tzuyu"
+        ],
+        "korean": "明日の私は",
+        "romanization": "ashita no watashi wa",
+        "english": "The me from tomorrow…",
+        "startChunk": 4639,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e2667cf1-78d1-44ec-a576-ba3dc99cf02d",
+        "linkedLabel": {
+            "member": "Mina",
+            "startChunk": 4713,
+            "endChunk": 4761
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Mina"
+        ],
+        "korean": "愛を手にしてる",
+        "romanization": "ai o te ni shiteru",
+        "english": "Will have this love in her hands",
+        "startChunk": 4702,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

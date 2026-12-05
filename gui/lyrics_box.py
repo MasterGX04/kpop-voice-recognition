@@ -1,10 +1,23 @@
 from PIL import Image, ImageTk
 import tkinter as tk
 import bisect
+import re
 import tkinter.font as tkfont
 
 from core.line_timing import karaokeUnits
-from core.lyric_text import stripForDisplay, stripAll
+from core.lyric_text import stripForDisplay as _stripForDisplay, stripAll
+
+# The lyric font (Pretendard, a Korean font) draws curly quotes full-width, so "We’ll" shows as "We’ ll". Straight
+# apostrophes are the same width in every font; one character for one, so no position or length changes.
+_STRAIGHT_QUOTES = str.maketrans({"’": "'", "‘": "'", "`": "'"})
+
+
+def straightQuotes(text):
+    return text.translate(_STRAIGHT_QUOTES)
+
+
+def stripForDisplay(text):
+    return straightQuotes(_stripForDisplay(text))
 
 LYRIC_ENTRANCE_ANIMATION_CHUNKS = 9   # entrance/push-down animation length, in 40ms chunks
 LYRIC_LEAD_BUFFER_CHUNKS = 2
@@ -57,11 +70,19 @@ class LyricBox:
         self._photoRefByItemId = {}
         
         # Assign colors for each member if multiple
-        if isinstance(memberNames, list):
-            self.memberColors = [parent.getMemberColor(name, forLyrics=True) for name in memberNames]
-        else:
-            self.memberColors = [parent.getMemberColor(memberNames, forLyrics=True)]
-        
+        names = memberNames if isinstance(memberNames, list) else [memberNames]
+        # "All" / Gang Vocal (and any name that is not a group member) has no member colour: getMemberColor returns None.
+        # A None fill still draws (Tk default black) but crashes _karaokeColor's winfo_rgb the moment a word must be
+        # dimmed - i.e. on every seek backwards - so give those lines an explicit black, as the lyric editor does.
+        self.memberColors = [parent.getMemberColor(name, forLyrics=True) or "#000000" for name in names]
+        # "All" / Gang Vocal: the whole group sings, so the words take the members' colours in turn instead of black.
+        self.cycleColors = False
+        if len(names) == 1 and names[0] in ("All", "Gang Vocal"):
+            groupColors = [c for c in (parent.getMemberColor(m["name"], forLyrics=True) for m in getattr(parent, "members", []))
+                           if c]
+            if len(groupColors) > 1:
+                self.memberColors, self.cycleColors = groupColors, True
+
         self.startY = -self.totalHeight
         self.endY = self._pxY(5)
         self.baseFontSizePx = 30
@@ -379,7 +400,7 @@ class LyricBox:
                     tid = self.canvas.create_text(
                         anchorX,
                         currentY,
-                        text=line,
+                        text=straightQuotes(line),
                         font=self.font,         # normal font
                         fill="grey",
                         anchor="ne",
@@ -400,7 +421,7 @@ class LyricBox:
                     tid = self.canvas.create_text(
                         anchorX,
                         currentY,
-                        text=line,
+                        text=straightQuotes(line),
                         font=fontToUse,
                         fill=self.memberColors[0],
                         anchor="ne",
@@ -677,7 +698,7 @@ class LyricBox:
                 textX, curY,
                 text=singleName,
                 font=self.boldFont,
-                fill=self.memberColors[0],
+                fill="#000000" if self.cycleColors else self.memberColors[0],
                 anchor="nw",
                 state="normal"
             )
@@ -704,7 +725,7 @@ class LyricBox:
                 if line.strip():
                     lineId = self.canvas.create_text(
                         textX, curY,
-                        text=line,
+                        text=straightQuotes(line),
                         font=self.font,
                         fill="grey",
                         anchor="nw",
@@ -853,9 +874,15 @@ class LyricBox:
                     cuts.add(c)
         cuts = sorted(cuts)
         measure = self._measureFont(font)
+        ranks = {}
+        colorIndex = 0
         for a, b in zip(cuts, cuts[1:]):
             unitIndex = next((w for sa, sb, w in segments if sa <= base + a < sb), None)
-            colorIndex = sum(1 for bar in bars if bar <= a)
+            if self.cycleColors:
+                if unitIndex is not None:                  # gaps keep the colour of the word before them
+                    colorIndex = ranks.setdefault(unitIndex, len(ranks)) % len(self.memberColors)
+            else:
+                colorIndex = sum(1 for bar in bars if bar <= a)
             itemX = x + measure.measure(plain[:a])
             textId = self.canvas.create_text(
                 itemX, y, text=plain[a:b], font=font,
@@ -907,6 +934,9 @@ class LyricBox:
         """
         if karaoke and self._createKaraokeText(x, y, text, font, colors, anchor):
             return
+        if self.cycleColors:
+            self._createCycledText(x, y, stripForDisplay(text).replace("|", ""), font, colors, anchor)
+            return
         parts = stripForDisplay(text).split("|")  # Split text at '|' (the invisible pause marker never draws)
         textX = x
         colorIndex = 0  # Start with the first member's color
@@ -933,6 +963,23 @@ class LyricBox:
             if colorIndex < len(colors) - 1:
                 colorIndex += 1
     
+    def _createCycledText(self, x, y, text, font, colors, anchor):
+        """Plain (non-karaoke) drawing of an "All" line: one item per word, each in the next member colour. Each item
+        sits at font.measure(text before it), like the karaoke items."""
+        measure = self._measureFont(font)
+        position, word = 0, 0
+        for piece in re.split(r"(\s+)", text):
+            if piece and not piece.isspace():
+                itemX = x + measure.measure(text[:position])
+                textId = self.canvas.create_text(itemX, y, text=piece, font=font, fill=colors[word % len(colors)],
+                                                 anchor=anchor, state="normal")
+                self.canvas.addtag_withtag("lyrics", textId)
+                self.textItems.append(textId)
+                self.textOnlyItems.append(textId)
+                self._storeOffset(textId, itemX, y)
+                word += 1
+            position += len(piece)
+
     def _getItemHeight(self, itemId):
         """Calculate the height of a canvas item."""
         bbox = self.canvas.bbox(itemId)

@@ -194,9 +194,22 @@ def isEntirelyEnglish(text: str) -> bool:
     return _NON_LATIN_LETTER.search(text) is None
 
 
+# The occurrence group of text pasted from a magazine / manga / book (core/vocab_store_ja.READING_GROUP; repeated here so this
+# module stays free of the database layer). For it the grader is told the text is prose or dialogue, not a lyric.
+READING_GROUP = "Reading"
+
+
+def _isReading(context) -> bool:
+    return (context or {}).get("group") == READING_GROUP
+
+
 def _contextNote(context) -> str:
     """One line naming the song, so the grader can judge who is probably speaking to whom."""
     context = context or {}
+    if _isReading(context):
+        source = (context.get("song") or "").strip()
+        note = f'Source: "{source}"' if source else "Source: unknown"
+        return note + " (reading material: a magazine, manga or book - narration, dialogue or ordinary prose, not a song)."
     song, group = (context.get("song") or "").strip(), (context.get("group") or "").strip()
     singers = [s for s in (context.get("singers") or []) if s]
     if not (song or group):
@@ -219,14 +232,24 @@ def buildGradePrompt(text: str, language: str, chunks: list, answer: str, contex
         if english else f"No part of the line is already English; all of it is {language}."
     )
     split = "\n".join(_chunkLine(c) for c in chunks) if chunks else "(not available)"
-    return (
-        f"You are a direct, honest teacher grading a learner's English translation of one {language} song "
-        "lyric line. The learner does not see the answer until you grade, so be precise and useful.\n\n"
-        f"Lyric line:\n{text}\n\n"
-        f"{_contextNote(context)} Use what you reliably know about this group and song (who is singing, who "
-        "is being addressed, the mood) only as a hint about which readings are plausible, and never invent "
-        "facts you are unsure of. The likeliest reading is NOT the only acceptable one: a different plausible "
-        "reading is still correct.\n"
+    if _isReading(context):
+        intro = (f"You are a direct, honest teacher grading a learner's English translation of one {language} passage from "
+                 "reading material (a magazine, manga or book). The learner does not see the answer until you grade, so be "
+                 "precise and useful.\n\n"
+                 f"Text:\n{text}\n\n")
+        hint = (f"{_contextNote(context)} Use the source only as a hint about register (casual speech, a credit line, a "
+                "headline, narration) and who is probably speaking, and never invent facts you are unsure of. The likeliest "
+                "reading is NOT the only acceptable one: a different plausible reading is still correct.\n")
+    else:
+        intro = (f"You are a direct, honest teacher grading a learner's English translation of one {language} song "
+                 "lyric line. The learner does not see the answer until you grade, so be precise and useful.\n\n"
+                 f"Lyric line:\n{text}\n\n")
+        hint = (f"{_contextNote(context)} Use what you reliably know about this group and song (who is singing, who "
+                "is being addressed, the mood) only as a hint about which readings are plausible, and never invent "
+                "facts you are unsure of. The likeliest reading is NOT the only acceptable one: a different plausible "
+                "reading is still correct.\n")
+    prompt = (
+        intro + hint +
         f"{englishNote}\n\n"
         "A morphological analyzer split the line like this (trust the split; glosses are dictionary-level):\n"
         f"{split}\n\n"
@@ -273,6 +296,11 @@ def buildGradePrompt(text: str, language: str, chunks: list, answer: str, contex
         "a valid alternative reading (naming the other reading). Deduct only for gibberish, contradicting the "
         "text, ignoring a clearly written word, or a grammar mistake that changes the meaning.\n"
         "- A related but wrong noun (e.g. flowers for petals) costs only a little (about 0.3-0.5).\n"
+        "Only criticise what is literally in the learner's text between <<< and >>>. Never claim they used "
+        "punctuation, a line break, a clause split or any word that is not there - quote their exact words when "
+        "you fault structure. The lyric text itself may contain typos or OCR/transcription errors (a stray kanji "
+        "or half-word that is not real " + language + "): if a fragment does not parse, say it looks garbled, "
+        "grade the rest, and never build a grammar explanation (e.g. a particle or conjunction) on a guess about it.\n"
         "Tone: be direct and specific. No flattery - never open with 'great job' or similar. `got_right` may "
         "only list real translation successes (a particle, ending, word or nuance the learner actually rendered "
         "correctly), never something trivially copied, and never something you also list under `missed`. "
@@ -287,6 +315,10 @@ def buildGradePrompt(text: str, language: str, chunks: list, answer: str, contex
         "In `feedback` say what to fix and why, naming the grammar point (e.g. 'なくて = negative te-form'). "
         "Keep `got_right` and `missed` to short phrases, empty lists when there is nothing to say."
     )
+    if _isReading(context):     # the shared rules say "song"/"lyric"; for prose they mean the source
+        prompt = (prompt.replace("this song's context", "this context").replace("the song context", "the source")
+                  .replace("song context", "source").replace("lyric line", "line").replace("The lyric text", "The text"))
+    return prompt
 
 
 def gradeTranslation(text: str, language: str, answer: str, chunks: list = None, client=None,

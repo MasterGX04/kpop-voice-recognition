@@ -32,7 +32,8 @@
                 "albumArtCachePath": "member_images\\IVE\\_album_art\\ive_switch.png",
                 "albumArtUrl": "",
                 "songs": [
-                    "Accendio"
+                    "Accendio",
+                    "Summer Festa"
                 ]
             },
             "ive_empathy": {
@@ -99,11 +100,15 @@
             },
             "looks_can_killl": {
                 "displayName": "Looks Can Killl",
-                "albumArtCachePath": "",
+                "albumArtCachePath": "member_images\\IVE\\_album_art\\looks_can_killl.png",
                 "albumArtUrl": "",
                 "songs": [
-                    "Summer Festa",
-                    "Looks Can Kill"
+                    "Looks Can Kill",
+                    "SNAKESKIN",
+                    "Mirror Mirror",
+                    "Glow Motion",
+                    "Girls Girls Girls",
+                    "CRUMBS"
                 ]
             }
         },
@@ -136,8 +141,13 @@
             "Super ICY[Leeseo]": "revive",
             "Unreal[Liz]": "revive",
             "Baddie": "i_ve_mine",
-            "Summer Festa": "looks_can_killl",
-            "Looks Can Kill": "looks_can_killl"
+            "Summer Festa": "ive_switch",
+            "Looks Can Kill": "looks_can_killl",
+            "SNAKESKIN": "looks_can_killl",
+            "Mirror Mirror": "looks_can_killl",
+            "Glow Motion": "looks_can_killl",
+            "Girls Girls Girls": "looks_can_killl",
+            "CRUMBS": "looks_can_killl"
         },
         "defaultAlbumId": "ive_switch"
     },
@@ -261,7 +271,8 @@
                 "albumArtCachePath": "member_images\\BTS\\_album_art\\skool_luv_affair.png",
                 "albumArtUrl": "",
                 "songs": [
-                    "Just One Day"
+                    "Just One Day",
+                    "Boy In Luv (Japanese Ver.)"
                 ]
             },
             "dark_and_wild": {
@@ -269,7 +280,8 @@
                 "albumArtCachePath": "member_images\\BTS\\_album_art\\dark_and_wild.png",
                 "albumArtUrl": "",
                 "songs": [
-                    "Danger"
+                    "Danger",
+                    "WAKE UP"
                 ]
             },
             "the_most_beautiful_moment_in_life_part_2": {
@@ -372,7 +384,9 @@
             "Film out": "be",
             "For You": "wings",
             "Lights": "map_of_the_soul",
-            "Boy With Luv (Japanese ver.)": "map_of_the_soul"
+            "Boy With Luv (Japanese ver.)": "map_of_the_soul",
+            "Boy In Luv (Japanese Ver.)": "skool_luv_affair",
+            "WAKE UP": "dark_and_wild"
         },
         "defaultAlbumId": "love_yourself_tear"
     },

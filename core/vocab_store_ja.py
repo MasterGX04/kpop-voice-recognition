@@ -12,6 +12,11 @@ from core.kanji_reference import _containsKanji
 from core.vocab_store import now
 
 
+# The occurrence group for sentences pasted from reading material - magazines, manga, books, web (core/text_store.py);
+# its "song" is the source (e.g. "Manga: Title vol 3", "Magazine Oct 2026").
+READING_GROUP = "Reading"
+
+
 def _cognateColumns(entry: dict):
     cognate = entry.get("chineseCognate")
     if not cognate:
@@ -104,9 +109,9 @@ def upsertVocab(entry: dict, conn=None):
 
             conn.execute(
                 """INSERT INTO srs_card_ja (
-                       vocab_ja_id, meaning_due_ts, reading_due_ts, cloze_due_ts
-                   ) VALUES (?, ?, ?, ?)""",
-                (vocabId, ts, ts, ts),
+                       vocab_ja_id, reading_due_ts, cloze_due_ts
+                   ) VALUES (?, ?, ?)""",
+                (vocabId, ts, ts),
             )
 
         if ownConn:
@@ -156,7 +161,7 @@ def addOccurrence(vocab_id: int, group: str, song: str, singer_names, lyric_line
 
 
 def submitReview(vocab_id: int, track: str, rating: str, nowTs=None, durationMs=None):
-    """track is "meaning" | "reading" | "cloze"; rating is "again" | "hard" | "good" | "easy"."""
+    """track is "reading" | "cloze" (Japanese has no Meaning track); rating is "again" | "hard" | "good" | "easy"."""
     conn = getConnection()
     try:
         vocab_store.submitReview(conn, "srs_card_ja", "vocab_ja_id", "ja", vocab_id, track,
@@ -178,9 +183,9 @@ def previewIntervals(vocab_id: int, track: str, nowTs=None):
 _CARD_COLUMNS = (
     "v.id, v.lemma, v.lemma_reading, v.surface, v.category, v.meaning_json, "
     "v.cognate_form, v.cognate_pinyin, v.cognate_gloss_json, v.mnemonic_pinyin_json, "
-    "(SELECT s.meaning_suspended AND s.reading_suspended AND s.cloze_suspended "
+    "(SELECT s.reading_suspended AND s.cloze_suspended "
     "FROM srs_card_ja s WHERE s.vocab_ja_id = v.id), "
-    f"(SELECT {vocab_store.knownSql('s')} FROM srs_card_ja s WHERE s.vocab_ja_id = v.id)"
+    f"(SELECT {vocab_store.knownSql('s', vocab_store.JA_TRACKS)} FROM srs_card_ja s WHERE s.vocab_ja_id = v.id)"
 )
 
 
@@ -204,6 +209,7 @@ def _cardById(conn, vocabId):
 def getDueCards(track: str, limit: int = 20) -> list:
     conn = getConnection()
     try:
+        vocab_store._checkTrack(track, "srs_card_ja")
         dueCol = f"{track}_due_ts"
         rows = conn.execute(
             f"""SELECT {_CARD_COLUMNS}
@@ -359,19 +365,23 @@ def getOccurrences(vocab_id: int, limit: int = 5, group=None, song=None) -> list
     """`group`/`song` (both) narrow to one song's occurrences, in lyric order."""
     conn = getConnection()
     try:
-        where, args, order = "vocab_ja_id = ?", [vocab_id], ""
+        # Song lines come before reading sentences: a card from pasted text has no audio, so once a lyric with the word is
+        # added, that lyric (singer, timing, play button) becomes the line the card shows - the pasted sentence stays
+        # as a further occurrence.
+        where, args, order = "vocab_ja_id = ?", [vocab_id], f"ORDER BY (group_name = '{READING_GROUP}'), id"
         if group is not None and song is not None:
             where += " AND group_name = ? AND song_title = ?"
             args += [group, song]
             order = "ORDER BY start_chunk, id"
         rows = conn.execute(
-            f"""SELECT group_name, song_title, singer_names_json, lyric_line, start_chunk, end_chunk, lyric_id
+            f"""SELECT group_name, song_title, singer_names_json, lyric_line, start_chunk, end_chunk, lyric_id,
+                      (SELECT english FROM sentence_translation t WHERE t.lyric_id = vocab_occurrence_ja.lyric_id)
                FROM vocab_occurrence_ja WHERE {where} {order} LIMIT ?""",
             (*args, limit),
         ).fetchall()
         return [
             {"group": r[0], "song": r[1], "singers": json.loads(r[2]) if r[2] else [],
-             "lyricLine": r[3], "startChunk": r[4], "endChunk": r[5], "lyricId": r[6]}
+             "lyricLine": r[3], "startChunk": r[4], "endChunk": r[5], "lyricId": r[6], "translation": r[7]}
             for r in rows
         ]
     finally:

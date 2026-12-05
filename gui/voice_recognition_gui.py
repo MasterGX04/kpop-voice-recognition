@@ -234,7 +234,7 @@ class VoiceTrainerGUI:
         # tk.Button(bottomFrame, text="Extract Member Vocals", command=self.combineAllVocalsFromGroup).pack(side=tk.LEFT, padx=10)
         
         self.statusVar = tk.StringVar(
-            value="Tip: right-click a singer’s image to set a custom image URL (.png/.jpg)."
+            value="Tip: right-click a singer’s image to set a custom image URL (any image format)."
         )
         statusFrame = tk.Frame(self.root)
         statusFrame.pack(fill="x", padx=10, pady=(0, 8))
@@ -501,14 +501,34 @@ class VoiceTrainerGUI:
         if hasattr(self, "statusLabel") and self.statusLabel:
             self.statusLabel.configure(fg=("red" if isError else "gray"))
             
-    def _isAllowedImagePathOrUrl(self, s: str) -> bool:
-        # accepts .png/.jpg/.jpeg (either local path or URL path)
+    IMAGE_FORMAT_HINT = "any common image format (PNG, JPEG, WebP, GIF, BMP, TIFF, ICO...)"
+
+    @staticmethod
+    def _hasTransparency(img: Image.Image) -> bool:
+        return img.mode in ("RGBA", "LA", "PA") or (img.mode == "P" and "transparency" in img.info)
+
+    def _saveImageToCache(self, img: Image.Image, cachePathFor) -> str:
+        """Write a decoded image into the cache and return its path. The type of the source file or URL does not matter
+        (Pillow identifies it by content: URLs like .../image?id=7 or .webp/.gif/.bmp all work): what is stored is a
+        PNG when the picture has transparency, else a JPEG. `cachePathFor(ext)` gives the destination path; the
+        sibling of the other extension is removed so one image is never cached twice."""
+        if self._hasTransparency(img):
+            ext, saved = ".png", img.convert("RGBA")
+            other = ".jpg"
+        else:
+            ext, saved = ".jpg", img.convert("RGB")
+            other = ".png"
+        cachePath = cachePathFor(ext)
+        if ext == ".jpg":
+            saved.save(cachePath, quality=95)
+        else:
+            saved.save(cachePath)
         try:
-            path = urlparse(s).path.lower()
-        except Exception:
-            path = (s or "").lower()
-        return any(ext in path for ext in (".png", ".jpg", ".jpeg"))
-    
+            os.remove(cachePathFor(other))
+        except OSError:
+            pass
+        return cachePath
+
     def _normalizeUnicodeUrl(self, url: str) -> str:
         """
         Percent-encode non-ASCII characters in the URL path safely.
@@ -605,7 +625,7 @@ class VoiceTrainerGUI:
 
         url = simpledialog.askstring(
             "Set member image (URL)",
-            f"Paste a direct image URL for {memberName} (.png/.jpg/.jpeg):",
+            f"Paste an image URL for {memberName} (any image format; the link does not need to end in .jpg/.png):",
             parent=self.root
         )
         if url is None:
@@ -613,21 +633,15 @@ class VoiceTrainerGUI:
             return
 
         url = self._normalizeUnicodeUrl(url.strip())
-        if not url or not self._isUrl(url) or not self._isAllowedImagePathOrUrl(url):
-            msg = "Please paste a direct http(s) URL ending in .png/.jpg/.jpeg."
+        if not url or not self._isUrl(url):
+            msg = "Please paste an http(s) URL that points at an image."
             self.setStatus(msg, isError=True)
             messagebox.showerror("Invalid image URL", msg, parent=self.root)
             return
 
         try:
             img = self._downloadImageFromUrl(url)
-
-            # decide extension based on URL path
-            urlPath = urlparse(url).path.lower()
-            ext = ".png" if urlPath.endswith(".png") else ".jpg"
-
-            cachePath = self._getMemberCustomCachePath(groupName, memberName, ext)
-            img.save(cachePath)
+            cachePath = self._saveImageToCache(img, lambda ext: self._getMemberCustomCachePath(groupName, memberName, ext))
 
             self._saveMemberImageChoice(groupName, member, cachePath, imageUrl=url)
             self.setStatus(f"Updated image for {memberName}.")
@@ -645,9 +659,7 @@ class VoiceTrainerGUI:
             parent=self.root,
             title=f"Choose image for {memberName}",
             filetypes=[
-                ("Image files", "*.png *.jpg *.jpeg"),
-                ("PNG", "*.png"),
-                ("JPEG", "*.jpg *.jpeg"),
+                ("Image files", "*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.ico"),
                 ("All files", "*.*"),
             ],
         )
@@ -655,27 +667,13 @@ class VoiceTrainerGUI:
             self.setStatus("Image update cancelled.")
             return
 
-        if not self._isAllowedImagePathOrUrl(filePath):
-            msg = "Invalid file format. Please choose a .png/.jpg/.jpeg image."
-            self.setStatus(msg, isError=True)
-            messagebox.showerror("Invalid image file", msg, parent=self.root)
-            return
-
         try:
             # Validate it’s actually an image
             img = Image.open(filePath)
             img.load()
 
-            ext = os.path.splitext(filePath)[1].lower()
-            if ext not in (".png", ".jpg", ".jpeg"):
-                msg = "Invalid file extension. Please use .png/.jpg/.jpeg."
-                self.setStatus(msg, isError=True)
-                messagebox.showerror("Invalid image file", msg, parent=self.root)
-                return
-
             # Cache it inside your project so it won’t break if user moves the original file
-            cachePath = self._getMemberCustomCachePath(groupName, memberName, ext if ext != ".jpeg" else ".jpg")
-            shutil.copyfile(filePath, cachePath)
+            cachePath = self._saveImageToCache(img, lambda ext: self._getMemberCustomCachePath(groupName, memberName, ext))
 
             self._saveMemberImageChoice(groupName, member, cachePath, imageUrl=None)
             self.setStatus(f"Updated image for {memberName}.")
@@ -931,22 +929,20 @@ class VoiceTrainerGUI:
         parent = self.getActiveDialogParent()
         url = simpledialog.askstring(
             "Set album art (URL)",
-            "Paste a direct image URL (.png/.jpg/.jpeg):",
+            "Paste an image URL (any image format; the link does not need to end in .jpg/.png):",
             parent=parent
         )
         if not url:
             return
         url = self._normalizeUnicodeUrl(url.strip())
 
-        if not self._isUrl(url) or not self._isAllowedImagePathOrUrl(url):
-            messagebox.showerror("Invalid URL", "Must be a direct http(s) URL ending in .png/.jpg/.jpeg.", parent=parent)
+        if not self._isUrl(url):
+            messagebox.showerror("Invalid URL", "Must be an http(s) URL that points at an image.", parent=parent)
             return
 
         try:
             img = self._downloadImageFromUrl(url)
-            ext = ".png" if urlparse(url).path.lower().endswith(".png") else ".jpg"
-            cachePath = self._getAlbumArtCachePath(groupName, albumId, ext)
-            img.save(cachePath)
+            cachePath = self._saveImageToCache(img, lambda ext: self._getAlbumArtCachePath(groupName, albumId, ext))
 
             self.groupRegistry.setAlbumArt(groupName, albumId, cachePath=cachePath, url=url)
             self.setStatus(f"Updated album art for '{albumId}'.")
@@ -959,28 +955,16 @@ class VoiceTrainerGUI:
         filePath = filedialog.askopenfilename(
             parent=parent,
             title="Choose album art image",
-            filetypes=[("Image files", "*.png *.jpg *.jpeg"), ("All files", "*.*")]
+            filetypes=[("Image files", "*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.ico"), ("All files", "*.*")]
         )
         if not filePath:
-            return
-
-        if not self._isAllowedImagePathOrUrl(filePath):
-            messagebox.showerror("Invalid file", "Must be .png/.jpg/.jpeg.", parent=parent)
             return
 
         try:
             img = Image.open(filePath)
             img.load()
 
-            ext = os.path.splitext(filePath)[1].lower()
-            if ext == ".jpeg":
-                ext = ".jpg"
-            if ext not in (".png", ".jpg"):
-                messagebox.showerror("Invalid file", "Must be .png/.jpg/.jpeg.", parent=parent)
-                return
-
-            cachePath = self._getAlbumArtCachePath(groupName, albumId, ext)
-            shutil.copyfile(filePath, cachePath)
+            cachePath = self._saveImageToCache(img, lambda ext: self._getAlbumArtCachePath(groupName, albumId, ext))
 
             self.groupRegistry.setAlbumArt(groupName, albumId, cachePath=cachePath, url="")
             self.setStatus(f"Updated album art for '{albumId}'.")

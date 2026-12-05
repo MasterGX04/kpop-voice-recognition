@@ -145,13 +145,12 @@ class QueueTests(_Helpers, unittest.TestCase):
 
     def test_siblings_are_buried_until_tomorrow(self):
         w = self._word("word")
-        vocab_store_ja.submitReview(w, "meaning", "good", nowTs=NOW)
-        # reading + cloze cards of the same word wait; same track (relearning) is still allowed
-        self.assertIsNone(self._next("reading"))
+        vocab_store_ja.submitReview(w, "reading", "good", nowTs=NOW)
+        # the cloze card of the same word waits; same track (relearning) is still allowed
         self.assertIsNone(self._next("cloze"))
-        self.assertIsNotNone(vocab_store_ja.getNextCard("meaning", nowTs=NOW, newLimit=0))
+        self.assertIsNotNone(vocab_store_ja.getNextCard("reading", nowTs=NOW, newLimit=0, learnAheadSecs=10 ** 9))
         # next local day the sibling is available again
-        self.assertEqual(vocab_store_ja.getNextCard("reading", nowTs=NOW + DAY)["lemma"], "word")
+        self.assertEqual(vocab_store_ja.getNextCard("cloze", nowTs=NOW + DAY)["lemma"], "word")
 
     def test_suspended_cards_are_skipped(self):
         w = self._word("sleepy")
@@ -162,8 +161,8 @@ class QueueTests(_Helpers, unittest.TestCase):
         a, b = self._word("a"), self._word("b")
         vocab_store_ja.submitReview(a, "reading", "good", nowTs=NOW)
         # cap of 1 already used today, so no further new cards even on another track
-        self.assertIsNone(vocab_store_ja.getNextCard("meaning", nowTs=NOW, newLimit=1))
-        self.assertEqual(vocab_store_ja.getNextCard("meaning", nowTs=NOW, newLimit=2)["lemma"], "b")
+        self.assertIsNone(vocab_store_ja.getNextCard("cloze", nowTs=NOW, newLimit=1))
+        self.assertEqual(vocab_store_ja.getNextCard("cloze", nowTs=NOW, newLimit=2)["lemma"], "b")
 
     def test_korean_queue_returns_card_with_hanja_candidates(self):
         vocab_store_ko.upsertVocab({
@@ -195,7 +194,7 @@ class KnownWordTests(_Helpers, unittest.TestCase):
         vocab_store_ja.markKnown(w, nowTs=NOW)
         self.assertEqual(self._next()["lemma"], "other")  # 私 no longer New
         conn = getConnection()
-        for track in ("meaning", "reading", "cloze"):
+        for track in ("reading", "cloze"):
             state, stability, due = conn.execute(
                 f"SELECT {track}_state, {track}_stability, {track}_due_ts FROM srs_card_ja WHERE vocab_ja_id = ?",
                 (w,)).fetchone()

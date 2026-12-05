@@ -3,6 +3,9 @@ The one place that knows about the two in-text markers a lyric line can carry. S
 .claude/KARAOKE_PLAN.md Part 4.
 
     "|"        splits a line into two member colours (Tk lyric box only; see LyricBox._createColorCodedText).
+    "||"       two singers sing at the same time / trade lines so fast their rows overlap: `Jeongyeon part||Momo part`
+               on every line, voice N belonging to the card's Nth member (core.karaoke_timing._timeVoices). Everywhere
+               else it is just "|" twice, so every stripper drops it and the Tk box colours it like one colour split.
     PAUSE_MARK the singer pauses here - an invisible U+2063 INVISIBLE SEPARATOR, so the lyric box draws
                it at width 0 (verified in Pretendard Variable and the common fallbacks). It is the
                author's escape hatch for a pause the label rows can't place (core.karaoke_timing).
@@ -34,13 +37,26 @@ EDITOR_READING_CLOSE = chr(0x300B)  # 》
 READING_ANNOTATION = re.compile(READING_OPEN + "([^" + READING_OPEN + READING_CLOSE + "]*)" + READING_CLOSE)
 
 
+VOICE_SPLIT = "||"
+_SINGLE_BAR = re.compile(r"(?<!\|)\|(?!\|)")
+
+
+def hasVoiceSplit(text: str) -> bool:
+    return VOICE_SPLIT in (text or "")
+
+
+def dropColourBars(text: str) -> str:
+    """Drop the single-"|" colour splits (display only) but keep the "||" voice splits, which timing needs."""
+    return _SINGLE_BAR.sub("", text or "")
+
+
 def hasPauseMarks(text: str) -> bool:
     return PAUSE_MARK in (text or "")
 
 
 def stripForDisplay(text: str) -> str:
     """Drop the pause marker, keep "|" (the Tk lyric box still needs it for the colour split)."""
-    return _dropReadings(text or "").replace(PAUSE_MARK, "").replace(HYPHEN_SPLIT_MARK, "")
+    return _dropReadings(text or "").replace(PAUSE_MARK, "").replace(HYPHEN_SPLIT_MARK, "").replace(VOICE_SPLIT, "|")
 
 
 def _dropReadings(text: str) -> str:

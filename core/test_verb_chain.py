@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import unittest
 
-from core import grammar_quiz, grammar_tally, verb_chain as V
+from core import grammar_quiz, grammar_starred, grammar_tally, verb_chain as V
 
 V1, GU, GMU, GKU, GSU, GIKU, VS, VK, ADJ = (("v1",), ("v5", "う"), ("v5", "む"), ("v5", "く"), ("v5", "す"),
                                               ("v5-iku",), ("vs",), ("vk",), ("adj-i",))
@@ -189,8 +189,26 @@ class GrammarQuizTests(unittest.TestCase):
 
     def test_question_comes_from_the_learners_own_words(self):
         for seed in range(10):
-            q = grammar_quiz.buildGrammarQuestion(["食べる", "飲む"], rng=random.Random(seed))
+            q = grammar_quiz.buildGrammarQuestion(["食べる", "飲む"], rng=random.Random(seed), kuruShare=0)
             self.assertIn(q["lemma"], ("食べる", "飲む"))
+
+    def test_the_kuru_family_is_only_a_taste_of_the_questions(self):
+        rng = random.Random(3)
+        hits = sum(grammar_quiz.buildGrammarQuestion(["食べる", "飲む"], rng=rng)["lemma"] in grammar_quiz.KURU_FAMILY
+                   for _ in range(600))
+        self.assertTrue(0.02 < hits / 600 < 0.12)
+
+    def test_a_saved_kuru_verb_does_not_add_to_the_kuru_share(self):
+        rng = random.Random(5)
+        hits = sum("来る" in grammar_quiz.buildGrammarQuestion(["食べる", "飲む", "来る", "持って来る"], rng=rng)["lemma"]
+                   for _ in range(600))
+        self.assertTrue(hits / 600 < 0.12)
+
+    def test_dekiru_is_regular_and_gets_no_kuru_note(self):
+        q = grammar_quiz.buildGrammarQuestion(["出来る"], rng=random.Random(1), kuruShare=0)
+        self.assertEqual(q["lemma"], "出来る")
+        self.assertTrue(any("regular ichidan" in n for n in q["notes"]))
+        self.assertFalse(any(n.startswith("来る is irregular") for n in q["notes"]))
 
     def test_none_when_there_is_nothing_to_quiz(self):
         self.assertIsNone(grammar_quiz.buildGrammarQuestion(["手紙", "時間"]))
@@ -265,6 +283,46 @@ class GradeTests(unittest.TestCase):
         self.assertEqual(q["prompt"], q["lemma"])
         self.assertTrue(q["steps"])
         self.assertEqual(grammar_quiz.gradeAnswer(q["lemma"], q["ops"], q["terminal"], q["surface"])["score"], 100)
+
+
+class StarredFormTests(unittest.TestCase):
+    def setUp(self):
+        self._origCwd = os.getcwd()
+        self._tmp = tempfile.mkdtemp()
+        os.chdir(self._tmp)
+
+    def tearDown(self):
+        os.chdir(self._origCwd)
+        shutil.rmtree(self._tmp, ignore_errors=True)
+
+    def test_star_and_unstar_round_trip(self):
+        grammar_starred.setStarred(["negative"], "conditional", True)
+        grammar_starred.setStarred(["negative"], "conditional", True)       # starring twice is harmless
+        rows = grammar_starred.listStarred()
+        self.assertEqual([(r["key"], r["ops"], r["terminal"]) for r in rows],
+                         [("negative|conditional", ["negative"], "conditional")])
+        grammar_starred.setStarred(["negative"], "conditional", False)
+        self.assertEqual(grammar_starred.listStarred(), [])
+
+    def test_only_mode_asks_nothing_but_the_starred_form(self):
+        starred = {V.formKey(("negative",), "conditional")}
+        cls = ("adj-i",)
+        for seed in range(10):
+            q = V.buildQuestion("高い", cls, direction="build", level=1, rng=random.Random(seed),
+                                starred=starred, starredMode="only")
+            self.assertEqual((q["ops"], q["terminal"]), (["negative"], "conditional"))   # even though level 1 caps at one ending
+
+    def test_only_mode_returns_none_when_the_word_cannot_take_the_form(self):
+        self.assertIsNone(V.buildQuestion("高い", ("adj-i",), direction="build", rng=random.Random(1),
+                                          starred={V.formKey(("causative",), "past")}, starredMode="only"))
+
+    def test_favour_mode_asks_starred_form_more_often(self):
+        starred = {V.formKey(("negative",), "conditional")}
+        hits = sum(1 for seed in range(60)
+                   if (q := V.buildQuestion("静か", ("adj-na",), direction="build", rng=random.Random(seed),
+                                            starred=starred, starredMode="favour"))
+                   and q["terminal"] == "conditional" and q["ops"] == ["negative"])
+        self.assertGreater(hits, 20)          # unstarred, 1 form in ~16 would give ~4
 
 
 class TallyTests(unittest.TestCase):
@@ -372,6 +430,12 @@ class IrregularAndNaAdjectiveTests(unittest.TestCase):
         self.assertEqual(chains[((), "te")].surface, "問うて")
         self.assertEqual(chains[(("negative",), "dict")].surface, "問わない")
 
+    def test_u_onbin_exceptions_use_uta_regardless_of_jmdict_tags(self):
+        for lemma in ("問う", "乞う", "請う", "厭う"):
+            q, chains = self.surfaces(lemma)
+            self.assertEqual(chains[((), "past")].surface, lemma + "た", lemma)
+            self.assertEqual(chains[((), "te")].surface, lemma + "て", lemma)
+
     def test_ii_uses_yo_for_every_form_but_the_dictionary_form(self):
         q, chains = self.surfaces("いい")
         self.assertEqual(chains[((), "past")].surface, "よかった")
@@ -458,7 +522,7 @@ class ArchaicAndColloquialTests(unittest.TestCase):
         self.assertIsNone(grammar_quiz.classifyLemma("もっと"))              # an adverb is not guessed into a verb
 
     def test_question_notes_explain_the_odd_words(self):
-        q = grammar_quiz.buildGrammarQuestion(["得る"], rng=random.Random(1))
+        q = grammar_quiz.buildGrammarQuestion(["得る"], rng=random.Random(1), kuruShare=0)
         self.assertTrue(any("うる" in n for n in q["notes"]))
 
 

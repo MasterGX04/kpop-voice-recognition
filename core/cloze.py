@@ -24,6 +24,34 @@ from core.korean_grammar_breakdown import breakdownLine as breakdownKoreanLine
 BLANK_MARKER = "＿＿＿＿"
 
 
+def focusLine(blanked: str, side: int = 9) -> str:
+    """A short window of `blanked` around the blank: at most `side` characters either side, cut at a space or punctuation
+    when one is close, with … where text was dropped. A whole rap verse around one blank is a memory test, not a word
+    test. Lines that already fit come back unchanged."""
+    at = blanked.find(BLANK_MARKER)
+    if at < 0 or len(blanked) <= len(BLANK_MARKER) + 2 * side + 3:
+        return blanked
+    breaks = " 　、。，,.!?！？…"
+
+    def snap(pos: int, direction: int) -> int:
+        """`pos` moved up to 4 characters in `direction` onto a cut that falls beside a break character, else unchanged."""
+        for step in range(5):
+            probe = pos + direction * step
+            if 0 < probe < len(blanked) and (blanked[probe - 1] in breaks or blanked[probe] in breaks):
+                return probe
+        return pos
+
+    blankEnd = at + len(BLANK_MARKER)
+    start = max(0, at - side)
+    end = min(len(blanked), blankEnd + side)
+    if start > 0:
+        start = min(snap(start, 1), at)       # cut later, i.e. closer to the blank, never past it
+    if end < len(blanked):
+        end = max(snap(end, -1), blankEnd)    # cut earlier, closer to the blank
+    window = blanked[start:end].strip(" 　")
+    return ("…" if start > 0 else "") + window + ("…" if end < len(blanked) else "")
+
+
 def orderOccurrencesForCloze(occurrences: list) -> list:
     """
     Real user feedback: a uniformly random occurrence line made cloze feel like "which song is
@@ -64,8 +92,10 @@ def buildClozeCard(language: str, lemma: str, lyricLine: str):
         return None
 
     surface = match["surface"]
+    blanked = lyricLine.replace(surface, BLANK_MARKER, 1)
     return {
-        "blankedLine": lyricLine.replace(surface, BLANK_MARKER, 1),
+        "blankedLine": blanked,
+        "focusLine": focusLine(blanked),
         "answerSurface": surface,
         "gloss": match.get("gloss"),
     }

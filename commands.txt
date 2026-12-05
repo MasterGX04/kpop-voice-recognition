@@ -31,11 +31,9 @@ python -m ml.train_kpop_singers `
 
 Run python -m core.kanji_reference to fix kanji sheet for song lyrics
 
-- Use Gemini Flash 2.0 to breakdown grammar in a nice chat in the study tool for pure convenience
-- Make flashcard app scrollable
-- AFter pressing "Compile All Vocab" taps gets desynced/deleted
-- Make sure that karaoke parsing automatically happens after creating or editing lyric
-- Count backing is completely broken
-- Make sure Japanese parses commas because it glitches badly and skips lines. look at crystal snow by bts lyrics especially with Jungkooks "It's always you, it's always you, crystal snow." This gets parsed poorly
-- 何か Should parse as nanika not nanka
-- 太陽の下でずっと二人は should have 下 parsed as 'shita' not 'moto'.
+- for words that appear in the end of a long verse, try to cut the line in half so I don't go "where tf is the word'
+- Allow user to change when word starts in tapping lyrics even if they are predicted to be accurate because many of the times, it's not accurate
+- There's a bug that zooming doesn't work until you open and close a menu, probably not enabled from the starts
+- For japanese practice, make sure to create toggle to either type the pronunciation of kanji or multiple choice. Multiple choice is getting especially
+- Test a bug where if you save a label and in the middle you try to spam "e" shortcut to reopen labels menu to quickly, the application starts breaking down and labels/time calculation no longer work
+- For drawing the timer, make sure the timer is rounded down to the nearest tenth (floor) instead of rounding up

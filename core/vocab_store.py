@@ -14,15 +14,23 @@ from typing import Optional
 from core import srs_fsrs
 
 TRACKS = ("meaning", "reading", "cloze")
+# Japanese has no Meaning track any more (removed 2026-10-20: the learner studies Reading and Cloze only); Korean still
+# carries all three. Every table-taking function below derives its valid tracks from the table it is given.
+JA_TRACKS = ("reading", "cloze")
+TRACKS_BY_TABLE = {"srs_card_ja": JA_TRACKS, "srs_card_ko": TRACKS}
+
+
+def tracksFor(table: str) -> tuple:
+    return TRACKS_BY_TABLE.get(table, TRACKS)
 
 
 def now() -> int:
     return int(time.time())
 
 
-def _checkTrack(track: str):
+def _checkTrack(track: str, table: str = None):
     # Track names are interpolated into column names below - never let anything else through.
-    if track not in TRACKS:
+    if track not in (tracksFor(table) if table else TRACKS):
         raise ValueError(f"unknown track {track!r}")
 
 
@@ -43,7 +51,7 @@ def submitReview(conn, table: str, idCol: str, language: str, vocabId: int, trac
                  rating: str, nowTs: Optional[int] = None, durationMs: Optional[int] = None) -> bool:
     """Apply one rating ("again|hard|good|easy") to a card and append the review_log row, in the
     caller's transaction (commit is the caller's). Returns False if the word has no card."""
-    _checkTrack(track)
+    _checkTrack(track, table)
     if rating not in srs_fsrs.RATINGS:
         raise ValueError(f"unknown rating {rating!r}")
     nowTs = now() if nowTs is None else nowTs
@@ -78,7 +86,7 @@ def submitReview(conn, table: str, idCol: str, language: str, vocabId: int, trac
 def previewIntervals(conn, table: str, idCol: str, vocabId: int, track: str,
                      nowTs: Optional[int] = None) -> Optional[dict]:
     """{again, hard, good, easy} -> seconds until due, for the four rating buttons."""
-    _checkTrack(track)
+    _checkTrack(track, table)
     nowTs = now() if nowTs is None else nowTs
     state = _loadCardState(conn, table, idCol, vocabId, track)
     if state is None:
@@ -170,7 +178,7 @@ def pickNextCard(conn, language: str, table: str, idCol: str, occTable: str, occ
     `onlyIds` restricts the queue to those words (e.g. one song's vocabulary); `shuffleNew` picks
     new cards at random instead of most-frequent-first.
     """
-    _checkTrack(track)
+    _checkTrack(track, table)
     nowTs = now() if nowTs is None else nowTs
     buried = _buriedIds(conn, language, track, nowTs)
     if onlyIds is not None:
@@ -226,27 +234,28 @@ def pickNextCard(conn, language: str, table: str, idCol: str, occTable: str, occ
 # Known-word handling (M4): suspend, "I already know this", bulk triage.
 # ---------------------------------------------------------------------------------------------
 
-def setSuspended(conn, table: str, idCol: str, vocabIds, suspended: bool, tracks=TRACKS):
+def setSuspended(conn, table: str, idCol: str, vocabIds, suspended: bool, tracks=None):
     """Suspended cards are never returned by the study queue (see pickNextCard). Caller commits."""
+    tracks = tracks or tracksFor(table)
     for track in tracks:
-        _checkTrack(track)
+        _checkTrack(track, table)
     sets = ", ".join(f"{t}_suspended = ?" for t in tracks)
     flag = 1 if suspended else 0
     for vocabId in vocabIds:
         conn.execute(f"UPDATE {table} SET {sets} WHERE {idCol} = ?", (*([flag] * len(tracks)), vocabId))
 
 
-def knownSql(alias: str = "s") -> str:
+def knownSql(alias: str = "s", tracks=TRACKS) -> str:
     """SQL boolean: the card still carries the "I already know this" seed on any track (stability and difficulty
     exactly as srs_fsrs.seedKnownCard writes them - there is no separate flag). Real reviews change both values, so a
     card stops counting as known once it has been genuinely reviewed."""
     return "(" + " OR ".join(
         f"({alias}.{t}_stability = {srs_fsrs.KNOWN_STABILITY_DAYS} AND {alias}.{t}_difficulty = {srs_fsrs.KNOWN_DIFFICULTY})"
-        for t in TRACKS) + ")"
+        for t in tracks) + ")"
 
 
 def markKnown(conn, table: str, idCol: str, vocabIds, nowTs: Optional[int] = None,
-              stabilityDays: float = srs_fsrs.KNOWN_STABILITY_DAYS, tracks=TRACKS):
+              stabilityDays: float = srs_fsrs.KNOWN_STABILITY_DAYS, tracks=None):
     """
     "I already know this": seed each track straight into Review with a long stability (see
     srs_fsrs.seedKnownCard). A track that already has MORE stability than the seed is left alone -
@@ -254,8 +263,9 @@ def markKnown(conn, table: str, idCol: str, vocabIds, nowTs: Optional[int] = Non
     ratings would pollute the daily new-card count and the future weight optimizer (M6).
     Caller commits.
     """
+    tracks = tracks or tracksFor(table)
     for track in tracks:
-        _checkTrack(track)
+        _checkTrack(track, table)
     nowTs = now() if nowTs is None else nowTs
     seed = srs_fsrs.seedKnownCard(nowTs, stabilityDays)
     for vocabId in vocabIds:
@@ -277,14 +287,15 @@ def triageCandidates(conn, cardTable: str, idCol: str, vocabTable: str, occTable
     saved lyrics - the words most likely to be 私/僕/本当-style things you already know, and the
     ones the New queue serves first. Returns dicts with the fields the triage list shows.
     """
+    tracks = tracksFor(cardTable)
+    untouched = " AND ".join([f"s.{t}_state = 0" for t in tracks] + [f"s.{t}_suspended = 0" for t in tracks])
     rows = conn.execute(
         f"""SELECT v.id, v.lemma, v.surface, {readingExpr}, v.meaning_json, COALESCE(o.n, 0)
             FROM {cardTable} s
             JOIN {vocabTable} v ON v.id = s.{idCol}
             LEFT JOIN (SELECT {occIdCol} AS vid, COUNT(*) AS n FROM {occTable} GROUP BY {occIdCol}) o
                 ON o.vid = v.id
-            WHERE s.meaning_state = 0 AND s.reading_state = 0 AND s.cloze_state = 0
-              AND s.meaning_suspended = 0 AND s.reading_suspended = 0 AND s.cloze_suspended = 0
+            WHERE {untouched}
             ORDER BY COALESCE(o.n, 0) DESC, v.id ASC LIMIT ?""",
         (limit,),
     ).fetchall()
