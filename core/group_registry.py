@@ -913,7 +913,7 @@ class GroupRegistry:
         if albumId not in albums:
             raise ValueError(f"Album not found: {albumId}")
 
-        albums[albumId]["albumArtCachePath"] = cachePath or ""
+        albums[albumId]["albumArtCachePath"] = (cachePath or "").replace("\\", "/")  # forward slashes work on Windows and macOS
         albums[albumId]["albumArtUrl"] = url or ""
         self.saveGroupsToJson()
         

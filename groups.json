@@ -29,7 +29,7 @@
         "albums": {
             "ive_switch": {
                 "displayName": "IVE Switch",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\ive_switch.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/ive_switch.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Accendio",
@@ -38,7 +38,7 @@
             },
             "ive_empathy": {
                 "displayName": "IVE Empathy",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\ive_empathy.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/ive_empathy.png",
                 "albumArtUrl": "",
                 "songs": [
                     "ATTITUDE",
@@ -50,7 +50,7 @@
             },
             "i_ve_ive": {
                 "displayName": "I'VE IVE",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\i_ve_ive.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/i_ve_ive.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Ive_-_I%27ve_Ive.png/500px-Ive_-_I%27ve_Ive.png",
                 "songs": [
                     "I AM",
@@ -62,7 +62,7 @@
             },
             "ive_secret": {
                 "displayName": "IVE Secret",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\ive_secret.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/ive_secret.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/5/54/Ive_-_Ive_Secret.png",
                 "songs": [
                     "XOXZ",
@@ -72,7 +72,7 @@
             },
             "i_ve_mine": {
                 "displayName": "I've Mine",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\i_ve_mine.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/i_ve_mine.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/5/5b/Ive_-_I%27ve_Mine.png",
                 "songs": [
                     "Off The Record",
@@ -82,7 +82,7 @@
             },
             "revive": {
                 "displayName": "REVIVE+",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\revive.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/revive.png",
                 "albumArtUrl": "https://images.genius.com/8d48b433a9799a20c5a6848669939392.1000x1000x1.png",
                 "songs": [
                     "Summer[Liz]",
@@ -100,7 +100,7 @@
             },
             "looks_can_killl": {
                 "displayName": "Looks Can Killl",
-                "albumArtCachePath": "member_images\\IVE\\_album_art\\looks_can_killl.png",
+                "albumArtCachePath": "member_images/IVE/_album_art/looks_can_killl.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Looks Can Kill",
@@ -173,7 +173,7 @@
         "albums": {
             "whiplash": {
                 "displayName": "Whiplash",
-                "albumArtCachePath": "member_images\\aespa\\_album_art\\whiplash.jpg",
+                "albumArtCachePath": "member_images/aespa/_album_art/whiplash.jpg",
                 "albumArtUrl": "https://static.wikia.nocookie.net/aespa/images/b/ba/Whiplash_Digital_Cover.jpg",
                 "songs": [
                     "Whiplash",
@@ -182,7 +182,7 @@
             },
             "armageddon": {
                 "displayName": "Armageddon",
-                "albumArtCachePath": "member_images\\aespa\\_album_art\\armageddon.jpg",
+                "albumArtCachePath": "member_images/aespa/_album_art/armageddon.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/8/8e/Aespa_-_Armageddon.jpg",
                 "songs": [
                     "Mine"
@@ -190,7 +190,7 @@
             },
             "savage": {
                 "displayName": "Savage",
-                "albumArtCachePath": "member_images\\aespa\\_album_art\\savage.jpg",
+                "albumArtCachePath": "member_images/aespa/_album_art/savage.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Aespa_%E2%80%93_Savage.jpg",
                 "songs": [
                     "Savage",
@@ -249,7 +249,7 @@
         "albums": {
             "love_yourself_tear": {
                 "displayName": "Love Yourself Tear",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\love_yourself_tear.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/love_yourself_tear.png",
                 "albumArtUrl": "",
                 "songs": [
                     "134340"
@@ -257,7 +257,7 @@
             },
             "wings": {
                 "displayName": "Wings",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\wings.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/wings.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Blood Sweat & Tears",
@@ -268,7 +268,7 @@
             },
             "skool_luv_affair": {
                 "displayName": "Skool Luv Affair",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\skool_luv_affair.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/skool_luv_affair.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Just One Day",
@@ -277,7 +277,7 @@
             },
             "dark_and_wild": {
                 "displayName": "Dark and WIld",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\dark_and_wild.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/dark_and_wild.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Danger",
@@ -286,7 +286,7 @@
             },
             "the_most_beautiful_moment_in_life_part_2": {
                 "displayName": "The Most Beautiful Moment In Life Part 2",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\the_most_beautiful_moment_in_life_part_2.jpg",
+                "albumArtCachePath": "member_images/BTS/_album_art/the_most_beautiful_moment_in_life_part_2.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/BTS_The_Most_Beautiful_Moment_In_Life%2C_Part_2_album_cover.jpg",
                 "songs": [
                     "Baepsae",
@@ -295,7 +295,7 @@
             },
             "proof": {
                 "displayName": "Proof",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\proof.jpg",
+                "albumArtCachePath": "member_images/BTS/_album_art/proof.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/6/6f/BTS_Proof_album_cover_art.jpg",
                 "songs": [
                     "달려라 방탄",
@@ -304,7 +304,7 @@
             },
             "be": {
                 "displayName": "Be",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\be.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/be.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/BTS_-_Be_Cover.png",
                 "songs": [
                     "Blue & Grey",
@@ -324,7 +324,7 @@
             },
             "map_of_the_soul": {
                 "displayName": "Map of The Soul",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\map_of_the_soul__7.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/map_of_the_soul__7.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/2/21/BTS_-_Map_of_the_Soul_7.png",
                 "songs": [
                     "Louder than bombs",
@@ -338,7 +338,7 @@
             },
             "arirang": {
                 "displayName": "ARIRANG",
-                "albumArtCachePath": "member_images\\BTS\\_album_art\\arirang.png",
+                "albumArtCachePath": "member_images/BTS/_album_art/arirang.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/2/2b/BTS_-_Arirang_%28cover%29.png",
                 "songs": [
                     "SWIM",
@@ -416,7 +416,7 @@
         "albums": {
             "love_tune": {
                 "displayName": "Love Tune",
-                "albumArtCachePath": "member_images\\Fifty Fifty\\_album_art\\love_tune.png",
+                "albumArtCachePath": "member_images/Fifty Fifty/_album_art/love_tune.png",
                 "albumArtUrl": "https://static.wikia.nocookie.net/kpop/images/7/7d/FIFTY_FIFTY_Love_Tune_album_cover.png",
                 "songs": [
                     "Gravity",
@@ -425,7 +425,7 @@
             },
             "day___night": {
                 "displayName": "Day & Night",
-                "albumArtCachePath": "member_images\\Fifty Fifty\\_album_art\\day___night.png",
+                "albumArtCachePath": "member_images/Fifty Fifty/_album_art/day___night.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Heartbreak",
@@ -435,7 +435,7 @@
             },
             "too_much_pt__1": {
                 "displayName": "Too Much Pt. 1",
-                "albumArtCachePath": "member_images\\Fifty Fifty\\_album_art\\too_much_pt__1.png",
+                "albumArtCachePath": "member_images/Fifty Fifty/_album_art/too_much_pt__1.png",
                 "albumArtUrl": "https://images.genius.com/77f65583cda2ca9e8a85aa2491f0612f.1000x1000x1.png",
                 "songs": [
                     "Skittlez",
@@ -444,7 +444,7 @@
             },
             "imperfect_i_mperfect": {
                 "displayName": "Imperfect I'mperfect",
-                "albumArtCachePath": "member_images\\Fifty Fifty\\_album_art\\imperfect_i_mperfect.png",
+                "albumArtCachePath": "member_images/Fifty Fifty/_album_art/imperfect_i_mperfect.png",
                 "albumArtUrl": "https://static.wikia.nocookie.net/kpop/images/6/69/FIFTY_FIFTY_Imperfect-I%27mperfect_digital_album_cover.png",
                 "songs": [
                     "Genie Magic",
@@ -495,7 +495,7 @@
         "albums": {
             "gold": {
                 "displayName": "GOLD",
-                "albumArtCachePath": "member_images\\ITZY\\_album_art\\gold.jpg",
+                "albumArtCachePath": "member_images/ITZY/_album_art/gold.jpg",
                 "albumArtUrl": "https://static.wikia.nocookie.net/itzy/images/2/20/GOLD_Digital_Cover.jpg",
                 "songs": [
                     "Imaginary Friend"
@@ -503,7 +503,7 @@
             },
             "guess_who": {
                 "displayName": "GUESS WHO",
-                "albumArtCachePath": "member_images\\ITZY\\_album_art\\guess_who.jpg",
+                "albumArtCachePath": "member_images/ITZY/_album_art/guess_who.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/1/1d/Itzy_-_Guess_Who.jpg",
                 "songs": [
                     "SHOOT!"
@@ -546,7 +546,7 @@
         "albums": {
             "blue_valentine": {
                 "displayName": "Blue Valentine",
-                "albumArtCachePath": "member_images\\NMIXX\\_album_art\\blue_valentine.png",
+                "albumArtCachePath": "member_images/NMIXX/_album_art/blue_valentine.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Blue Valentine"
@@ -554,7 +554,7 @@
             },
             "expergo": {
                 "displayName": "Expergo",
-                "albumArtCachePath": "member_images\\NMIXX\\_album_art\\expergo.png",
+                "albumArtCachePath": "member_images/NMIXX/_album_art/expergo.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Love Me Like This"
@@ -562,7 +562,7 @@
             },
             "heavy_serenade": {
                 "displayName": "Heavy Serenade",
-                "albumArtCachePath": "member_images\\NMIXX\\_album_art\\heavy_serenade.png",
+                "albumArtCachePath": "member_images/NMIXX/_album_art/heavy_serenade.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Nmixx_-_Heavy_Serenade.png",
                 "songs": [
                     "Crescendo",
@@ -633,7 +633,7 @@
         "albums": {
             "fancy_you": {
                 "displayName": "Fancy You",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\fancy_you.png",
+                "albumArtCachePath": "member_images/TWICE/_album_art/fancy_you.png",
                 "albumArtUrl": "",
                 "songs": [
                     "Stuck In My Head"
@@ -641,7 +641,7 @@
             },
             "feel_special": {
                 "displayName": "Feel Special",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\feel_special.png",
+                "albumArtCachePath": "member_images/TWICE/_album_art/feel_special.png",
                 "albumArtUrl": "https://static.wikia.nocookie.net/kpop/images/8/8a/TWICE_Feel_Special_digital_album_cover_%28original%29.png",
                 "songs": [
                     "Feel Special"
@@ -649,7 +649,7 @@
             },
             "eyes_wide_open": {
                 "displayName": "Eyes Wide Open",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\eyes_wide_open.png",
+                "albumArtCachePath": "member_images/TWICE/_album_art/eyes_wide_open.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/9/90/Twice_-_Eyes_Wide_Open.png",
                 "songs": [
                     "I Can't Stop Me",
@@ -662,7 +662,7 @@
             },
             "the_story_begins": {
                 "displayName": "The Story Begins",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\the_story_begins.jpg",
+                "albumArtCachePath": "member_images/TWICE/_album_art/the_story_begins.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/1/17/TheStoryBegins.jpg",
                 "songs": [
                     "Like Ooh-Ahh"
@@ -670,7 +670,7 @@
             },
             "summer_nights": {
                 "displayName": "Summer Nights",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\summer_nights.jpg",
+                "albumArtCachePath": "member_images/TWICE/_album_art/summer_nights.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/b/bf/Twice_Summer_Nights.jpg",
                 "songs": [
                     "Dance The Night Away"
@@ -678,7 +678,7 @@
             },
             "masterpiece": {
                 "displayName": "Masterpiece",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\masterpiece.png",
+                "albumArtCachePath": "member_images/TWICE/_album_art/masterpiece.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/MiSaMo_Masterpiece_cover_art.png/250px-MiSaMo_Masterpiece_cover_art.png",
                 "songs": [
                     "Funny Valentine",
@@ -688,7 +688,7 @@
             },
             "doughnut": {
                 "displayName": "Doughnut",
-                "albumArtCachePath": "member_images\\TWICE\\_album_art\\doughnut.png",
+                "albumArtCachePath": "member_images/TWICE/_album_art/doughnut.png",
                 "albumArtUrl": "https://static.wikia.nocookie.net/kpop/images/e/ed/TWICE_Doughnut_Limited_Edition_B_album_cover.png",
                 "songs": [
                     "Doughnut"
@@ -739,7 +739,7 @@
         "albums": {
             "hot": {
                 "displayName": "HOT",
-                "albumArtCachePath": "member_images\\Le Sserafim\\_album_art\\hot.png",
+                "albumArtCachePath": "member_images/Le Sserafim/_album_art/hot.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/7/75/Le_Sserafim_-_Hot.png",
                 "songs": [
                     "Ash"
@@ -747,7 +747,7 @@
             },
             "easy": {
                 "displayName": "Easy",
-                "albumArtCachePath": "member_images\\Le Sserafim\\_album_art\\easy.png",
+                "albumArtCachePath": "member_images/Le Sserafim/_album_art/easy.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/3/31/Le_Sserafim_-_Easy.png",
                 "songs": [
                     "Swan Song",
@@ -796,7 +796,7 @@
         "albums": {
             "apocalypse__save_us": {
                 "displayName": "Apocalypse: Save us",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\apocalypse__save_us.png",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/apocalypse__save_us.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/e/e0/Dreamcatcher_-_Apocalypse_Save_Us.png",
                 "songs": [
                     "Starlight"
@@ -804,7 +804,7 @@
             },
             "apocalypse___follow_us": {
                 "displayName": "Apocalypse : Follow us",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\apocalypse___follow_us.png",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/apocalypse___follow_us.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/c/cf/Dreamcatcher_-_Apocalypse_-_Follow_Us.png",
                 "songs": [
                     "Fairytale"
@@ -812,7 +812,7 @@
             },
             "summer_holiday": {
                 "displayName": "Summer Holiday",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\summer_holiday.png",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/summer_holiday.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/b/b1/Dreamcatcher_-_Summer_Holiday.png",
                 "songs": [
                     "BEcause",
@@ -821,7 +821,7 @@
             },
             "raid_of_dream": {
                 "displayName": "Raid of Dream",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\raid_of_dream.jpg",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/raid_of_dream.jpg",
                 "albumArtUrl": "https://static.wikia.nocookie.net/kpop/images/9/9d/Dreamcatcher_Raid_of_Dream_album_cover.png/revision/latest/scale-to-width-down/1000?cb=20190919032646",
                 "songs": [
                     "Deja Vu"
@@ -829,7 +829,7 @@
             },
             "dystopia_road_to_utopia": {
                 "displayName": "Dystopia Road To Utopia",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\dystopia_road_to_utopia.png",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/dystopia_road_to_utopia.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6c/Dreamcatcher_-_Dystopia_Road_to_Utopia.png/250px-Dreamcatcher_-_Dystopia_Road_to_Utopia.png",
                 "songs": [
                     "Odd Eye",
@@ -838,7 +838,7 @@
             },
             "dystopia___the_tree_of_language": {
                 "displayName": "Dystopia - The Tree of Language",
-                "albumArtCachePath": "member_images\\Dreamcatcher\\_album_art\\dystopia___the_tree_of_language.jpg",
+                "albumArtCachePath": "member_images/Dreamcatcher/_album_art/dystopia___the_tree_of_language.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Dreamcatcher_-_Dystopia_The_Tree_of_Language.jpg",
                 "songs": [
                     "Jazz Bar",
@@ -887,7 +887,7 @@
         "albums": {
             "minisode1___blue_hour": {
                 "displayName": "minisode1 : Blue Hour",
-                "albumArtCachePath": "member_images\\TXT\\_album_art\\minisode1___blue_hour.jpg",
+                "albumArtCachePath": "member_images/TXT/_album_art/minisode1___blue_hour.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/e/e0/Minisode1_-_Blue_Hour.jpg",
                 "songs": [
                     "Blue Hour"
@@ -952,7 +952,7 @@
         "albums": {
             "midnight_memories": {
                 "displayName": "Midnight Memories",
-                "albumArtCachePath": "member_images\\One Direction\\_album_art\\midnight_memories.png",
+                "albumArtCachePath": "member_images/One Direction/_album_art/midnight_memories.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/2/28/One_Direction_Midnight_Memories_%28Official_Album_Cover%29.png",
                 "songs": [
                     "Night Changes"
@@ -1030,7 +1030,7 @@
         "albums": {
             "dream_your_dream": {
                 "displayName": "Dream Your Dream",
-                "albumArtCachePath": "member_images\\WJSN\\_album_art\\dream_your_dream.jpg",
+                "albumArtCachePath": "member_images/WJSN/_album_art/dream_your_dream.jpg",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/c/c0/Dream_Your_Dream_album_cover.jpg",
                 "songs": [
                     "Dreams Come True"
@@ -1038,7 +1038,7 @@
             },
             "wj_please": {
                 "displayName": "WJ Please",
-                "albumArtCachePath": "member_images\\WJSN\\_album_art\\wj_please.png",
+                "albumArtCachePath": "member_images/WJSN/_album_art/wj_please.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/WJSN_-_WJ_Please%3F.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
                 "songs": [
                     "가면무도회 (Masquerade)",
@@ -1047,7 +1047,7 @@
             },
             "neverland": {
                 "displayName": "Neverland",
-                "albumArtCachePath": "member_images\\WJSN\\_album_art\\neverland.png",
+                "albumArtCachePath": "member_images/WJSN/_album_art/neverland.png",
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/d/d2/Cosmic_Girls_-_Neverland.png",
                 "songs": [
                     "Pantomime",
