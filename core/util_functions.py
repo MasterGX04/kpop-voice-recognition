@@ -2,6 +2,7 @@ import subprocess
 import json
 import os, sys
 import hashlib
+import shutil
 from pathlib import Path
 import re
 from dataclasses import dataclass
@@ -149,6 +150,21 @@ def resourcePath(*parts: str) -> str:
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return os.path.join(base, *parts)
 
+def binPath(name: str) -> str:
+    """Path to an external tool such as ffmpeg/ffprobe.
+    Windows: the bundled <name>.exe next to the app. Mac/Linux: whatever is on PATH
+    (brew install ffmpeg), falling back to Homebrew's folders, then a bundled copy."""
+    if sys.platform == "win32":
+        return resourcePath(name + ".exe")
+    found = shutil.which(name)
+    if found:
+        return found
+    for d in ("/opt/homebrew/bin", "/usr/local/bin"):  # Finder launches have a minimal PATH
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return resourcePath(name)
+
 def getCached720pVideo(videoPath, cacheDir="./cache_audio"):
     """
     Returns path to a 720p-safe video.
@@ -170,7 +186,7 @@ def getCached720pVideo(videoPath, cacheDir="./cache_audio"):
 
     threads = getHalfCpuThreads()
     print(f"🎥 Downscaling video {width}x{height} → 720p cache")
-    ffmpegPath = resourcePath("ffmpeg.exe") 
+    ffmpegPath = binPath("ffmpeg") 
     cmd = [
         ffmpegPath,
         "-y",
@@ -336,9 +352,9 @@ def pickBestAudioForStem(songDir: str, stem: str):
 
 # Point pydub at the bundled ffmpeg/ffprobe (not whatever's on PATH) so ensureAudioForPlayback()
 # behaves the same in a frozen build as it did when this setup lived only in gui/audio_tester.py.
-AudioSegment.converter = resourcePath("ffmpeg.exe")
-AudioSegment.ffmpeg = resourcePath("ffmpeg.exe")
-AudioSegment.ffprobe = resourcePath("ffprobe.exe")
+AudioSegment.converter = binPath("ffmpeg")
+AudioSegment.ffmpeg = binPath("ffmpeg")
+AudioSegment.ffprobe = binPath("ffprobe")
 
 def cacheKeyForPath(path: str) -> str:
     # key changes if the file changes (mtime + size)
@@ -382,7 +398,7 @@ def makeSlowClip(playbackPath: str, startSec: float, durationSec: float, rate: f
     outPath = os.path.join(cacheDir, f"slow_{key}.wav")
     if os.path.exists(outPath):
         return outPath
-    cmd = [resourcePath("ffmpeg.exe"), "-y", "-ss", f"{startSec:.3f}", "-t", f"{durationSec:.3f}", "-i", playbackPath,
+    cmd = [binPath("ffmpeg"), "-y", "-ss", f"{startSec:.3f}", "-t", f"{durationSec:.3f}", "-i", playbackPath,
            "-filter:a", atempoFilter(rate), "-vn", outPath + ".tmp.wav"]
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     done = subprocess.run(cmd, capture_output=True, creationflags=flags)

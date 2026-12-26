@@ -1,10 +1,11 @@
-import os, traceback, hashlib, sys
+import os, traceback, hashlib, sys, math
 from gui.thumbnail_functions import ThumbnailManager
 import time
 import numpy as np
 from PIL import Image, ImageTk
 import tkinter as tk
-from tkinter import ttk, messagebox, simpledialog
+from tkinter import ttk, messagebox
+from gui.platform_utils import askInteger
 import cv2
 import threading
 from gui.lyrics_editor import LyricsEditor
@@ -897,7 +898,7 @@ class VoiceDetectionApp:
         self.rebuildVisibleMemberLayout()
                         
     def createThumbnail(self):
-        basePath = self.testSongPath.rsplit('\\', 1)[0]
+        basePath = os.path.dirname(self.testSongPath)
         thumbnailImagePath = os.path.join(basePath, "background.jpg")
         
         try:
@@ -2545,8 +2546,16 @@ class VoiceDetectionApp:
         self.root.after(50, self.drawTimeMarkers)
         
         if hasattr(self, "videoTrackItem"):
-            # Adjust video height to fit canvas and maintain aspect ratio
-            self.videoTrackItem.resize(newHeight)
+            # The video must COVER the left panel (x = 0 .. 750 * scaleX, full canvas height), not just fit the
+            # 16:9 layout box: in a window that is taller/narrower than 16:9 (most Mac screens), a 16:9-sized
+            # video stops short of the bottom and leaves dead space. So take the larger of:
+            #   - the layout height, - the real canvas height, - the height whose width reaches x = 750 * scaleX
+            #     (the video is centred on x = 300 * scaleX, so its width must be >= 900 * scaleX).
+            vt = self.videoTrackItem
+            videoAspect = vt.newWidth / max(vt.newHeight, 1)
+            coverHeight = max(newHeight, self.canvas.winfo_height(),
+                              int(math.ceil(900 * self.scaleX / max(videoAspect, 0.01))))
+            vt.resize(coverHeight)
         self.lineDistPanel.onResize(newWidth, newHeight)
         self.enforceCanvasLayering()
     
@@ -4155,7 +4164,7 @@ class VoiceDetectionApp:
         prompt = "Multiple labels overlap this gap.\n\n" + "\n".join(lines) + \
              "\n\nEnter the number of the label to split (or Cancel):"
 
-        choice = simpledialog.askinteger(
+        choice = askInteger(
             "Choose label to split",
             prompt,
             minvalue=0,

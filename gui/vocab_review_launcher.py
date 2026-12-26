@@ -20,7 +20,6 @@ races with WebView2's own async CoreWebView2Environment creation and can abort i
 see .claude/FLASHCARD_WEB_UPGRADE_PLAN.md Milestone 0 for the reproduction.
 """
 
-import ctypes
 import os
 import json
 import subprocess
@@ -34,11 +33,20 @@ TAP_WINDOW_TITLE = "Tap Along"
 _GWL_HWNDPARENT = -8
 _REPARENT_DELAY_SEC = 1.5
 
-_user32 = ctypes.windll.user32
+# Window-owning is Windows-only. macOS has no API for one process to adopt another process's window as a
+# child (Cocoa child windows only work inside one process), so on a Mac the review window simply opens as its
+# own normal window; the OS brings the new process's window to the front by itself. Linux is the same.
+if sys.platform == "win32":
+    import ctypes
+    _user32 = ctypes.windll.user32
+else:
+    _user32 = None
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _findChildHwnd(timeoutSec=5.0, title=CHILD_WINDOW_TITLE):
+    if _user32 is None:
+        return None
     deadline = time.time() + timeoutSec
     while time.time() < deadline:
         hwnd = _user32.FindWindowW(None, title)
@@ -49,6 +57,8 @@ def _findChildHwnd(timeoutSec=5.0, title=CHILD_WINDOW_TITLE):
 
 
 def _reparentInBackground(parentHwnd, title=CHILD_WINDOW_TITLE):
+    if _user32 is None:
+        return  # not Windows: nothing to do (see note above)
     childHwnd = _findChildHwnd(title=title)
     if not childHwnd:
         return

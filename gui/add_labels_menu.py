@@ -3,6 +3,7 @@ from tkinter import ttk
 import copy
 from core.util_functions import ModalGuard, findLabelIndexBySpan
 from gui.lyrics_box import LYRIC_LEAD_CHUNKS
+from gui.platform_utils import wheelUnits
 
 class AddLabelsMenu:
     def __init__(self, app):
@@ -82,7 +83,7 @@ class AddLabelsMenu:
         def onMouseWheel(e):
             if not self.window.winfo_exists(): return
             if e.delta != 0:
-                self.canvas.yview_scroll(-1 * int(e.delta / 120), "units")
+                self.canvas.yview_scroll(wheelUnits(e), "units")
             return "break"
 
         def onLinuxWheel(e):

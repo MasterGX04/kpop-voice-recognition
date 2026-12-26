@@ -17,7 +17,8 @@ for this first pass).
 """
 
 import tkinter as tk
-from tkinter import messagebox, simpledialog
+from tkinter import messagebox
+from gui.platform_utils import askString
 
 from core import vocab_store_ja, vocab_store_ko, vocab_link
 
@@ -249,7 +250,7 @@ def openVocabReviewWindow(parent):
         card = cards[state["index"]]
         meaning = card.get("meaning") or {}
         existingGloss = "; ".join(meaning.get("gloss") or [])
-        newGloss = simpledialog.askstring(
+        newGloss = askString(
             "Edit Meaning", "Gloss (separate multiple senses with ;):",
             initialvalue=existingGloss, parent=win,
         )

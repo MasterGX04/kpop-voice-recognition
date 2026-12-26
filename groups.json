@@ -108,7 +108,8 @@
                     "Mirror Mirror",
                     "Glow Motion",
                     "Girls Girls Girls",
-                    "CRUMBS"
+                    "CRUMBS",
+                    "Renegade"
                 ]
             }
         },
@@ -147,7 +148,8 @@
             "Mirror Mirror": "looks_can_killl",
             "Glow Motion": "looks_can_killl",
             "Girls Girls Girls": "looks_can_killl",
-            "CRUMBS": "looks_can_killl"
+            "CRUMBS": "looks_can_killl",
+            "Renegade": "looks_can_killl"
         },
         "defaultAlbumId": "ive_switch"
     },

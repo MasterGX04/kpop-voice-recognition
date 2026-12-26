@@ -11,6 +11,7 @@ from bisect import bisect_right
 import pygame
 import queue
 from gui.video_record import captureWindowClientRGBA
+from core.util_functions import binPath
 
 def resourcePath(*parts: str) -> str:
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -102,7 +103,7 @@ class VideoTrackItem(TrackItem):
             ah = self.frameHeight
 
         self.newWidth = int(self.newHeight * (aw / ah))
-        print(f"New height: {self.newHeight}, New width: {self.newWidth}")
+        # print(f"New height: {self.newHeight}, New width: {self.newWidth}")
     
     def _estimateCropInsetsFromFrame(
         self,
@@ -1035,7 +1036,7 @@ class VideoTrackItem(TrackItem):
 
         try:
             done = subprocess.run(
-                [resourcePath("ffprobe.exe"), "-v", "error", "-show_entries", "format=duration",
+                [binPath("ffprobe"), "-v", "error", "-show_entries", "format=duration",
                  "-of", "default=noprint_wrappers=1:nokey=1", wavPath],
                 capture_output=True, text=True, timeout=30,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -1535,7 +1536,7 @@ class VideoTrackItem(TrackItem):
             maxChunkInclusive = int(videoDur / chunkSec)
 
         # If no cuts, simple mux
-        ffmpegPath = resourcePath("ffmpeg.exe")
+        ffmpegPath = binPath("ffmpeg")
         padSec = max(0.0, float(postrollMs) / 1000.0)
 
         if not getattr(self, "cutRanges", None):

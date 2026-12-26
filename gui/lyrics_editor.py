@@ -1,4 +1,5 @@
 import os
+from gui.platform_utils import wheelUnits
 import copy
 import json
 import codecs
@@ -414,7 +415,7 @@ class LyricsEditor:
             if not inputWindow.winfo_exists():
                 return "break"
             if evt.delta:
-                canvas.yview_scroll(-1 * int(evt.delta / 120), "units")
+                canvas.yview_scroll(wheelUnits(evt), "units")
                 clampCanvasYView()
             return "break"
 
@@ -942,7 +943,7 @@ class LyricsEditor:
             adLibDurationEntry.insert(0, str(int(getattr(selectedLyric, "adLibDuration", 50) or 50)))
             syncDurationEnabled()
 
-        duplicateVar.trace("w", fillFromDuplicate)
+        duplicateVar.trace_add("write", fillFromDuplicate)
 
         def submit():
             selectedMembers = [v.get() for v in memberVars]
@@ -1060,7 +1061,7 @@ class LyricsEditor:
             if not win.winfo_exists():
                 return "break"
             if evt.delta:
-                canvas.yview_scroll(-1 * int(evt.delta / 120), "units")
+                canvas.yview_scroll(wheelUnits(evt), "units")
             return "break"
 
         def onLinuxWheel(evt):

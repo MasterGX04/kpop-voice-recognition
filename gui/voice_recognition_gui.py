@@ -1,5 +1,6 @@
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog, simpledialog, colorchooser
+from tkinter import ttk, messagebox, filedialog, colorchooser
+from gui.platform_utils import askString, wheelUnits, themedFg
 import os
 import json
 from PIL import Image, ImageTk
@@ -321,12 +322,13 @@ class VoiceTrainerGUI:
                 lambda e, g=groupName, m=member: self.openMemberImageMenu(e, g, m)
             )
 
-            labelText = tk.Label(self.scrollFrame, text=memberName, font=("Helvetica", 18), fg="black", anchor="w")
+            labelText = tk.Label(self.scrollFrame, text=memberName, font=("Helvetica", 18), anchor="w")
             labelText.grid(row=rowIndex, column=1, sticky="w", padx=20, pady=5)
 
             memberTotal = totals.get(memberName, 0.0)
             minutes, secs = divmod(int(round(memberTotal)), 60)
-            timeLabel = tk.Label(self.scrollFrame, text=f"{minutes}:{secs:02d}", font=("Helvetica", 14), fg="#666666", anchor="w")
+            timeLabel = tk.Label(self.scrollFrame, text=f"{minutes}:{secs:02d}", font=("Helvetica", 14), anchor="w")
+            timeLabel.configure(fg=themedFg(timeLabel))
             timeLabel.grid(row=rowIndex, column=2, sticky="w", padx=(0, 10), pady=5)
 
             self._addMemberTimeBar(self.scrollFrame, member, memberTotal, maxTotal, row=rowIndex, column=3)
@@ -623,7 +625,7 @@ class VoiceTrainerGUI:
     def onSetMemberImageFromUrl(self, groupName, member):
         memberName = member.get("name", "member")
 
-        url = simpledialog.askstring(
+        url = askString(
             "Set member image (URL)",
             f"Paste an image URL for {memberName} (any image format; the link does not need to end in .jpg/.png):",
             parent=self.root
@@ -734,7 +736,7 @@ class VoiceTrainerGUI:
 
         # Show: "0: ive_switch"
         albumList = "\n".join([f"{i}: {albumId}" for i, albumId in enumerate(albumIds)])
-        userInput = simpledialog.askstring(
+        userInput = askString(
             "Assign album",
             f"Enter an album index or id for:\n{songName}\n\nExisting albums:\n{albumList}",
             parent=parent
@@ -794,7 +796,7 @@ class VoiceTrainerGUI:
 
         albumListText = "\n".join(lines)
 
-        userInput = simpledialog.askstring(
+        userInput = askString(
             "Assign album",
             (
                 f"Assign '{songName}' to an album.\n\n"
@@ -845,7 +847,7 @@ class VoiceTrainerGUI:
         
     def promptCreateAlbumAndAssign(self, groupName, songName):
         parent = self.getActiveDialogParent()
-        displayName = simpledialog.askstring(
+        displayName = askString(
             "Create album",
             "Enter album name (display name):",
             parent=parent
@@ -927,7 +929,7 @@ class VoiceTrainerGUI:
 
     def onSetAlbumArtFromUrl(self, groupName, albumId):
         parent = self.getActiveDialogParent()
-        url = simpledialog.askstring(
+        url = askString(
             "Set album art (URL)",
             "Paste an image URL (any image format; the link does not need to end in .jpg/.png):",
             parent=parent
@@ -986,7 +988,7 @@ class VoiceTrainerGUI:
     def enableGlobalScroll(self, canvas, container):
         def _onMouseWheel(event):
             # For Windows and MacOS
-            canvas.yview_scroll(-1 * int(event.delta / 120), "units")
+            canvas.yview_scroll(wheelUnits(event), "units")
 
         def _onMouseWheelLinux(event):
             # For Linux systems (Button-4 = up, Button-5 = down)
@@ -1067,8 +1069,8 @@ class VoiceTrainerGUI:
             anchor="w",
             justify="left",
             wraplength=hintWrap,
-            fg="#666666",
         )
+        iconsHintLabel.configure(fg=themedFg(iconsHintLabel))
         iconsHintLabel.pack(side="top", fill="x", pady=(0, 6))
 
         listContainer = tk.Frame(songWindow)
@@ -1311,7 +1313,8 @@ class VoiceTrainerGUI:
                     self._addSongRow(frame, selectedGroup, songName, albums, callback, songStats.get(songName), sortMode)
 
             if unclaimed:
-                hdr = tk.Label(frame, text="Unclaimed", font=headerFont, anchor="w", fg="#aa2222")
+                hdr = tk.Label(frame, text="Unclaimed", font=headerFont, anchor="w")
+                hdr.configure(fg=themedFg(hdr, "#aa2222", "#ff7b7b"))
                 hdr.pack(fill="x", padx=10, pady=(sectionPadY, 6))
 
                 for songName in sorted(unclaimed, key=_sortKey):
@@ -1391,7 +1394,9 @@ class VoiceTrainerGUI:
 
         statText = self._formatSongStat(songStat, sortMode)
         if statText:
-            tk.Label(songFrame, text=statText, font=("Helvetica", 11), fg="#666666").pack(side="right", padx=8)
+            statLabel = tk.Label(songFrame, text=statText, font=("Helvetica", 11))
+            statLabel.configure(fg=themedFg(statLabel))
+            statLabel.pack(side="right", padx=8)
 
     def _formatSongStat(self, songStat, sortMode):
         if not songStat:
@@ -1418,7 +1423,7 @@ class VoiceTrainerGUI:
         def _onMouseWheel(event):
             # Windows / macOS
             try:
-                canvas.yview_scroll(-1 * int(event.delta / 120), "units")
+                canvas.yview_scroll(wheelUnits(event), "units")
             except Exception:
                 pass
             return "break"
@@ -2585,7 +2590,13 @@ if __name__ == "__main__":
 
     root = tk.Tk()
 
-    root.iconbitmap(resourcePath("images", "logo.ico"))
+    if sys.platform == "win32":
+        root.iconbitmap(resourcePath("images", "logo.ico"))
+    else:
+        try:
+            root.iconphoto(True, tk.PhotoImage(file=resourcePath("images", "logo.png")))
+        except Exception:
+            pass  # no png logo: keep the default icon
 
     app = VoiceTrainerGUI(root)
     root.mainloop()
