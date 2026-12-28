@@ -19,6 +19,14 @@ MAC_WHEEL_MAX_UNITS = 2
 _macWheelRemainder = 0.0
 
 
+# The main shortcut key: Command on a Mac, Control elsewhere. A few shortcuts stay on Control on purpose
+# (Command+H hides the app, Command+Space is Spotlight, Command+S would be mistaken for "save").
+MOD_KEY = "Command" if sys.platform == "darwin" else "Control"
+MOD_NAME = "Command" if sys.platform == "darwin" else "Ctrl"
+REDO_SEQUENCES = (("<Command-Shift-Z>", "<Command-Shift-z>") if sys.platform == "darwin"
+                  else ("<Control-y>",))
+
+
 def wheelUnits(event):
     """Scroll units for yview_scroll(..., "units"): negative = up, positive = down."""
     global _macWheelRemainder
@@ -32,6 +40,22 @@ def wheelUnits(event):
         return max(-MAC_WHEEL_MAX_UNITS, min(MAC_WHEEL_MAX_UNITS, units))
     steps = int(delta / 120)
     return -(steps if steps else (1 if delta > 0 else -1))
+
+
+def placeTooltip(tip, event, offset=12):
+    """Show `tip` (a widget inside the window) beside the pointer, flipping sides to stay within the window.
+
+    Tooltips are drawn inside the window rather than as separate Toplevels: on macOS a separate borderless window
+    popping up over a full-screen window switches the desktop to the app's other window.
+    """
+    top = tip.master
+    tip.update_idletasks()
+    w, h = tip.winfo_reqwidth(), tip.winfo_reqheight()
+    x, y = event.x_root - top.winfo_rootx(), event.y_root - top.winfo_rooty()
+    left = x + offset if x + offset + w <= top.winfo_width() else x - offset - w
+    upper = y + offset if y + offset + h <= top.winfo_height() else y - offset - h
+    tip.place(x=max(left, 0), y=max(upper, 0))
+    tip.lift()
 
 
 def askString(title, prompt, parent=None, initialvalue=None):

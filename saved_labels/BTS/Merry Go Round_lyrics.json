@@ -10,7 +10,9 @@
         "startChunk": 265,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "2ea756de-2a8a-45cf-b54e-94dd9b17d7ed",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -23,7 +25,9 @@
         "startChunk": 383,
         "isAdLib": true,
         "adLibDuration": 50,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "e7ec2b5d-095a-419c-8f6d-f688d8bc13fa",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -36,7 +40,9 @@
         "startChunk": 551,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "8b69b7ef-3889-4223-a7d0-bce9e877b462",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -49,7 +55,9 @@
         "startChunk": 870,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "a085997e-29f3-4299-ae1c-a25abd98112e",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -62,7 +70,9 @@
         "startChunk": 1156,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "8145f66a-41f8-4580-b7f8-387e3c11c54c",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -75,7 +85,9 @@
         "startChunk": 1398,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "5d0060a9-4361-40bb-88ca-d33a9480fb5d",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -88,7 +100,9 @@
         "startChunk": 1566,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "446ee2bd-43a9-4bde-8dad-e0c1c21b613b",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -101,7 +115,9 @@
         "startChunk": 1683,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "1cc86883-5dd0-4154-975d-ece67a63b43d",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -114,7 +130,9 @@
         "startChunk": 1852,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "9407add9-34c2-4734-94d4-dfd9e727e9df",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -127,7 +145,9 @@
         "startChunk": 1982,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "dc8ab4c2-48fd-40fa-8234-d09550708637",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -140,7 +160,9 @@
         "startChunk": 2310,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "aec0925a-c200-455e-b7e8-5cfbe0f5cc8e",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -153,7 +175,9 @@
         "startChunk": 2552,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "9df8709c-3ede-458f-8d52-db260b7512aa",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -166,7 +190,9 @@
         "startChunk": 2667,
         "isAdLib": true,
         "adLibDuration": 50,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "8850a56b-f2dd-414f-804a-e9db32e858ed",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -179,7 +205,9 @@
         "startChunk": 2833,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "3e84890e-6f40-42f6-be69-5e0964bd4862",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -192,7 +220,9 @@
         "startChunk": 3157,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "db92fa4f-1471-4b35-bc97-075d50446b2d",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -205,7 +235,9 @@
         "startChunk": 3443,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "3e25f79b-023f-4426-904f-997bffb9e5d7",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -218,7 +250,9 @@
         "startChunk": 3683,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "815d56b1-6d2c-40f7-abad-62efc5ef3aa0",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -231,7 +265,9 @@
         "startChunk": 3854,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "c7829fb4-a625-4a4f-a103-59fce9429c96",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -244,7 +280,9 @@
         "startChunk": 3970,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "32aa491f-02bc-4b45-a13f-5cd680578624",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -257,7 +295,9 @@
         "startChunk": 4140,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "3c2b2ba8-85b6-4ec2-a4a7-5aed4e556ae0",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -270,7 +310,9 @@
         "startChunk": 4262,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "0bf3a11b-2ecc-4374-a188-02e08281b3f8",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -283,7 +325,9 @@
         "startChunk": 4556,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "9c9905a2-9e35-4577-894e-037ea3463516",
+        "linkedLabel": null
     },
     {
         "language": "English",
@@ -296,7 +340,9 @@
         "startChunk": 4658,
         "isAdLib": true,
         "adLibDuration": 50,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "76f9d590-99fb-4e8c-a520-91c13961aa9c",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -309,7 +355,9 @@
         "startChunk": 4698,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "533886c2-8b1b-4688-850f-8a672dbe10eb",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -322,7 +370,9 @@
         "startChunk": 4822,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "9c7ac9ee-a2eb-4f5a-bad9-c0fea8888196",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -335,7 +385,9 @@
         "startChunk": 5056,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "b9db7269-182d-4e8c-9104-aa712188b15f",
+        "linkedLabel": null
     },
     {
         "language": "Korean",
@@ -348,6 +400,8 @@
         "startChunk": 5202,
         "isAdLib": false,
         "adLibDuration": 0,
-        "anchorMode": "startChunk"
+        "anchorMode": "startChunk",
+        "lyricId": "ed04a223-5f38-44c0-aa47-3162aee6048e",
+        "linkedLabel": null
     }
 ]

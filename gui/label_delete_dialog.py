@@ -1,3 +1,4 @@
+from gui.platform_utils import MOD_NAME
 import tkinter as tk
 
 DELETE_LABEL = "label"
@@ -29,7 +30,7 @@ def askDeleteLabel(parent, labelDesc, previews, maxShown=4):
                  wraplength=420).pack(fill="x")
     if len(previews) > maxShown:
         tk.Label(body, text=f"…and {len(previews) - maxShown} more", anchor="w", padx=12, fg="#666666").pack(fill="x")
-    tk.Label(body, text="Ctrl+Z undoes either choice.", anchor="w", fg="#666666",
+    tk.Label(body, text=f"{MOD_NAME}+Z undoes either choice.", anchor="w", fg="#666666",
              font=("Arial", 9)).pack(fill="x", pady=(8, 0))
 
     def choose(value):

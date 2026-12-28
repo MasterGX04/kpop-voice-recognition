@@ -406,10 +406,13 @@ class VideoTrackItem(TrackItem):
     def resize(self, currentHeight):
         """Resize video dimensions dynamically."""
         self.adjustScale(currentHeight)
+        # the width may have changed (crop on/off, window resize), so work out the centred position again
+        self.position = self.setPosition()
 
-        # Instead of deleting the canvas item, invalidate the backing image so next render recreates properly.
-        self.tkImg = None
-        self._lastPos = None
+        self._lastPos = None  # _displayFrame swaps in a new image once a frame of the new size arrives
+        # While paused nothing new is decoded, so ask for the current frame again at the new size
+        if self.isPlaying and self.isPaused:
+            self.seek(self.parent.clock.currentMs(), resync=False)
 
     def _sampleAudioClock(self):
         """
@@ -637,8 +640,12 @@ class VideoTrackItem(TrackItem):
     def _displayFrame(self, frame):
         try:
             pilImg = Image.fromarray(frame)
-            if self.tkImg is None:
-                # Create ONCE
+            # paste() cannot resize: a frame of another size (window resized, or an old one still queued) needs a
+            # new image, otherwise every later frame is clipped to the old size
+            if self.tkImg is None or (self.tkImg.width(), self.tkImg.height()) != pilImg.size:
+                oldFrameId = getattr(self, "videoFrameId", None)
+                if oldFrameId:
+                    self.canvas.delete(oldFrameId)
                 self.tkImg = ImageTk.PhotoImage(pilImg)
                 self.videoFrameId = self.canvas.create_image(
                     self.position[0], self.position[1],

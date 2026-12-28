@@ -460,7 +460,7 @@ class LyricBox:
 
         # Animate: bottom -> beyond top
         cushionBase = 20
-        startYBase = baseH + cushionBase          # bottom starts below screen
+        startYBase = (getattr(self.parent, "viewHeightBase", None) or baseH) + cushionBase          # bottom starts below screen
         endYBase   = -cushionBase                 # bottom goes above top
 
         self.animateAdLibPosition(
@@ -534,7 +534,7 @@ class LyricBox:
             self.adLibTextHeightBase = heightCanvas / scaleY
 
         # Bottom-anchored animation (bottom starts below screen; ends above top)
-        startYBase = baseH + cushionBase
+        startYBase = (getattr(self.parent, "viewHeightBase", None) or baseH) + cushionBase
         endYBase = -cushionBase
 
         self.adLibStartYBase = startYBase

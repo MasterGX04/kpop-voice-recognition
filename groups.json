@@ -301,7 +301,8 @@
                 "albumArtUrl": "https://upload.wikimedia.org/wikipedia/en/6/6f/BTS_Proof_album_cover_art.jpg",
                 "songs": [
                     "달려라 방탄",
-                    "The Planet"
+                    "The Planet",
+                    "달려라 방탄"
                 ]
             },
             "be": {
@@ -388,7 +389,8 @@
             "Lights": "map_of_the_soul",
             "Boy With Luv (Japanese ver.)": "map_of_the_soul",
             "Boy In Luv (Japanese Ver.)": "skool_luv_affair",
-            "WAKE UP": "dark_and_wild"
+            "WAKE UP": "dark_and_wild",
+            "달려라 방탄": "proof"
         },
         "defaultAlbumId": "love_yourself_tear"
     },

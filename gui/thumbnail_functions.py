@@ -1,3 +1,4 @@
+from gui.platform_utils import MOD_KEY, MOD_NAME
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -61,12 +62,12 @@ class ThumbnailManager:
         self.thumbnailMenu.add_command(label="Exit Thumbnail Mode", command=self.exitThumbnailMode)
         self.thumbnailMenu.add_command(label="Toggle Thumbnail Mode", command=self.toggleThumbnailMode)
         self.thumbnailMenu.add_separator()
-        self.thumbnailMenu.add_command(label="Capture Thumbnail Screenshot: Ctrl-T", command=self.captureThumbnailScreenshot)
+        self.thumbnailMenu.add_command(label=f"Capture Thumbnail Screenshot: {MOD_NAME}-T", command=self.captureThumbnailScreenshot)
 
         menubar.add_cascade(label="Thumbnail", menu=self.thumbnailMenu)
 
         # Hotkey
-        self.root.bind_all("<Control-t>", self.captureThumbnailScreenshot)
+        self.root.bind_all(f"<{MOD_KEY}-t>", self.captureThumbnailScreenshot)
         
     # -------------------------
     # Image selection
@@ -351,6 +352,8 @@ class ThumbnailManager:
         self._tempExitBindings.clear()
 
     def captureThumbnailScreenshot(self, event=None):
+        if getattr(self.parent, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         wasInMode = self.thumbnailMode
 
         if not wasInMode:

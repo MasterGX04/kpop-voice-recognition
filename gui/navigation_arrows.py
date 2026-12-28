@@ -63,6 +63,8 @@ class NavigationArrows:
 
     def navigateLeft(self, event):
         """Handle clicking left arrow"""
+        if getattr(self.parent, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         if self.parent.currentSectionIndex > 0:
             newSectionIdx = self.parent.currentSectionIndex - 1
             self.parent.currentSectionIndex = newSectionIdx
@@ -71,6 +73,8 @@ class NavigationArrows:
             
     def navigateRight(self, event):
         """Handle clicking right arrow"""
+        if getattr(self.parent, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         totalSections = len(self.parent.chunks) // self.parent.zoomManager.currentChunksInView
         if self.parent.currentSectionIndex < totalSections - 1:
             newSectionIdx = self.parent.currentSectionIndex + 1

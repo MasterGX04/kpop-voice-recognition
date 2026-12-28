@@ -1,10 +1,11 @@
 import tkinter as tk
 from core.util_functions import pickTextColorForBg
+from gui.platform_utils import placeTooltip
 
 class LabelOverlayController:
     def __init__(self, root, canvas, getLabelsFn, members):
         """
-        root: Tk root (for Toplevel tooltip)
+        root: the song window (the tooltip is drawn inside it)
         canvas: main timeline canvas
         getLabelsFn: callable returning self.labels from parent
         """
@@ -31,10 +32,7 @@ class LabelOverlayController:
         if self._tooltipWin:
             return
 
-        win = tk.Toplevel(self.root)
-        win.overrideredirect(True)
-        win.attributes("-topmost", True)
-        win.withdraw()
+        win = tk.Frame(self.root.winfo_toplevel())
          
         lbl = tk.Label(
             win,
@@ -62,17 +60,16 @@ class LabelOverlayController:
         except tk.TclError:
             pass
         
-        self._tooltipWin.geometry(f"+{event.x_root+12}+{event.y_root+12}")
-        self._tooltipWin.deiconify()
+        placeTooltip(self._tooltipWin, event)
         self._visible = True
         
     def _move(self, event):
         if self._visible:
-            self._tooltipWin.geometry(f"+{event.x_root+12}+{event.y_root+12}")
+            placeTooltip(self._tooltipWin, event)
 
     def _hide(self, event=None):
         if self._tooltipWin:
-            self._tooltipWin.withdraw()
+            self._tooltipWin.place_forget()
             self._visible = False
     
     # ---------- Label lookup ----------

@@ -1,4 +1,5 @@
 import os, traceback, hashlib, sys, math
+from gui.platform_utils import MOD_KEY, MOD_NAME, REDO_SEQUENCES
 from gui.thumbnail_functions import ThumbnailManager
 import time
 import numpy as np
@@ -357,6 +358,8 @@ class VoiceDetectionApp:
         self.startEvents = {}
         self.activeLyricIds = set()
         def handleLyrics():
+            if not self.canvas.winfo_exists():
+                return  # window was closed before this queued step ran
             self.loadLyricsFromFile()
             self.rebuildLyricsAnimations()
 
@@ -401,8 +404,8 @@ class VoiceDetectionApp:
         
         self.root.bind("<Control-h>", self.toggleUIElements)
         self.root.bind("<Control-s>", self.resetLabels)
-        self.root.bind("<Control-Shift-B>", self.changeMode)
-        self.root.bind("<Control-b>", lambda e: self.cropVideoVar.set(
+        self.root.bind(f"<{MOD_KEY}-Shift-B>", self.changeMode)
+        self.root.bind(f"<{MOD_KEY}-b>", lambda e: self.cropVideoVar.set(
             not self.cropVideoVar.get()
         ) or self.toggleVideoCrop())
         
@@ -698,6 +701,8 @@ class VoiceDetectionApp:
         self.setUIHidden(not self.uiHidden)
     
     def startLayout(self):
+        if not self.canvas.winfo_exists():
+            return  # window was closed before this queued step ran
         if not self.memberImages:
             self.initializeMemberImages()
          # If labels exist, immediately filter/rebuild after base layout is valid
@@ -1218,7 +1223,7 @@ class VoiceDetectionApp:
 
     def deleteLyricsWithLabel(self, choice):
         """Second half of "delete label and lyric": call after the label is gone and its undo step was pushed with
-        lyricsForLabelDeleteUndo, so one Ctrl+Z brings back both."""
+        lyricsForLabelDeleteUndo, so one undo brings back both."""
         for lyricId in choice["deleteLyrics"]:
             self.lyricsEditor.deleteLyricEntry(lyricId, recordUndo=False)
 
@@ -2211,6 +2216,13 @@ class VoiceDetectionApp:
         # This replaces addControls entirely (no bottom frame!)
         self.menubar = getOrCreateMenubar(root)
 
+        def keyEntry(label, key):
+            # macOS turns a menu accelerator into a live shortcut that fires even while typing in a
+            # dialog, so there the key is only shown in the label; the Tk bindings still handle it.
+            if sys.platform == "darwin":
+                return {"label": f"{label}   ({key})"}
+            return {"label": label, "accelerator": key}
+
         def newMenu():
             m = tk.Menu(self.menubar, tearoff=0)
             self._pauseVideoWhileMenuOpen(m)
@@ -2222,8 +2234,7 @@ class VoiceDetectionApp:
         recordMenu = newMenu()
 
         recordMenu.add_command(
-            label="Start Recording / Export…",
-            accelerator="Ctrl+G",
+            **keyEntry("Start Recording / Export…", f"{MOD_NAME}+G"),
             command=self.startExportVideo
         )
 
@@ -2243,13 +2254,11 @@ class VoiceDetectionApp:
         editMenu = newMenu()
 
         editMenu.add_command(
-            label="Undo",
-            accelerator="Ctrl+Z",
+            **keyEntry("Undo", f"{MOD_NAME}+Z"),
             command=self.undo
         )
         editMenu.add_command(
-            label="Redo",
-            accelerator="Ctrl+Y",
+            **keyEntry("Redo", "Command+Shift+Z" if sys.platform == "darwin" else "Ctrl+Y"),
             command=self.redo
         )
 
@@ -2271,24 +2280,20 @@ class VoiceDetectionApp:
         labelsMenu.add_separator()
 
         labelsMenu.add_command(
-            label="Set Start Point",
-            accelerator="Q",
+            **keyEntry("Set Start Point", "Q"),
             command=self.addStartPoint
         )
         labelsMenu.add_command(
-            label="Set End Point",
-            accelerator="W",
+            **keyEntry("Set End Point", "W"),
             command=self.addEndPoint
         )
         labelsMenu.add_command(
-            label="Add Labels…",
-            accelerator="E",
+            **keyEntry("Add Labels…", "E"),
             command=lambda: self.showAddLabelsMenu(event=None)
         )
         
         labelsMenu.add_command(
-            label="Toggle Pie Chart",
-            accelerator="P",
+            **keyEntry("Toggle Pie Chart", "P"),
             command=self.togglePanelVisibility
         )
 
@@ -2300,13 +2305,11 @@ class VoiceDetectionApp:
         playbackMenu = newMenu()
 
         playbackMenu.add_command(
-            label="Play / Pause",
-            accelerator="Space",
+            **keyEntry("Play / Pause", "Space"),
             command=self.togglePlayPause
         )
         playbackMenu.add_command(
-            label="Toggle Audio Mode",
-            accelerator="V",
+            **keyEntry("Toggle Audio Mode", "V"),
             command=self.toggleAudioMode
         )
 
@@ -2318,16 +2321,14 @@ class VoiceDetectionApp:
         viewMenu = newMenu()
 
         viewMenu.add_command(
-            label="Toggle UI",
-            accelerator="Ctrl+H",
+            **keyEntry("Toggle UI", "Control+H" if sys.platform == "darwin" else "Ctrl+H"),
             command=self.toggleUIElements
         )
         
         viewMenu.add_separator()
 
         viewMenu.add_checkbutton(
-            label="Remove Black Bars (Crop Letterbox)",
-            accelerator="Ctrl+B",
+            **keyEntry("Remove Black Bars (Crop Letterbox)", f"{MOD_NAME}+B"),
             variable=self.cropVideoVar,
             onvalue=True,
             offvalue=False,
@@ -2339,14 +2340,12 @@ class VoiceDetectionApp:
         # --- Lyrics menu ---
         lyricsMenu = newMenu()
         lyricsMenu.add_command(
-            label="Open Lyrics Menu…",
-            accelerator="L",
+            **keyEntry("Open Lyrics Menu…", "L"),
             command=self.lyricsEditor.openLyricsEditorMenu
         )
         lyricsMenu.add_separator()
         lyricsMenu.add_checkbutton(
-            label="Karaoke Highlight",
-            accelerator="K",
+            **keyEntry("Karaoke Highlight", "K"),
             variable=self.karaokeVar,
             onvalue=True,
             offvalue=False,
@@ -2364,7 +2363,7 @@ class VoiceDetectionApp:
 
         # --- Tools menu (your “count backing” + reset positions) ---
         toolsMenu = newMenu()
-        toolsMenu.add_command(label="Reset Positions: Ctrl-R", command=lambda: self.countBacking(switch=False))
+        toolsMenu.add_command(label=f"Reset Positions: {MOD_NAME}-R", command=lambda: self.countBacking(switch=False))
         toolsMenu.add_command(label="Count Backing", command=lambda: self.countBacking(switch=True))
         self.menubar.add_cascade(label="Tools", menu=toolsMenu)
         
@@ -2472,12 +2471,16 @@ class VoiceDetectionApp:
         """
         Tkinter command / shortcut handler for Undo.
         """
+        if getattr(self, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         self._execute_history_action("undo")
 
     def redo(self, event=None):
         """
         Tkinter command / shortcut handler for Redo.
         """
+        if getattr(self, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         self._execute_history_action("redo")
         
     def onCanvasResize(self, event):
@@ -2522,10 +2525,13 @@ class VoiceDetectionApp:
             newHeight = int(newWidth / aspectRatio)
         
         self.viewportOffsetX = int((event.width  - newWidth) / 2)
-        self.viewportOffsetY = int((event.height - newHeight) / 2)
+        # Lyrics start at the very top like the portraits and video do. When the window is taller than 16:9 (Mac
+        # full screen) the spare height goes at the bottom, and lyrics/adlibs use all of it.
+        self.viewportOffsetY = 0
         
         self.scaleX = newWidth / self.baseWidth
         self.scaleY = newHeight / self.baseHeight
+        self.viewHeightBase = event.height / self.scaleY  # visible height in layout units (>= baseHeight)
         
         # 1) Rescale member timelines (vertical animation positions)
         self.slotHeightPx = int(round(self.slotHeightBase * self.scaleY))
@@ -2983,6 +2989,8 @@ class VoiceDetectionApp:
                     
     def drawTimeMarkers(self):
         """Draw time markers for current section"""
+        if not self.canvas.winfo_exists():
+            return  # window was closed before this queued step ran
         if hasattr(self, "uiHidden") and self.uiHidden:
             return  # Skip drawing if UI is hidden
         self.canvas.delete("time_marker")
@@ -3260,10 +3268,11 @@ class VoiceDetectionApp:
         self.canvas.unbind("<KeyPress-x>")
         self.canvas.unbind("<KeyPress-v>")
         self.canvas.unbind("<Return>")
-        self.canvas.unbind("<Control-z>")
-        self.canvas.unbind("<Control-y>")
-        self.canvas.unbind("<Control-r>")
-        self.canvas.unbind("<Control-g>")
+        self.canvas.unbind(f"<{MOD_KEY}-z>")
+        for sequence in REDO_SEQUENCES:
+            self.canvas.unbind(sequence)
+        self.canvas.unbind(f"<{MOD_KEY}-r>")
+        self.canvas.unbind(f"<{MOD_KEY}-g>")
         # Add these to prevent volume changes while typing
         self.root.unbind("<KeyPress-plus>")
         self.root.unbind("<KeyPress-equal>")
@@ -3309,16 +3318,17 @@ class VoiceDetectionApp:
         # split current label at current chunk
         self.canvas.bind("<KeyPress-x>", self.handleSplitGapKey)
         self.canvas.bind("<Escape>", self.cancelSplitGap)
-        self.canvas.bind("<Control-r>", lambda event: self.countBacking(switch=False))
-        self.root.bind("<Control-g>", self.startExportVideo)
+        self.canvas.bind(f"<{MOD_KEY}-r>", lambda event: self.countBacking(switch=False))
+        self.root.bind(f"<{MOD_KEY}-g>", self.startExportVideo)
         
         self.root.bind("<KeyPress-plus>", self.increaseVolume)
         self.root.bind("<KeyPress-equal>", self.increaseVolume) # Catch the key without shift
         self.root.bind("<KeyPress-minus>", self.decreaseVolume)
         
         # Undo / Redo
-        self.canvas.bind("<Control-z>", self.undo)
-        self.canvas.bind("<Control-y>", self.redo)
+        self.canvas.bind(f"<{MOD_KEY}-z>", self.undo)
+        for sequence in REDO_SEQUENCES:
+            self.canvas.bind(sequence, self.redo)
         self.zoomManager.enableScrollZoom(self.root)
      
     def togglePanelVisibility(self, event=None):
@@ -3417,6 +3427,8 @@ class VoiceDetectionApp:
     def reloadLyricAfterTap(self, lyricId):
         """The tap window may have saved a take or edited the lyric's pause markers (it writes the lyrics file): pull
         the lyric's text back into its box (so a later Tk save cannot overwrite the markers), then recompute timing."""
+        # The tap window was a separate program: take the keyboard back (the open lyrics menu, else this window)
+        (self.root.grab_current() or self.root).focus_force()
         entries = self.lyricsEditor._loadAndMigrateLyricsJsonList()
         entry = next((e for e in entries if e.get("lyricId") == lyricId), None)
         box = self.lyrics.get(lyricId)
@@ -3525,22 +3537,22 @@ class VoiceDetectionApp:
 
             canvasY = offY + baseY * scaleY
             top = canvasY
-            if getattr(lb, "isAdLib", False):
-                # store this in createAdLibDisplay(): lb.adLibTextHeightBase
+            isAdLib = getattr(lb, "isAdLib", False)
+            if isAdLib:
+                # Ad-libs are bottom-anchored and travel upwards: canvasY is the BOTTOM of the block
+                # (plus the same 10px margin setAdLibPosition adds).
                 heightBase = getattr(lb, "adLibTextHeightBase", None)
                 if heightBase is None:
-                    # fallback: approximate using current canvas height / scale
-                    heightCanvas = getattr(lb, "totalHeight", 0)
-                    heightBase = (heightCanvas / scaleY) if scaleY else heightCanvas
+                    heightBase = getattr(lb, "totalHeight", 0) / scaleY
 
-                bottom = offY + (baseY + heightBase) * scaleY
-
-                # Hide once bottom is above top of frame
-                if (baseY + heightBase) < 0:
+                # Stop tracking only once it has finished its trip off the top
+                if baseY <= getattr(lb, "adLibEndYBase", -20):
                     lb.hide()
-                    toRemove.append(lid)  # stop tracking once it’s gone
+                    toRemove.append(lid)
                     continue
 
+                bottom = canvasY + lb._pxY(10)
+                top = bottom - heightBase * scaleY
             else:
                 # Normal lyrics: keep your existing behavior
                 bottom = canvasY + lb.totalHeight
@@ -3557,7 +3569,7 @@ class VoiceDetectionApp:
             else:
                 lb.hide()
                 # If it's below screen for good, you can stop tracking it
-                if top >= canvasH and not getattr(self, "isExportingVideo", False):
+                if not isAdLib and top >= canvasH and not getattr(self, "isExportingVideo", False):
                     toRemove.append(lid)
         for lid in toRemove:
             self.activeLyricIds.discard(lid)
@@ -3820,6 +3832,8 @@ class VoiceDetectionApp:
     # End isInStartOrEnd
     
     def togglePlayPause(self, event=None):
+        if getattr(self, "_keybindDisableDepth", 0) > 0:
+            return  # a dialog is open
         if self.isPlaying and not self.isPaused:
             self.pause()
         else:
@@ -4103,8 +4117,9 @@ class VoiceDetectionApp:
     
     def handleSplitGapKey(self, event=None):
         """
-        Press X once to mark the start of a gap (breath),
-        press X again at the end of the gap to perform the split.
+        Press X once to mark a spot. Press X again:
+          - on the same spot: split the label in two there (first ends and second starts at that chunk)
+          - somewhere else: split and leave the stretch in between unlabeled (a breath)
         Esc cancels.
         """
         if not self.splitGapActive:
@@ -4124,10 +4139,6 @@ class VoiceDetectionApp:
         # Reset mode right away (even if nothing happens)
         self.splitGapActive = False
         self.splitGapStartChunk = None
-        
-        if gapStart == gapEnd:
-            print("[SplitGap] Start and end are the same chunk; nothing to split.")
-            return
         
         # Normalize order (user may drag backwards)
         if gapEnd < gapStart:
@@ -4189,14 +4200,22 @@ class VoiceDetectionApp:
         gap:   40..50
 
         -> [Yujin, 0, 39, ...] and [Yujin, 51, 100, ...]
+
+        If gapStart == gapEnd there is no gap: [Yujin, 0, 100] split at 40
+        -> [Yujin, 0, 40] and [Yujin, 40, 100]
         """
+        isCut = gapStart == gapEnd
+        description = f"split at {gapStart}" if isCut else f"split gap {gapStart}-{gapEnd}"
+
         # Find labels that fully cover the gap
         candidates = []
         for idx, label in enumerate(self.labels):
             if len(label) < 3:
                 continue
             member, start, end = label[:3]
-            if start <= gapStart and end >= gapEnd:
+            # a cut must fall inside the label, or one half would be empty
+            covers = start < gapStart < end if isCut else (start <= gapStart and end >= gapEnd)
+            if covers:
                 candidates.append((idx, label))
                 
         if not candidates:
@@ -4216,8 +4235,8 @@ class VoiceDetectionApp:
         
         # Compute new ranges, leaving a gap
         leftStart = start
-        leftEnd = gapStart - 1  # last chunk before the breath
-        rightStart = gapEnd + 1 # first chunk after the breath
+        leftEnd = gapStart if isCut else gapStart - 1    # last chunk before the breath
+        rightStart = gapEnd if isCut else gapEnd + 1     # first chunk after the breath
         rightEnd = end
         
         newLabels = []
@@ -4254,7 +4273,7 @@ class VoiceDetectionApp:
             labels=self.labels,
             unsaved_starts=unsaved_starts,
             unsaved_ends=unsaved_ends,
-            description=f"split gap {gapStart}-{gapEnd}",
+            description=description,
             lyrics=self.lyricsEditor.snapshotEntries() if linkedLyricsMove else None,
         )
 
@@ -4263,7 +4282,7 @@ class VoiceDetectionApp:
             "labels": newLabels,
             "unsaved_starts": unsaved_starts,
             "unsaved_ends": unsaved_ends,
-            "description": f"split gap {gapStart}-{gapEnd}"
+            "description": description
         }
 
         self.applyLabelsState(next_state)

@@ -1,0 +1,631 @@
+[
+    {
+        "lyricId": "74c008cd-f7d4-410c-97d4-14dc5a8b3162",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 263,
+            "endChunk": 283
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 252,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "6031ca1e-7017-4a65-a910-d56feee6b4c1",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 395,
+            "endChunk": 419
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 384,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "c6d51525-ed76-47a6-a242-7f9587d1a319",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 525,
+            "endChunk": 551
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 514,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "84c9d808-4d15-41ca-aa08-34379cb7c191",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 790,
+            "endChunk": 844
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "万感が包む朝を 全て終われば良いとすら思う\nまた道外しそうになったその時\n聞こえる親の声「起きなさい、もう!」",
+        "romanization": "bankan ga tsutsumu asa o subete oware ba yoi to sura omou\nmata michi hazushi sō ni natta sono toki\nkikoeru oya no koe \"oki nasai, mō!\"",
+        "english": "The morning that wraps my thousand emotions\nI think the best would be if everything ends\nAt that time, when I almost went to the wrong path\nI heard my parents' voices saying \"Wake up already!\"",
+        "startChunk": 779,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b3aba70d-e1d0-4422-8ad5-b111bcb6a74f",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1046,
+            "endChunk": 1074
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "Aight mom さあ、今立つぜ\nMy fam, my friends, それに my fans\n俺の夢以上に夢の様な皆の為 \nこれ以上は眠れないぜ",
+        "romanization": "Aight mom sā, ima tatsu ze\nMy fam, my friends, sore ni my fans\nore no yume ijō ni yume no yō na mina no tame\nkore ijō wa nemure nai ze",
+        "english": "Aight mom, I'll stand up now\nMy fam, my friends and also my fans\nFor you who are like a dream\nMore than my own dream",
+        "startChunk": 1035,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "50a8d2dd-b61a-4a1b-bd6e-f8fe4db6722c",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1307,
+            "endChunk": 1446
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "顔とまた身を するビッと 仕事へ keep going\n俺のペンは刀さ my whole body is a pistol\nAnd all my haters 生きていれば疲れてるのも分かる\nBut I gotta kill ya'll 俺も生きる為に I gotta beat ya’ll",
+        "romanization": "kao to mata mi o suru bitto shigoto e keep going\nore no pen wa katana sa my whole body is a pistol\nAnd all my haters iki te ire ba tsukare teru no mo wakaru\nBut I gotta kill ya'll ore mo ikiru tame ni I gotta beat ya’ll",
+        "english": "I have to make my face and body keep going to work\nMy pen is a sword, my whole body is a pistol\nAnd all my haters, if you tried living you'll also feel tired\nBut I gotta kill ya'll for the sake of living myself I gotta beat ya'll",
+        "startChunk": 1296,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "186b7286-3123-4a30-aad2-1c392f1e4d12",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1587,
+            "endChunk": 1857
+        },
+        "language": "Japanese",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "親の想いもわかる様な最近\nこの気持ち溢れそうさ内心\nまたいくら疲れて眠りついても\n変わらない朝 Just keep on and on and",
+        "romanization": "oya no omoi mo wakaru yō na saikin\nkono kimochi afure sō sa naishin\nmata ikura tsukare te nemuri tsui te mo\nkawara nai asa Just keep on and on and",
+        "english": "Lately, I understand my parеnt's feelings\nThese feelings seem like thеy're going to overflow in my mind\nNo matter how tired or sleepy I am\nThe morning that won't change, just keep on and on and",
+        "startChunk": 1576,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "b4c63581-648c-46d3-8b99-f38ac29e0417",
+        "linkedLabel": {
+            "member": "RM",
+            "startChunk": 1877,
+            "endChunk": 1925
+        },
+        "language": "English",
+        "memberName": [
+            "RM"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Just keep on and on and\nJust keep on and on and\nJust keep on and on and on and on and on",
+        "startChunk": 1866,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fede8512-a1bf-42bd-9d12-f9c6fb0addef",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2109,
+            "endChunk": 2130
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 2098,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "58f70cde-5a59-48e0-85e8-e4455e602d61",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2141,
+            "endChunk": 2237
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "目を覚まして、ほら",
+        "romanization": "me o samashi te, hora",
+        "english": "Look, open your eyes",
+        "startChunk": 2130,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "fd144f50-9434-4914-b3ed-99b4bd81707c",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2237,
+            "endChunk": 2261
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 2226,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "958181ea-34bc-4c86-85b8-68b839140cc0",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 2272,
+            "endChunk": 2374
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "皆が待ってるのさ",
+        "romanization": "mina ga matteru no sa",
+        "english": "Everyone is waiting for you",
+        "startChunk": 2261,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "292959fd-ff07-47d3-a75c-ea366a62bbff",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2373,
+            "endChunk": 2396
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 2362,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "377edbcb-c296-4e35-a252-efa1d76f2385",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2404,
+            "endChunk": 2504
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "時間は無いから",
+        "romanization": "jikan wa nai kara",
+        "english": "There's no time",
+        "startChunk": 2393,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "741dfdd8-ef08-4689-96f0-9d6a50e1458f",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2503,
+            "endChunk": 2529
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 2492,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "74432f7b-4f29-449f-8658-cb973dbdf7a6",
+        "linkedLabel": {
+            "member": "V",
+            "startChunk": 2538,
+            "endChunk": 2645
+        },
+        "language": "Japanese",
+        "memberName": [
+            "V"
+        ],
+        "korean": "ひたすら走るのさ",
+        "romanization": "hitasura hashiru no sa",
+        "english": "So we're gonna run hard",
+        "startChunk": 2527,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "e7a6af83-4ee0-4496-9ca2-f494f3ac6db2",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2637,
+            "endChunk": 2691
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gotta live my life\nGotta take my pride\nGotta shine my light",
+        "startChunk": 2626,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "5bb783cf-cb00-48c3-b769-56c0b1b41c1b",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2835,
+            "endChunk": 2855
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook",
+            "RM"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up ||(wake up)\nWake up ||(wake up)",
+        "startChunk": 2824,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "55d09793-a576-4b14-a018-612dbbfb1287",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 2901,
+            "endChunk": 2952
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Gotta live my life\nGotta take my pride\nGotta shine my light",
+        "startChunk": 2890,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "d400de3b-07b1-4909-a853-23b010541704",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 3098,
+            "endChunk": 3119
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook",
+            "RM"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up ||(wake up)\nWake up ||(wake up)",
+        "startChunk": 3087,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "dde08836-0e45-483a-a91b-47c16220519a",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3194,
+            "endChunk": 3239
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "時計が指す6時 皆起きる時、就寝\n顔鏡に映り 知る 疲れてた ゆうに",
+        "romanization": "tokē ga sasu six ji mina okiru toki, shūshin\nkao kyō ni utsuri shiru tsukare te ta yū ni",
+        "english": "The clock points to 6 o’clock\nWhen everyone wakes up I go to bed\nMy face is reflected on the mirror. I know, I'm tired",
+        "startChunk": 3183,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8cd26d22-4bdf-4137-8d57-dbe5db18be32",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3433,
+            "endChunk": 3585
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "誰のせいでもない 自分でしてんのに\n好きな音楽でさえまるで戦争に Shit!\nやるしかない夢中に! 進むさ俺の destiny",
+        "romanization": "dare no sē de mo nai jibun de shi ten no ni\nsuki na ongaku de sae marude sensō ni Shit!\nyaru shika nai muchū ni! susumu sa ore no destiny",
+        "english": "It's not someone's fault, I'm doing it to myself\nEven the music that I like turn into a battlefield\nShit! There's no other way, but to do it crazily!\nI'll keep going forward on my destiny",
+        "startChunk": 3422,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "49802a0b-848f-44d1-a6ba-c45abe4976c6",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3697,
+            "endChunk": 3749
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "人よりも少し遅く始まる\n1日、遊びたい気持ちは後回しで\n今は夢の方が肝心さ 気にしてらんない先の事など",
+        "romanization": "hito yori mo sukoshi osoku hajimaru\none ka, asobi tai kimochi wa atomawashi de\nima wa yume no hō ga kanjin sa ki ni shi te \nran nai saki no koto nado",
+        "english": "I start a bit later than everyone else\nA day, a feeling of hoping to play is postponed\nToday is crucial for my dream\nI don't care about the things ahead",
+        "startChunk": 3686,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "de042643-c383-4ef8-8abd-5517308307de",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 3958,
+            "endChunk": 4100
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "22才、それ以上でもないさ\n周りとの差感じる まるで催眠みたいさ\n酔う様に眠るけどwake up\n疲れた顔に変わる今の生活",
+        "romanization": "nijuni sai, sore ijō de mo nai sa\nmawari to no sa kanjiru marude saimin mitai sa\nyou yō ni nemuru kedo wake up\ntsukare ta kao ni kawaru ima no sēkatsu",
+        "english": "22 years old, nothing more\nI feel the difference from my surroundings, it's like an hypnosis\nI sleep like I was drunk, but I wake up\nI change into my tired face, today's life",
+        "startChunk": 3947,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "aa7c6c7d-e396-42ae-be81-93481a764c31",
+        "linkedLabel": {
+            "member": "Suga",
+            "startChunk": 4235,
+            "endChunk": 4361
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Suga"
+        ],
+        "korean": "現実追う俺は dream chaser\n無気力でも衣装着ればまた旋回\n舞台の上、上がる瞬間 wake up\nそれが俺の生きる意味 これで step up",
+        "romanization": "genjitsu ou ore wa dream chaser\nmu kiryoku de mo ishō kire ba mata senkai\nbutai no ue, agaru shunkan wake up\nsore ga ore no ikiru imi kore de step up",
+        "english": "I chase the reality but I'm a Dream Chaser\nI might be lethargic, so if I wear my costume, I turn again\nOn the stage, the moment when I'm on it I wake up\nThat's the meaning of my life, with this step up!",
+        "startChunk": 4224,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "47a62064-6730-406f-8050-343d4e8195d4",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4484,
+            "endChunk": 4504
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 4473,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "35bb8d11-4104-419e-9021-9dcb814066fc",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4514,
+            "endChunk": 4613
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "目を覚まして、ほら",
+        "romanization": "me o samashi te, hora",
+        "english": "Look, open your eyes",
+        "startChunk": 4503,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "8fcd23f5-6477-43e0-944d-ff8a8dbb0804",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4615,
+            "endChunk": 4637
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 4604,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4b906ea1-b010-427e-9f1f-a689dae86e2a",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4647,
+            "endChunk": 4744
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "皆が待ってるのさ",
+        "romanization": "mina ga matteru no sa",
+        "english": "Everyone is waiting for you",
+        "startChunk": 4636,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "25a744f2-0281-404e-9a4f-be20486c3bb8",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4744,
+            "endChunk": 4770
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 4733,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "0f4aa9e6-b385-4760-9f9a-45eb6448b9d7",
+        "linkedLabel": {
+            "member": "Jin",
+            "startChunk": 4779,
+            "endChunk": 4881
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jin"
+        ],
+        "korean": "時間は無いから",
+        "romanization": "jikan wa nai kara",
+        "english": "There's no time",
+        "startChunk": 4768,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "bad55e13-018b-4eca-8c11-c1f0c0e04987",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4880,
+            "endChunk": 4900
+        },
+        "language": "English",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "",
+        "romanization": "",
+        "english": "Wake up",
+        "startChunk": 4869,
+        "isAdLib": true,
+        "adLibDuration": 50,
+        "anchorMode": "startChunk"
+    },
+    {
+        "lyricId": "4b87be7d-7aca-46a0-b4dd-a652e7b342d4",
+        "linkedLabel": {
+            "member": "Jungkook",
+            "startChunk": 4911,
+            "endChunk": 5019
+        },
+        "language": "Japanese",
+        "memberName": [
+            "Jungkook"
+        ],
+        "korean": "ひたすら走るのさ",
+        "romanization": "hitasura hashiru no sa",
+        "english": "So we're gonna run hard",
+        "startChunk": 4900,
+        "isAdLib": false,
+        "adLibDuration": 0,
+        "anchorMode": "startChunk"
+    }
+]

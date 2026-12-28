@@ -1,5 +1,7 @@
 import tkinter as tk
 
+from gui.platform_utils import placeTooltip
+
 
 class LyricTooltip:
     """
@@ -21,10 +23,7 @@ class LyricTooltip:
     def _ensure(self):
         if self._win:
             return
-        win = tk.Toplevel(self.root)
-        win.overrideredirect(True)
-        win.attributes("-topmost", True)
-        win.withdraw()
+        win = tk.Frame(self.root.winfo_toplevel())
         outer = tk.Frame(win, bg=self.BG, bd=1, relief="solid")
         outer.pack()
         self._body = tk.Frame(outer, bg=self.BG, padx=8, pady=5)
@@ -50,14 +49,13 @@ class LyricTooltip:
         if emptyText:
             tk.Label(self._body, text=emptyText, bg=self.BG, fg=self.GREY, font=("Arial", 10, "italic")).pack(anchor="w")
         self.move(event)
-        self._win.deiconify()
         self.visible = True
 
     def move(self, event):
         if self._win:
-            self._win.geometry(f"+{event.x_root + 14}+{event.y_root + 14}")
+            placeTooltip(self._win, event, offset=14)
 
     def hide(self, event=None):
         if self._win:
-            self._win.withdraw()
+            self._win.place_forget()
         self.visible = False

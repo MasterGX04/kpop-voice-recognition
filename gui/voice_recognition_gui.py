@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, colorchooser
-from gui.platform_utils import askString, wheelUnits, themedFg
+from gui.platform_utils import askString, wheelUnits, themedFg, MOD_KEY
 import os
 import json
 from PIL import Image, ImageTk
@@ -67,7 +67,7 @@ class VoiceTrainerGUI:
             self.showEmptyGroupsState()
             
         self.updateGroupMenuState()
-        self.root.bind("<Control-Shift-L>", lambda event: self.extractSong())
+        self.root.bind(f"<{MOD_KEY}-Shift-L>", lambda event: self.extractSong())
     
     def createMenuBar(self):
         menubar = tk.Menu(self.root)

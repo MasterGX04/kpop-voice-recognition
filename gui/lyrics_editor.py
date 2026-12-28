@@ -1,5 +1,5 @@
 import os
-from gui.platform_utils import wheelUnits
+from gui.platform_utils import wheelUnits, MOD_NAME
 import copy
 import json
 import codecs
@@ -1260,7 +1260,7 @@ class LyricsEditor:
                 def onDelete(lid=lyricId, sc=startChunk):
                     if not messagebox.askyesno(
                         "Delete Lyric",
-                        f"Delete lyric at startChunk {sc}?\n\nCtrl+Z undoes this.",
+                        f"Delete lyric at startChunk {sc}?\n\n{MOD_NAME}+Z undoes this.",
                         parent=self.app.root
                     ):
                         return
@@ -1297,6 +1297,9 @@ class LyricsEditor:
             ModalGuard.close("lyrics_edit_menu")
             app.videoTrackItem.setUiBusy(False)
             win.destroy()
+            # the tap window is a separate program, so the keyboard may not come back by itself
+            app.root.focus_force()
+            app.canvas.focus_set()
 
         win.protocol("WM_DELETE_WINDOW", onClose)
         app.root.wait_window(win)
